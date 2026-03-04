@@ -28,3 +28,12 @@ const updateNavBar = (nw)=>{
 
 }
 ```
+```
+<div id="scroll-toast" class="toast-hidden">
+    <span>Resume where you left off?</span>
+    <div class="toast-buttons">
+        <button id="toast-yes">Yes</button>
+        <button id="toast-no">✕</button>
+    </div>
+</div>
+```

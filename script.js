@@ -1,4 +1,5 @@
 import { ProjectCard } from "./components/card.js";
+import { TypeWriter } from "./components/typingCard.js";
 import projectData from './projects.json' with { type: 'json' };
 
 
@@ -256,13 +257,19 @@ const renderSiteWiseComp = (currSite) => {
             console.error("FAILED: #project-list not found in HTML structure!");
         }
     }
+
+
+    //contact page
+    if (currSite === "contact.html") {
+        renderContactText();
+    }
 };
 
 
 const getTagsFromURL = () => {
     const params = new URLSearchParams(window.location.search);
-    
-    const tagsString = params.get('tags'); 
+
+    const tagsString = params.get('tags');
 
     return tagsString ? tagsString.split(',') : [];
 };
@@ -270,21 +277,19 @@ const getTagsFromURL = () => {
 // myProjects = JSON.parse(projectData)
 const renderprojectCards = () => {
     const activeTags = getTagsFromURL();
-    if(activeTags.length>0)
-    {
-        activeTags.forEach(tag =>{
+    if (activeTags.length > 0) {
+        activeTags.forEach(tag => {
             const checkbox = document.querySelector(`.filter-checkbox[value="${tag}"]`);
-            if(checkbox)
+            if (checkbox)
                 checkbox.checked = true
         })
 
         filterAndRenderProjects(activeTags);
     }
-    else
-    {
+    else {
         projectData.projects.forEach(project => {
-        const myProject = new ProjectCard(project.title, project.description, project.image, project.link, project.tech_stack);
-        myProject.render('project-list');
+            const myProject = new ProjectCard(project.title, project.description, project.image, project.link, project.tech_stack);
+            myProject.render('project-list');
 
         })
     }
@@ -324,6 +329,8 @@ function setUpTagFilter() {
 
     if (btn && page && container) {
         btn.onclick = () => {
+            _scrollNav.cooldown = true;
+            setTimeout(() => { _scrollNav.cooldown = false; }, 1000);
             page.classList.toggle("hidden");
             container.classList.toggle("hidden");
         };
@@ -331,6 +338,8 @@ function setUpTagFilter() {
 
     if (close && page && container) {
         close.onclick = () => {
+            _scrollNav.cooldown = true;
+            setTimeout(() => { _scrollNav.cooldown = false; }, 1000);
             page.classList.toggle("hidden");
             container.classList.toggle("hidden");
         };
@@ -355,6 +364,8 @@ function setUpFilter() {
     `).join('');
 
     applyBtn.onclick = () => {
+        _scrollNav.cooldown = true;
+        setTimeout(() => { _scrollNav.cooldown = false; }, 1000);
 
         const url = new URL(window.location);
         const selectedTags = Array.from(document.querySelectorAll('.filter-checkbox:checked'))
@@ -367,8 +378,8 @@ function setUpFilter() {
         }
         filterAndRenderProjects(selectedTags);
 
-        if(selectedTags.length>0)
-        window.history.pushState({}, '', url);
+        if (selectedTags.length > 0)
+            window.history.pushState({}, '', url);
 
 
         document.getElementById('page').classList.remove('hidden');
@@ -398,6 +409,30 @@ const filterAndRenderProjects = (selectedTags) => {
 
 
 };
+
+
+function renderContactText() {
+    const target = document.getElementById("type-contact");
+
+    if (!target) return
+    const config = {
+        // strings: ["Web Developer", "UI Designer", "Problem Solver"],
+        strings: [
+            "Hello world!",
+            "Let's innovate together.",
+            "Contact Now",
+            "Don't be a stranger.",
+            "Got a great idea?",
+            "Let’s turn code into reality.",
+            "Let’s build the future.",
+            "Connect Now!"
+        ],
+        typingSpeed: 100,
+        eraseSpeed: 50,
+        pauseDuration: 1500
+    };
+    new TypeWriter(target, config);
+}
 
 
 window.onpopstate = () => location.reload();
