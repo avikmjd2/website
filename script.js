@@ -1,8 +1,39 @@
+import { ProjectCard } from "./components/card.js";
+import projectData from './projects.json' with { type: 'json' };
+
+
+const PAGE_ORDER = ['index.html', 'about.html', 'projects.html', 'contact.html'];
+
+let _scrollNav = {
+    observer: null,
+    wheelHandler: null,
+    cooldown: false
+};
+
+const getCurrentPageFile = () => {
+    const path = window.location.pathname;
+    const file = path.substring(path.lastIndexOf('/') + 1);
+    return file || 'index.html';
+};
+
+const getNextPage = () => {
+    const current = getCurrentPageFile();
+    const idx = PAGE_ORDER.indexOf(current);
+    if (idx === -1 || idx >= PAGE_ORDER.length - 1) return null;
+    return PAGE_ORDER[idx + 1];
+};
+
+const getPrevPage = () => {
+    const current = getCurrentPageFile();
+    const idx = PAGE_ORDER.indexOf(current);
+    if (idx <= 0) return null;
+    return PAGE_ORDER[idx - 1];
+};
+
+// ── Theme toggle ──
 const setupNavInteractions = () => {
     const themeToggle = document.getElementById('theme-toggle');
-
     if (!themeToggle) return;
-
 
     if (localStorage.getItem('theme') === 'dark') {
         document.body.classList.add('dark-mode');
@@ -16,61 +47,119 @@ const setupNavInteractions = () => {
     });
 };
 
+// ── Cleanup old scroll listeners/observers ──
+const cleanupScrollNavigation = () => {
+    if (_scrollNav.observer) {
+        _scrollNav.observer.disconnect();
+        _scrollNav.observer = null;
+    }
+    if (_scrollNav.wheelHandler) {
+        window.removeEventListener('wheel', _scrollNav.wheelHandler);
+        _scrollNav.wheelHandler = null;
+    }
+    _scrollNav.cooldown = false;
+};
+
+// ── Core scroll navigation setup ──
+const setupScrollNavigation = () => {
+    cleanupScrollNavigation();
+
+    // Start with cooldown ON so the IntersectionObserver doesn't fire
+    // immediately on pages where the sentinel is already visible (no scrollbar).
+    _scrollNav.cooldown = true;
+    setTimeout(() => { _scrollNav.cooldown = false; }, 1000);
+
+    const startCooldown = () => {
+        _scrollNav.cooldown = true;
+        setTimeout(() => { _scrollNav.cooldown = false; }, 800);
+    };
+
+    // 1) IntersectionObserver for bottom sentinel (scrollable pages → next page)
+    const sentinel = document.getElementById('page-bottom-reached');
+    if (sentinel) {
+        _scrollNav.observer = new IntersectionObserver((entries) => {
+            if (entries[0].isIntersecting && !_scrollNav.cooldown) {
+                const next = getNextPage();
+                if (next) {
+                    console.log('Bottom reached → navigating to', next);
+                    startCooldown();
+                    navigateTo(next);
+                }
+            }
+        }, { threshold: 1.0 });
+
+        _scrollNav.observer.observe(sentinel);
+    }
+
+    // 2) Wheel listener for scroll-up (navigate to previous page)
+    //    AND for pages that have no scrollbar (navigate next on scroll-down)
+    _scrollNav.wheelHandler = (e) => {
+        if (_scrollNav.cooldown) return;
+
+        const scrollTop = window.scrollY || document.documentElement.scrollTop;
+        const scrollHeight = document.documentElement.scrollHeight;
+        const clientHeight = document.documentElement.clientHeight;
+        const atTop = scrollTop <= 1;
+        const pageHasNoScroll = scrollHeight <= clientHeight + 5;
+
+        // Scrolling UP at the very top → go to previous page
+        if (e.deltaY < 0 && atTop) {
+            const prev = getPrevPage();
+            if (prev) {
+                console.log('Top reached → navigating to', prev);
+                startCooldown();
+                navigateTo(prev);
+            }
+        }
+
+        // Scrolling DOWN on a page with no scrollbar → go to next page
+        // (For scrollable pages the IntersectionObserver handles this)
+        if (e.deltaY > 0 && pageHasNoScroll) {
+            const next = getNextPage();
+            if (next) {
+                console.log('No-scroll page, scrolling down → navigating to', next);
+                startCooldown();
+                navigateTo(next);
+            }
+        }
+    };
+
+    window.addEventListener('wheel', _scrollNav.wheelHandler, { passive: true });
+};
+
+// ── Init ──
 const init = () => {
+    const currpage = getCurrentPageFile();
     setupNavInteractions();
-    reachEnd();
+    setupScrollNavigation();
+    loadData();
+    updateNavBar(currpage);
+    renderSiteWiseComp(currpage)
 };
 
 document.addEventListener('DOMContentLoaded', init);
 
-// const createNavbar = () => {
-//     const placeholder = document.getElementById('navbar');
-
-//     if (!placeholder) {
-//         console.error("Error: Could not find element with id 'navbar'");
-//         return;
-//     }
-
-//     const navHTML = `
-//     <nav class="main-nav">
-//         <div class="logo">NAVBAR</div>
-//         <ul class="nav-links">
-//             <li><a href="index.html">Home</a></li>
-//             <li><a href="about.html">About</a></li>
-//             <li><a href="projects.html">Projects</a></li>
-//         </ul>
-//         <div class="nav-actions">
-//             <label class="toggle-wrapper">
-//                 <input type="checkbox" id="theme-toggle">
-//                 <span class="slider"></span>
-//             </label>
-//         </div>
-//     </nav>`;
-
-//     placeholder.innerHTML = navHTML;
-//     setupNavInteractions();
-// };
-
-// document.addEventListener('DOMContentLoaded', createNavbar);
-
-
+// ── SPA navigation ──
 const navigateTo = (url) => {
-    //IMPORTANT DEBUG FOUND: WHEN GOING THROUGH LINKS ONLY THE CONTENT ID CHANGES. IF ONE MUST NEED TO CHANGE NAVBAR IT HAS TO BE INJECTED AGAIN AS ONLY ONE ITS INJECTED WHEN THE PAGE ACTUALLY RELOADS.
+    cleanupScrollNavigation();
     fetch(url)
         .then(response => response.text())
         .then(html => {
             const parser = new DOMParser();
-            const doc = parser.parseFromString(html, 'text/html')
-            const newContent = doc.getElementById("content").innerHTML
-            console.log(newContent)
-            document.title = doc.title
-            document.getElementById('content').innerHTML = newContent;
+            const doc = parser.parseFromString(html, 'text/html');
+            const contentEl = doc.getElementById('content');
+            if (!contentEl) {
+                console.error('Page has no #content element:', url);
+                return;
+            }
+            document.title = doc.title;
+            document.getElementById('content').innerHTML = contentEl.innerHTML;
             window.history.pushState({ path: url }, '', url);
-            window.scrollTo(0, 0)
-            init()
+            window.scrollTo(0, 0);
+            init();
         })
         .catch(err => console.error('Error loading page:', err));
-}
+};
 
 document.addEventListener('click', (e) => {
     if (e.target.tagName === 'A' && e.target.getAttribute('href').endsWith('.html')) {
@@ -84,19 +173,231 @@ window.onpopstate = () => {
     navigateTo(window.location.pathname);
 };
 
-const reachEnd = () => {
 
-    const end = document.getElementById("page-bottom-reached")
+document.addEventListener("visibilitychange", (e) => {
+    if (document.visibilityState === "hidden") {
+        let mydata = {
+            "page_name": getCurrentPageFile(),
+            "scroll_loc_y": window.scrollY,
+            "scroll_loc_x": window.scrollX,
+        }
+        localStorage.setItem("scrollLoc", JSON.stringify(mydata));
 
-    if (end) {
-        const observer = new IntersectionObserver((entries) => {
-            if (entries[0].isIntersecting) {
-                console.log("End Reached!");
-                navigateTo("/about.html")
+    }
+})
+
+
+const loadData = () => {
+    try {
+        const myData = localStorage.getItem("scrollLoc");
+        if (myData) {
+            const actData = JSON.parse(myData)
+
+            if (actData.page_name === getCurrentPageFile()) {
+
+
+                const toast = document.getElementById('scroll-toast');
+                const yesBtn = document.getElementById('toast-yes');
+                const noBtn = document.getElementById('toast-no');
+
+                toast.classList.remove('toast-hidden');
+
+                yesBtn.onclick = () => {
+                    window.scrollTo({
+                        top: actData.scroll_loc_y,
+                        left: actData.scroll_loc_x,
+                        behavior: 'smooth'
+                    });
+                    toast.classList.add('toast-hidden');
+                };
+
+
+                noBtn.onclick = () => {
+                    toast.classList.add('toast-hidden');
+                    localStorage.removeItem("scrollLoc");
+                };
+
+                setTimeout(() => toast.classList.add('toast-hidden'), 10000);
             }
-        }, { threshold: 1.0 })
 
-        observer.observe(end);
+        }
+    }
+    catch (e) {
+        console.error("Error Encountered: ", e)
     }
 }
 
+window.addEventListener("load", loadData)
+
+
+const updateNavBar = (nw) => {
+    const allLinks = document.querySelectorAll(".nav-links a")
+    allLinks.forEach(link => {
+        if (link.getAttribute("href") === nw)
+            link.id = "curr-nav";
+        else
+            link.removeAttribute("id")
+    })
+
+}
+
+const renderSiteWiseComp = (currSite) => {
+    console.log("Checking page for components:", currSite);
+
+    if (currSite === "projects.html") {
+        const container = document.getElementById('project-list');
+
+        if (container) {
+            container.innerHTML = '';
+            setUpTagFilter();
+            setUpFilter();
+            renderprojectCards();
+        } else {
+            console.error("FAILED: #project-list not found in HTML structure!");
+        }
+    }
+};
+
+
+const getTagsFromURL = () => {
+    const params = new URLSearchParams(window.location.search);
+    
+    const tagsString = params.get('tags'); 
+
+    return tagsString ? tagsString.split(',') : [];
+};
+
+// myProjects = JSON.parse(projectData)
+const renderprojectCards = () => {
+    const activeTags = getTagsFromURL();
+    if(activeTags.length>0)
+    {
+        activeTags.forEach(tag =>{
+            const checkbox = document.querySelector(`.filter-checkbox[value="${tag}"]`);
+            if(checkbox)
+                checkbox.checked = true
+        })
+
+        filterAndRenderProjects(activeTags);
+    }
+    else
+    {
+        projectData.projects.forEach(project => {
+        const myProject = new ProjectCard(project.title, project.description, project.image, project.link, project.tech_stack);
+        myProject.render('project-list');
+
+        })
+    }
+}
+
+
+let activeTags = new Set();
+
+const toggleTag = (tag) => {
+    if (activeTags.has(tag))
+        activeTags.delete(tags)
+    else
+        activeTags.add(tags)
+
+    updateURL();
+    renderprojectCards();
+}
+
+// const filterBtn = document.getElementById("tag-button")
+// filterBtn.addEventListener(("click"),function(){
+//     // console.log("click me ");
+//     const body1 = document.getElementById("page");
+//     const tagcont = document.getElementById("tag-container");
+//     body1.classList.add("hidden");
+//     tagcont.classList.remove("hidden");
+
+// })
+
+
+function setUpTagFilter() {
+
+    const btn = document.getElementById("tag-button");
+    const close = document.getElementById("close-tag");
+    const page = document.getElementById("page");
+    const container = document.getElementById("tag-container");
+
+
+    if (btn && page && container) {
+        btn.onclick = () => {
+            page.classList.toggle("hidden");
+            container.classList.toggle("hidden");
+        };
+    }
+
+    if (close && page && container) {
+        close.onclick = () => {
+            page.classList.toggle("hidden");
+            container.classList.toggle("hidden");
+        };
+    }
+}
+
+
+
+function setUpFilter() {
+    const group = document.getElementById('checkbox-group');
+    const applyBtn = document.getElementById('apply-filters');
+    if (!group || !projectData.projects) return;
+
+    const allTags = new Set();
+    projectData.projects.forEach(p => p.tech_stack.forEach(t => allTags.add(t)));
+
+    group.innerHTML = Array.from(allTags).map(tag => `
+        <label class="checkbox-item">
+            <input type="checkbox" value="${tag}" class="filter-checkbox">
+            ${tag}
+        </label>
+    `).join('');
+
+    applyBtn.onclick = () => {
+
+        const url = new URL(window.location);
+        const selectedTags = Array.from(document.querySelectorAll('.filter-checkbox:checked'))
+            .map(cb => cb.value);
+
+        if (selectedTags.length > 0) {
+            url.searchParams.set('tags', selectedTags.join(','));
+        } else {
+            url.searchParams.delete('tags');
+        }
+        filterAndRenderProjects(selectedTags);
+
+        if(selectedTags.length>0)
+        window.history.pushState({}, '', url);
+
+
+        document.getElementById('page').classList.remove('hidden');
+        document.getElementById('tag-container').classList.add('hidden');
+    };
+
+
+}
+
+const filterAndRenderProjects = (selectedTags) => {
+    const container = document.getElementById('project-list');
+    container.innerHTML = '';
+
+
+
+    const filtered = projectData.projects.filter(project => {
+        if (selectedTags.length === 0) return true;
+
+        return selectedTags.some(tag => project.tech_stack.includes(tag));
+    });
+
+    filtered.forEach(project => {
+        const card = new ProjectCard(project.title, project.description, project.image, project.link, project.tech_stack);
+        card.render('project-list');
+    });
+
+
+
+};
+
+
+window.onpopstate = () => location.reload();

@@ -1,0 +1,76 @@
+{
+  "projects": [
+    {
+      "id": 1,
+      "title": "IIIT Clubs & Events Portal",
+      "description": "A full-stack, federated GraphQL application featuring a microservices architecture and dynamic search/filtering.",
+      "tech_stack": ["Next.js", "Apollo Federation", "FastAPI", "MongoDB"],
+      "link": "https://github.com/yourusername/iiit-portal",
+      "status": "Completed",
+      "image": ""
+    },
+    {
+      "id": 2,
+      "title": "Mass Order Application",
+      "description": "A full-stack web application designed for handling and managing mass orders.",
+      "tech_stack": ["Next.js", "FastAPI"],
+      "link": "https://github.com/yourusername/mass-order-app",
+      "status": "Completed",
+      "image": ""
+    },
+    {
+      "id": 3,
+      "title": "Planetary Orbit DNN",
+      "description": "A from-scratch Deep Neural Network built to predict planetary orbits, featuring real-time visualization.",
+      "tech_stack": ["C", "C++", "Raylib"],
+      "link": "https://github.com/yourusername/orbit-dnn",
+      "status": "Completed",
+      "image": ""
+    },
+    {
+      "id": 4,
+      "title": "Online Compiler",
+      "description": "An execution environment utilizing a virtual machine for safe, sandboxed C++ code execution.",
+      "tech_stack": ["FastAPI", "Multipass VM", "C++"],
+      "link": "https://github.com/yourusername/online-compiler",
+      "status": "Completed",
+      "image": ""
+    },
+    {
+      "id": 5,
+      "title": "C-Unplugged Music Player",
+      "description": "A custom audio and music player application.",
+      "tech_stack": ["C"],
+      "link": "https://github.com/yourusername/c-unplugged",
+      "status": "Completed",
+      "image": ""
+    },
+    {
+      "id": 6,
+      "title": "Custom Text Editor",
+      "description": "A lightweight text editor built entirely from scratch.",
+      "tech_stack": ["C"],
+      "link": "https://github.com/yourusername/c-text-editor",
+      "status": "Completed",
+      "image": ""
+    },
+    {
+      "id": 7,
+      "title": "Line-Following Robot",
+      "description": "A hardware robotics project utilizing a microcontroller and PID control logic for precise pathing.",
+      "tech_stack": ["ESP32", "C++", "Hardware"],
+      "link": "https://github.com/yourusername/line-follower",
+      "status": "Completed",
+      "image": ""
+    },
+    {
+      "id": 8,
+      "title": "Flappy Bird Clone",
+      "description": "A recreation of the popular mobile game using a modern game engine.",
+      "tech_stack": ["Unity", "C#"],
+      "link": "https://github.com/yourusername/flappy-clone",
+      "status": "Completed",
+      "image": ""
+    }
+  ]
+}

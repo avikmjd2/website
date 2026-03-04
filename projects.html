@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects</title>
+    <script src="script.js" type="module" defer></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <nav class="main-nav">
+        <div class="logo">NAVBAR</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+            <label class="toggle-wrapper">
+                <input type="checkbox" id="theme-toggle">
+                <span class="slider"></span>
+            </label>
+        </div>
+    </nav>
+
+    <div id="content">
+        <div class="tag-container hidden" id="tag-container">
+            <div id="close-tag">X</div>
+
+            <div class="filter-wrapper">
+                <h3>Filter by Technology</h3>
+                <div id="checkbox-group" class="checkbox-group">
+                </div>
+
+                <button type="button" id="apply-filters" class="submit-btn">
+                    Apply Filters
+                </button>
+            </div>
+        </div>
+        <div class="page" id="page">
+            <div class="title">
+                MY PROJECTS
+                <button type="button" id="tag-button" onclick="clickTagBtn()">
+                    Filter
+                </button>
+            </div>
+            <div id="project-list">
+
+            </div>
+
+        </div>
+
+        <div id="page-bottom-reached" style="height: 1px;"></div>
+    </div>
+
+    <div id="scroll-toast" class="toast-hidden">
+        <span>Resume where you left off?</span>
+        <div class="toast-buttons">
+            <button id="toast-yes">Yes</button>
+            <button id="toast-no">✕</button>
+        </div>
+    </div>
+
+</body>
+
+</html>
