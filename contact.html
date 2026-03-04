@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,6 +9,7 @@
     <link rel="stylesheet" href="styles.css">
 
 </head>
+
 <body>
     <nav class="main-nav">
         <div class="logo">NAVBAR</div>
@@ -28,18 +30,50 @@
 
     <div id="content">
         <div class="page">
-            <div id="type-contact" class="typewriter-container">
+            <div id="type-contact" class="typewriter-container"> </div>
 
+            <div class="contactme">
+
+                <form id="my-contact-form">
+
+                    <div class="form-group">
+                        <label for="user-name">Name:</label>
+                        <input type="text" id="user-name" name="name" required>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="user-email">Email:</label>
+                        <input type="email" id="user-email" name="email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="user-message">Message:</label>
+                        <textarea id="user-message" name="message" rows="4" required></textarea>
+                    </div>
+
+                    <button type="submit">Send Message</button>
+                </form>
             </div>
+
+
         </div>
     </div>
 
     <div id="scroll-toast" class="toast-hidden">
-    <span>Resume where you left off?</span>
-    <div class="toast-buttons">
-        <button id="toast-yes">Yes</button>
-        <button id="toast-no">✕</button>
+        <span>Resume where you left off?</span>
+        <div class="toast-buttons">
+            <button id="toast-yes">Yes</button>
+            <button id="toast-no">✕</button>
+        </div>
     </div>
-</div>
+
+    <div id="success-state" class="hidden">
+        <h3>Message Sent!</h3>
+        <p>Thank you for reaching out. I'll get back to you soon.</p>
+        <button id="reset-form-btn">Send Another Message</button>
+    </div>
+    
 </body>
+
 </html>

@@ -262,6 +262,7 @@ const renderSiteWiseComp = (currSite) => {
     //contact page
     if (currSite === "contact.html") {
         renderContactText();
+        setUpContactForm();
     }
 };
 
@@ -434,5 +435,96 @@ function renderContactText() {
     new TypeWriter(target, config);
 }
 
+
+const setUpContactForm = () => {
+    const form = document.getElementById('my-contact-form');
+    const successState = document.getElementById('success-state');
+    const resetBtn = document.getElementById('reset-form-btn');
+
+    if (!form || !successState) return;
+
+    form.addEventListener('submit', (e) => {
+
+        e.preventDefault();
+
+        let isValid = true;
+
+        const name = document.getElementById('user-name');
+        const email = document.getElementById('user-email');
+        const message = document.getElementById('user-message');
+
+        const setError = (element, msg) => {
+            element.classList.add('input-error');
+            element.nextElementSibling.innerText = msg;
+            isValid = false;
+        };
+
+        const clearErrors = () => {
+            document.querySelectorAll('.input-error').forEach(el => el.classList.remove('input-error'));
+            document.querySelectorAll('.error-msg').forEach(el => el.innerText = '');
+        };
+
+
+        clearErrors();
+
+        if (name.value.trim() === '') setError(name, 'Name is required');
+
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (email.value.trim() === '') {
+            setError(email, 'Email is required');
+        }
+        else if (!emailRegex.test(email.value.trim())) {
+            setError(email, 'Please enter a valid email address');
+        }
+
+        if (message.value.trim() === '') setError(message, 'Message cannot be empty');
+
+        if (isValid) {
+
+            //extra part now for myself NOT A PART OF PROJECT PLEASE IGNORE
+            const submitBtn = form.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerText;
+            submitBtn.innerText = "Submitting...";
+            const formData = new FormData(form);
+
+            formData.append("access_key", "d42a90f4-59ba-45ad-8130-767e1d95a88c");
+
+
+
+            fetch("https://api.web3forms.com/submit", {
+                method: "POST",
+                body: formData
+            }).then(async (response) => {
+
+                let json = await response.json();
+
+                if (response.status === 200) {
+                    form.classList.add('hidden');
+                    successState.classList.remove('hidden');
+                    form.reset();
+                }
+                else {
+                    console.log.error("ERROR: ", json.message);
+                }
+
+            }).catch(error => {
+                console.error("Error:", error);
+            }).finally(() => {
+                    submitBtn.innerText = originalText;
+                });
+            //extra part ends
+
+        }
+    })
+
+    if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+            successState.classList.add('hidden');
+            form.classList.remove('hidden');
+        });
+    }
+
+}
 
 window.onpopstate = () => location.reload();
