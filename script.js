@@ -1,4 +1,5 @@
 import { ProjectCard } from "./components/card.js";
+import { initTimeLine } from "./components/timeline.js";
 import { TypeWriter } from "./components/typingCard.js";
 import projectData from './projects.json' with { type: 'json' };
 
@@ -264,6 +265,13 @@ const renderSiteWiseComp = (currSite) => {
         renderContactText();
         setUpContactForm();
     }
+
+    //about page
+
+    if(currSite==="about.html")
+    {
+        renderAboutPage();
+    }
 };
 
 
@@ -301,9 +309,9 @@ let activeTags = new Set();
 
 const toggleTag = (tag) => {
     if (activeTags.has(tag))
-        activeTags.delete(tags)
+        activeTags.delete(tag)
     else
-        activeTags.add(tags)
+        activeTags.add(tag)
 
     updateURL();
     renderprojectCards();
@@ -505,7 +513,7 @@ const setUpContactForm = () => {
                     form.reset();
                 }
                 else {
-                    console.log.error("ERROR: ", json.message);
+                    console.error("ERROR: ", json.message);
                 }
 
             }).catch(error => {
@@ -527,4 +535,13 @@ const setUpContactForm = () => {
 
 }
 
+
+const renderAboutPage = () =>
+{
+    initTimeLine();
+
+}
+
 window.onpopstate = () => location.reload();
+
+

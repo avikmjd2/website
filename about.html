@@ -1,18 +1,33 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>about page</title>
+
+    <title>About — YOUR_ROLL_NUMBER</title>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org/",
+      "@type": "Person",
+      "name": "Avik Majumder",
+      "email": "avik.majumder@research.iiit.ac.in",
+      "url": "https://researchweb.iiit.ac.in/~avik.majumder/",
+      "sameAs": []
+    }
+    </script>
+
     <script src="script.js" type="module" defer></script>
     <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
     <nav class="main-nav">
         <div class="logo">NAVBAR</div>
         <ul class="nav-links">
             <li><a href="index.html">Home</a></li>
-            <li ><a id="curr-nav" href="about.html">About</a></li>
+            <li><a id="curr-nav" href="about.html">About</a></li>
             <li><a href="projects.html">Projects</a></li>
             <li><a href="contact.html">Contact</a></li>
         </ul>
@@ -23,25 +38,108 @@
             </label>
         </div>
     </nav>
-    
+
     <div id="content">
         <div class="page">
-            about
 
+            <main>
+                <section id="about-container">
+
+                    <div class="bento-card profile-card stagger-1">
+                        <div class="profile-avatar">
+                            <span>AM</span>
+                        </div>
+                        <h2>Avik Majumder</h2>
+                        <h3 class="role-title">CS + CompLing</h3>
+                    </div>
+
+                    <div class="bento-card philosophy-card stagger-2">
+                        <h2>My Philosophy</h2>
+                        <p>
+                            Driven by a deep fascination with how complex systems operate under the hood, from low-level
+                            computer architecture to the intricate structures of human language.
+                        </p>
+                        <p>
+                            My true passion lies where rigid logical systems meet organic complexity. I love building
+                            robust tools from the ground up.
+                        </p>
+                    </div>
+
+                    <div class="bento-card glance-card stagger-3">
+                        <h2>At a Glance</h2>
+                        <ul class="glance-list">
+                            <li><span>📍</span> IIIT Hyderabad</li>
+                            <li><span>🎓</span> Dual Degree</li>
+                            <li><span>⚙️</span> Systems & AI</li>
+                        </ul>
+                    </div>
+
+                    <div class="bento-card timeline-card stagger-4">
+                        <h2 class="timeline-section-title">My Journey</h2>
+
+                        <div class="timeline-container" id="journey-list">
+                            <div class="timeline-progress" id="scroll-progress-line"></div>
+
+                            <div class="timeline-item">
+                                <div class="timeline-marker"></div>
+                                <div class="timeline-content">
+                                    <h3 class="timeline-title">Enrolled at IIIT Hyderabad</h3>
+                                    <div class="timeline-description">
+                                        <p>Started my dual degree journey in B.Tech CS and MS in Computational
+                                            Linguistics.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="timeline-item">
+                                <div class="timeline-marker"></div>
+                                <div class="timeline-content">
+                                    <h3 class="timeline-title">Built a Distributed Online Compiler</h3>
+                                    <div class="timeline-description">
+                                        <p>Applied low-level C/C++ knowledge to engineer a distributed system capable of
+                                            compiling code efficiently across multiple nodes.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="timeline-item">
+                                <div class="timeline-marker"></div>
+                                <div class="timeline-content">
+                                    <h3 class="timeline-title">Developed a Neural Network</h3>
+                                    <div class="timeline-description">
+                                        <p>Strengthened my understanding of Linear Algebra and AI/ML by building a
+                                            functional neural network without relying on high-level libraries.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="timeline-item">
+                                <div class="timeline-marker"></div>
+                                <div class="timeline-content">
+                                    <h3 class="timeline-title">Research in Bengali Phonetics</h3>
+                                    <div class="timeline-description">
+                                        <p>Began applying computational models to analyze the morphology and phonetic
+                                            structures of the Bengali language.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </section>
+            </main>
         </div>
-
-
-        <!-- <div id="page-bottom-reached" style="height: 1px;"></div> -->
-        
     </div>
 
-<div id="scroll-toast" class="toast-hidden">
-    <span>Resume where you left off?</span>
-    <div class="toast-buttons">
-        <button id="toast-yes">Yes</button>
-        <button id="toast-no">✕</button>
+    <div id="scroll-toast" class="toast-hidden">
+        <span>Resume where you left off?</span>
+        <div class="toast-buttons">
+            <button id="toast-yes">Yes</button>
+            <button id="toast-no">✕</button>
+        </div>
     </div>
-</div>
 
 </body>
+
 </html>
