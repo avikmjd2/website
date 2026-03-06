@@ -4,8 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>About — YOUR_ROLL_NUMBER</title>
+    <title>About — Avik Majumder</title>
 
     <script type="application/ld+json">
     {
@@ -41,93 +40,193 @@
 
     <div id="content">
         <div class="page">
+            <main class="about-wrap">
 
-            <main>
-                <section id="about-container">
+                <!-- Background stars -->
+                <canvas id="stars-canvas"></canvas>
 
-                    <div class="bento-card profile-card stagger-1">
-                        <div class="profile-avatar">
-                            <span>AM</span>
-                        </div>
-                        <h2>Avik Majumder</h2>
-                        <h3 class="role-title">CS + CompLing</h3>
+                <!-- The SVG curved path -->
+                <svg class="road-svg" id="road-svg" preserveAspectRatio="none">
+                    <defs>
+                        <linearGradient id="grad" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#6366f1" />
+                            <stop offset="30%" stop-color="#a855f7" />
+                            <stop offset="60%" stop-color="#ec4899" />
+                            <stop offset="100%" stop-color="#06b6d4" />
+                        </linearGradient>
+                        <filter id="glow">
+                            <feGaussianBlur stdDeviation="4" result="blur" />
+                            <feMerge>
+                                <feMergeNode in="blur" />
+                                <feMergeNode in="SourceGraphic" />
+                            </feMerge>
+                        </filter>
+                    </defs>
+                    <path id="road-bg" d="" fill="none" stroke="rgba(255,255,255,0.04)" stroke-width="2" />
+                    <path id="road-fill" d="" fill="none" stroke="url(#grad)" stroke-width="3" stroke-linecap="round"
+                        filter="url(#glow)" />
+                    <!-- The traveler dot -->
+                    <circle id="traveler" r="6" fill="#a855f7" filter="url(#glow)" cx="0" cy="0" />
+                </svg>
+
+                <!-- Hero section -->
+                <section class="about-hero">
+                    <div class="hero-orb"></div>
+                    <h1 class="hero-name">Avik Majumder</h1>
+                    <p class="hero-role">CS + Computational Linguistics</p>
+                    <p class="hero-tagline">Where logic meets language,<br>and systems meet stories.</p>
+                    <div class="scroll-arrow" id="scroll-arrow">
+                        <span></span><span></span><span></span>
                     </div>
-
-                    <div class="bento-card philosophy-card stagger-2">
-                        <h2>My Philosophy</h2>
-                        <p>
-                            Driven by a deep fascination with how complex systems operate under the hood, from low-level
-                            computer architecture to the intricate structures of human language.
-                        </p>
-                        <p>
-                            My true passion lies where rigid logical systems meet organic complexity. I love building
-                            robust tools from the ground up.
-                        </p>
-                    </div>
-
-                    <div class="bento-card glance-card stagger-3">
-                        <h2>At a Glance</h2>
-                        <ul class="glance-list">
-                            <li><span>📍</span> IIIT Hyderabad</li>
-                            <li><span>🎓</span> Dual Degree</li>
-                            <li><span>⚙️</span> Systems & AI</li>
-                        </ul>
-                    </div>
-
-                    <div class="bento-card timeline-card stagger-4">
-                        <h2 class="timeline-section-title">My Journey</h2>
-
-                        <div class="timeline-container" id="journey-list">
-                            <div class="timeline-progress" id="scroll-progress-line"></div>
-
-                            <div class="timeline-item">
-                                <div class="timeline-marker"></div>
-                                <div class="timeline-content">
-                                    <h3 class="timeline-title">Enrolled at IIIT Hyderabad</h3>
-                                    <div class="timeline-description">
-                                        <p>Started my dual degree journey in B.Tech CS and MS in Computational
-                                            Linguistics.</p>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="timeline-item">
-                                <div class="timeline-marker"></div>
-                                <div class="timeline-content">
-                                    <h3 class="timeline-title">Built a Distributed Online Compiler</h3>
-                                    <div class="timeline-description">
-                                        <p>Applied low-level C/C++ knowledge to engineer a distributed system capable of
-                                            compiling code efficiently across multiple nodes.</p>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="timeline-item">
-                                <div class="timeline-marker"></div>
-                                <div class="timeline-content">
-                                    <h3 class="timeline-title">Developed a Neural Network</h3>
-                                    <div class="timeline-description">
-                                        <p>Strengthened my understanding of Linear Algebra and AI/ML by building a
-                                            functional neural network without relying on high-level libraries.</p>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="timeline-item">
-                                <div class="timeline-marker"></div>
-                                <div class="timeline-content">
-                                    <h3 class="timeline-title">Research in Bengali Phonetics</h3>
-                                    <div class="timeline-description">
-                                        <p>Began applying computational models to analyze the morphology and phonetic
-                                            structures of the Bengali language.</p>
-                                    </div>
-                                </div>
-                            </div>
-
-                        </div>
-                    </div>
-
                 </section>
+
+                <!-- Milestones along the path -->
+                <div class="milestones" id="milestones">
+
+                    <!-- Milestone 1 -->
+                    <div class="ms ms-left" id="ms-0">
+                        <div class="ms-dot"></div>
+                        <div class="ms-card">
+                            <div class="ms-year">2023</div>
+                            <h2 class="ms-title">The Beginning</h2>
+                            <p class="ms-text">Enrolled at <strong>IIIT Hyderabad</strong> for a dual degree — B.Tech in
+                                Computer Science and MS in Computational Linguistics. A journey at the intersection of
+                                logic and language begins.</p>
+                            <div class="ms-tags">
+                                <span class="ms-tag">🎓 IIIT-H</span>
+                                <span class="ms-tag">📚 Dual Degree</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Milestone 2 -->
+                    <div class="ms ms-right" id="ms-1">
+                        <div class="ms-dot"></div>
+                        <div class="ms-card">
+                            <div class="ms-year">2024</div>
+                            <h2 class="ms-title">Systems Thinking</h2>
+                            <p class="ms-text">Built a <strong>distributed online compiler</strong> from the ground up —
+                                applying low-level C/C++ to engineer a system that compiles code across multiple nodes.
+                            </p>
+                            <div class="ms-tags">
+                                <span class="ms-tag">⚙️ C/C++</span>
+                                <span class="ms-tag">🖧 Distributed Systems</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Milestone 3 -->
+                    <div class="ms ms-left" id="ms-2">
+                        <div class="ms-dot"></div>
+                        <div class="ms-card">
+                            <div class="ms-year">2024</div>
+                            <h2 class="ms-title">Into the Deep End</h2>
+                            <p class="ms-text">Built a <strong>neural network from scratch</strong> — no TensorFlow, no
+                                PyTorch. Just pure math, linear algebra, and backpropagation, implemented line by line.
+                            </p>
+                            <div class="ms-tags">
+                                <span class="ms-tag">🧠 Neural Networks</span>
+                                <span class="ms-tag">📐 Linear Algebra</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Milestone 4 -->
+                    <div class="ms ms-right" id="ms-3">
+                        <div class="ms-dot"></div>
+                        <div class="ms-card">
+                            <div class="ms-year">2025</div>
+                            <h2 class="ms-title">Language Meets Code</h2>
+                            <p class="ms-text">Began research in <strong>Bengali phonetics</strong> — applying
+                                computational models to morphology and phonetic structures. Where algorithms preserve
+                                heritage.</p>
+                            <div class="ms-tags">
+                                <span class="ms-tag">🗣️ Phonetics</span>
+                                <span class="ms-tag">🔤 Morphology</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Milestone 5 -->
+                    <div class="ms ms-left" id="ms-4">
+                        <div class="ms-dot"></div>
+                        <div class="ms-card">
+                            <div class="ms-year">2025</div>
+                            <h2 class="ms-title">Quantum Curiosity</h2>
+                            <p class="ms-text">Exploring <strong>quantum computing</strong> and quantum physics —
+                                fascinated by the fundamental fabric of reality and how computation might harness it.
+                            </p>
+                            <div class="ms-tags">
+                                <span class="ms-tag">⚛️ Quantum</span>
+                                <span class="ms-tag">🔬 Physics</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Milestone 6 - Current -->
+                    <div class="ms ms-right" id="ms-5">
+                        <div class="ms-dot ms-dot-now"></div>
+                        <div class="ms-card ms-card-now">
+                            <div class="ms-year">Now</div>
+                            <h2 class="ms-title">The Road Ahead</h2>
+                            <p class="ms-text">Every line of code, every linguistic model, every system I build — shapes
+                                the future. The journey is just getting started.</p>
+                            <a href="projects.html" class="ms-cta">Explore My Projects →</a>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Philosophy & Glance -->
+                <section class="about-footer" id="about-footer">
+                    <div class="footer-grid">
+                        <div class="footer-card philosophy" data-reveal>
+                            <h2>My Philosophy</h2>
+                            <blockquote>
+                                "I build things from the ground up — because understanding the foundations is what makes
+                                you dangerous."
+                            </blockquote>
+                            <p>Driven by a deep fascination with how complex systems operate under the hood. From
+                                low-level architecture to human language structures.</p>
+                        </div>
+                        <div class="footer-card facts" data-reveal>
+                            <h2>Quick Facts</h2>
+                            <div class="fact-list">
+                                <div class="fact"><span class="fact-icon">📍</span><span class="fact-key">Based
+                                        at</span><span class="fact-val">IIIT Hyderabad</span></div>
+                                <div class="fact"><span class="fact-icon">🎓</span><span
+                                        class="fact-key">Program</span><span class="fact-val">Dual Degree (B.Tech +
+                                        MS)</span></div>
+                                <div class="fact"><span class="fact-icon">⚙️</span><span
+                                        class="fact-key">Focus</span><span class="fact-val">Systems, AI &
+                                        CompLing</span></div>
+                                <div class="fact"><span class="fact-icon">🧩</span><span
+                                        class="fact-key">Loves</span><span class="fact-val">Building from scratch</span>
+                                </div>
+                                <div class="fact"><span class="fact-icon">⚛️</span><span
+                                        class="fact-key">Exploring</span><span class="fact-val">Quantum Computing</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="footer-card skills" data-reveal>
+                            <h2>Toolkit</h2>
+                            <div class="skill-cloud">
+                                <span class="sk" style="--hue: 250">C/C++</span>
+                                <span class="sk" style="--hue: 200">Python</span>
+                                <span class="sk" style="--hue: 50">JavaScript</span>
+                                <span class="sk" style="--hue: 320">Neural Nets</span>
+                                <span class="sk" style="--hue: 140">Linux</span>
+                                <span class="sk" style="--hue: 30">NLP</span>
+                                <span class="sk" style="--hue: 270">Morphology</span>
+                                <span class="sk" style="--hue: 180">Git</span>
+                                <span class="sk" style="--hue: 350">Systems</span>
+                                <span class="sk" style="--hue: 100">LaTeX</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <div id="page-bottom-reached" style="height: 1px;"></div>
             </main>
         </div>
     </div>
