@@ -1,0 +1,47 @@
+{
+    "milestones": [
+        {
+            "year": "2023",
+            "title": "The Beginning",
+            "description": "Enrolled at IIIT Hyderabad for a dual degree — B.Tech in Computer Science and MS in Computational Linguistics. The start of a journey at the intersection of logic and language.",
+            "tags": ["🎓 IIIT-H", "📚 Dual Degree"],
+            "side": "left"
+        },
+        {
+            "year": "2024",
+            "title": "Systems Thinking",
+            "description": "Built a distributed online compiler from the ground up — applying low-level C/C++ to engineer a system that compiles code efficiently across multiple nodes.",
+            "tags": ["⚙️ C/C++", "🖧 Distributed Systems"],
+            "side": "right"
+        },
+        {
+            "year": "2024",
+            "title": "Into the Deep End",
+            "description": "Built a neural network from scratch — no TensorFlow, no PyTorch. Just pure math, linear algebra, and backpropagation, implemented line by line.",
+            "tags": ["🧠 Neural Networks", "📐 Linear Algebra"],
+            "side": "left"
+        },
+        {
+            "year": "2025",
+            "title": "Language Meets Code",
+            "description": "Began research in Bengali phonetics — applying computational models to morphology and phonetic structures. Where algorithms preserve heritage.",
+            "tags": ["🗣️ Phonetics", "🔤 Morphology"],
+            "side": "right"
+        },
+        {
+            "year": "2025",
+            "title": "Quantum Curiosity",
+            "description": "Exploring quantum computing and quantum physics — fascinated by how computation might harness the fundamental fabric of reality.",
+            "tags": ["⚛️ Quantum", "🔬 Physics"],
+            "side": "left"
+        },
+        {
+            "year": "Now",
+            "title": "The Road Ahead",
+            "description": "Every line of code, every linguistic model, every system I build — shapes the future I believe in. The journey is just getting started.",
+            "tags": [],
+            "side": "right",
+            "current": true
+        }
+    ]
+}

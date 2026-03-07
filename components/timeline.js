@@ -1,18 +1,59 @@
-export function initTimeLine() {
+export function initTimeLine(milestones) {
     const svg = document.getElementById('road-svg');
     const bgPath = document.getElementById('road-bg');
     const fillPath = document.getElementById('road-fill');
     const traveler = document.getElementById('traveler');
     const canvas = document.getElementById('stars-canvas');
+    const container = document.getElementById('milestones');
 
     if (!svg || !bgPath || !fillPath) return;
 
     const wrap = document.querySelector('.about-wrap');
+
+    // ───────────────────────────────────────────
+    // 1. RENDER MILESTONES FROM JSON
+    // ───────────────────────────────────────────
+    if (container && milestones && milestones.length > 0) {
+        container.innerHTML = '';
+
+        milestones.forEach((m, i) => {
+            const side = m.side || (i % 2 === 0 ? 'left' : 'right');
+            const isCurrent = m.current === true;
+
+            const el = document.createElement('div');
+            el.className = `ms ms-${side}`;
+            el.id = `ms-${i}`;
+
+            let tagsHtml = '';
+            if (m.tags && m.tags.length > 0) {
+                tagsHtml = `<div class="ms-tags">${m.tags.map(t => `<span class="ms-tag">${t}</span>`).join('')}</div>`;
+            }
+
+            let ctaHtml = '';
+            if (isCurrent) {
+                ctaHtml = `<a href="projects.html" class="ms-cta">Explore My Projects →</a>`;
+            }
+
+            el.innerHTML = `
+                <div class="ms-dot ${isCurrent ? 'ms-dot-now' : ''}"></div>
+                <div class="ms-card ${isCurrent ? 'ms-card-now' : ''}">
+                    <div class="ms-year">${m.year}</div>
+                    <h2 class="ms-title">${m.title}</h2>
+                    <p class="ms-text">${m.description}</p>
+                    ${tagsHtml}
+                    ${ctaHtml}
+                </div>
+            `;
+
+            container.appendChild(el);
+        });
+    }
+
     const allMs = document.querySelectorAll('.ms');
     const footerCards = document.querySelectorAll('[data-reveal]');
 
     // ───────────────────────────────────────────
-    // 1. STARS BACKGROUND
+    // 2. STARS BACKGROUND
     // ───────────────────────────────────────────
     if (canvas) {
         const ctx = canvas.getContext('2d');
@@ -53,8 +94,10 @@ export function initTimeLine() {
     }
 
     // ───────────────────────────────────────────
-    // 2. BUILD THE WINDING SVG PATH
+    // 3. BUILD THE WINDING SVG PATH
     // ───────────────────────────────────────────
+    let pathLen = 0;
+
     function buildPath() {
         const w = wrap.offsetWidth;
         const h = wrap.offsetHeight;
@@ -87,9 +130,9 @@ export function initTimeLine() {
         // End point
         pts.push({ x: w / 2, y: h - 60 });
 
-        if (pts.length < 2) return;
+        if (pts.length < 2) return 0;
 
-        // Build smooth curve
+        // Build smooth bezier curve
         let d = `M ${pts[0].x} ${pts[0].y}`;
         for (let i = 1; i < pts.length; i++) {
             const prev = pts[i - 1];
@@ -102,18 +145,19 @@ export function initTimeLine() {
         bgPath.setAttribute('d', d);
         fillPath.setAttribute('d', d);
 
-        // Prepare dash animation
+        // Get total path length
         const len = fillPath.getTotalLength();
-        fillPath.style.strokeDasharray = len;
-        fillPath.style.strokeDashoffset = len;
 
+        // Set stroke-dasharray to total length so we can reveal it with dashoffset
+        fillPath.setAttribute('stroke-dasharray', len);
+        fillPath.setAttribute('stroke-dashoffset', len);
+
+        pathLen = len;
         return len;
     }
 
-    let pathLen = buildPath() || 0;
-
     // ───────────────────────────────────────────
-    // 3. SCROLL HANDLER: path progress + milestone activation + traveler
+    // 4. SCROLL HANDLER
     // ───────────────────────────────────────────
     function onScroll() {
         const rect = wrap.getBoundingClientRect();
@@ -123,21 +167,22 @@ export function initTimeLine() {
         const scrolled = -rect.top;
         const pct = Math.max(0, Math.min(1, scrolled / total));
 
-        // Animate path fill
+        // Animate path fill — reveal the colored path up to current scroll
         if (pathLen > 0) {
-            fillPath.style.strokeDashoffset = pathLen * (1 - pct);
+            const offset = pathLen * (1 - pct);
+            fillPath.setAttribute('stroke-dashoffset', offset);
         }
 
-        // Move traveler dot along the path
+        // Move traveler dot along path
         if (traveler && pathLen > 0) {
             try {
                 const point = fillPath.getPointAtLength(pct * pathLen);
                 traveler.setAttribute('cx', point.x);
                 traveler.setAttribute('cy', point.y);
-            } catch (e) { /* ignore if path not ready */ }
+            } catch (e) { /* path not ready */ }
         }
 
-        // Activate milestones based on path reaching their dot
+        // Activate milestones when scrolled past their dot
         allMs.forEach(ms => {
             const dot = ms.querySelector('.ms-dot');
             if (!dot) return;
@@ -160,13 +205,48 @@ export function initTimeLine() {
     window.addEventListener('scroll', onScroll, { passive: true });
 
     // ───────────────────────────────────────────
-    // 4. RESIZE HANDLER
+    // 5. INITIALIZE — wait for layout to settle
     // ───────────────────────────────────────────
+    // Use multiple rAF + setTimeout to ensure DOM is fully laid out
+    requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+            buildPath();
+            onScroll();
+        });
+    });
+
+    // Also rebuild after a short delay for safety
+    setTimeout(() => {
+        buildPath();
+        onScroll();
+    }, 300);
+
     window.addEventListener('resize', () => {
-        pathLen = buildPath() || 0;
+        buildPath();
         onScroll();
     });
 
-    // Initial trigger
-    onScroll();
+    // ───────────────────────────────────────────
+    // 6. SCROLL PROGRESS BAR
+    // ───────────────────────────────────────────
+    const progressBar = document.getElementById('scroll-progress');
+    if (progressBar) {
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+            progressBar.style.width = pct + '%';
+        }, { passive: true });
+    }
+
+    // ───────────────────────────────────────────
+    // 7. MOUSE AMBIENT GLOW
+    // ───────────────────────────────────────────
+    const mouseGlow = document.getElementById('mouse-glow');
+    if (mouseGlow) {
+        window.addEventListener('mousemove', (e) => {
+            mouseGlow.style.left = e.clientX + 'px';
+            mouseGlow.style.top = e.clientY + 'px';
+        }, { passive: true });
+    }
 }

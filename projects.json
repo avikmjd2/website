@@ -4,7 +4,15 @@
       "id": 1,
       "title": "IIIT Clubs & Events Portal",
       "description": "A full-stack, federated GraphQL application featuring a microservices architecture and dynamic search/filtering.",
-      "tech_stack": ["Next.js", "Apollo Federation", "FastAPI", "MongoDB"],
+      "motivation": "TODO: Why you built this — what problem it solves, what inspired it.",
+      "reflection": "TODO: What you'd do differently now with hindsight.",
+      "tradeoffs": "TODO: Why you chose Apollo Federation + FastAPI over alternatives, tradeoffs of microservices vs monolith, etc.",
+      "tech_stack": [
+        "Next.js",
+        "Apollo Federation",
+        "FastAPI",
+        "MongoDB"
+      ],
       "link": "https://github.com/yourusername/iiit-portal",
       "status": "Completed",
       "image": ""
@@ -13,7 +21,13 @@
       "id": 2,
       "title": "Mass Order Application",
       "description": "A full-stack web application designed for handling and managing mass orders.",
-      "tech_stack": ["Next.js", "FastAPI"],
+      "motivation": "TODO: Why you built this.",
+      "reflection": "TODO: What you'd do differently.",
+      "tradeoffs": "TODO: Tech decisions — why Next.js + FastAPI, what you considered.",
+      "tech_stack": [
+        "Next.js",
+        "FastAPI"
+      ],
       "link": "https://github.com/yourusername/mass-order-app",
       "status": "Completed",
       "image": ""
@@ -22,7 +36,14 @@
       "id": 3,
       "title": "Planetary Orbit DNN",
       "description": "A from-scratch Deep Neural Network built to predict planetary orbits, featuring real-time visualization.",
-      "tech_stack": ["C", "C++", "Raylib"],
+      "motivation": "TODO: Why you chose to build a neural net from scratch instead of using libraries.",
+      "reflection": "TODO: What you'd do differently — GPU acceleration, dataset size, etc.",
+      "tradeoffs": "TODO: Why C/C++ over Python, why Raylib over a full engine, performance vs dev speed.",
+      "tech_stack": [
+        "C",
+        "C++",
+        "Raylib"
+      ],
       "link": "https://github.com/yourusername/orbit-dnn",
       "status": "Completed",
       "image": ""
@@ -31,7 +52,14 @@
       "id": 4,
       "title": "Online Compiler",
       "description": "An execution environment utilizing a virtual machine for safe, sandboxed C++ code execution.",
-      "tech_stack": ["FastAPI", "Multipass VM", "C++"],
+      "motivation": "TODO: Why you built a sandboxed compiler — what problem it addresses.",
+      "reflection": "TODO: What you'd change — WASM, Docker vs Multipass, etc.",
+      "tradeoffs": "TODO: Why Multipass VM over Docker, FastAPI vs Node, security considerations.",
+      "tech_stack": [
+        "FastAPI",
+        "Multipass VM",
+        "C++"
+      ],
       "link": "https://github.com/yourusername/online-compiler",
       "status": "Completed",
       "image": ""
@@ -40,7 +68,12 @@
       "id": 5,
       "title": "C-Unplugged Music Player",
       "description": "A custom audio and music player application.",
-      "tech_stack": ["C"],
+      "motivation": "TODO: Why you built a music player in C.",
+      "reflection": "TODO: What you'd do differently.",
+      "tradeoffs": "TODO: Why pure C, audio library choices, limitations.",
+      "tech_stack": [
+        "C"
+      ],
       "link": "https://github.com/yourusername/c-unplugged",
       "status": "Completed",
       "image": ""
@@ -49,7 +82,12 @@
       "id": 6,
       "title": "Custom Text Editor",
       "description": "A lightweight text editor built entirely from scratch.",
-      "tech_stack": ["C"],
+      "motivation": "TODO: Why you built a text editor from scratch.",
+      "reflection": "TODO: What you'd do differently.",
+      "tradeoffs": "TODO: Why C, terminal rendering choices, feature scope decisions.",
+      "tech_stack": [
+        "C"
+      ],
       "link": "https://github.com/yourusername/c-text-editor",
       "status": "Completed",
       "image": ""
@@ -58,7 +96,14 @@
       "id": 7,
       "title": "Line-Following Robot",
       "description": "A hardware robotics project utilizing a microcontroller and PID control logic for precise pathing.",
-      "tech_stack": ["ESP32", "C++", "Hardware"],
+      "motivation": "TODO: Why you built this — course project, interest in hardware, etc.",
+      "reflection": "TODO: What you'd do differently — sensor choices, PID tuning approach.",
+      "tradeoffs": "TODO: Why ESP32 over Arduino, PID vs simpler control, hardware constraints.",
+      "tech_stack": [
+        "ESP32",
+        "C++",
+        "Hardware"
+      ],
       "link": "https://github.com/yourusername/line-follower",
       "status": "Completed",
       "image": ""
@@ -67,7 +112,13 @@
       "id": 8,
       "title": "Flappy Bird Clone",
       "description": "A recreation of the popular mobile game using a modern game engine.",
-      "tech_stack": ["Unity", "C#"],
+      "motivation": "TODO: Why you built this — learning Unity, game dev interest.",
+      "reflection": "TODO: What you'd do differently.",
+      "tradeoffs": "TODO: Why Unity over Godot/custom engine, C# vs other options.",
+      "tech_stack": [
+        "Unity",
+        "C#"
+      ],
       "link": "https://github.com/yourusername/flappy-clone",
       "status": "Completed",
       "image": ""

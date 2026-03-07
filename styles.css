@@ -726,7 +726,7 @@ input:checked+.slider:before {
 
 .about-wrap {
     position: relative;
-    background: #08080f;
+    background: linear-gradient(180deg, #06060e 0%, #0c0c1d 30%, #0a0a18 60%, #08060f 100%);
     min-height: 100vh;
     overflow: hidden;
 }
@@ -766,11 +766,12 @@ input:checked+.slider:before {
     width: 100px;
     height: 100px;
     border-radius: 50%;
-    background: radial-gradient(circle at 35% 35%, #a855f7, #6366f1 60%, #312e81);
+    background: radial-gradient(circle at 35% 35%, #c084fc, #7c3aed 50%, #4c1d95);
     margin-bottom: 2rem;
     box-shadow:
-        0 0 40px rgba(168, 85, 247, 0.4),
-        0 0 80px rgba(99, 102, 241, 0.2);
+        0 0 50px rgba(168, 85, 247, 0.5),
+        0 0 100px rgba(124, 58, 237, 0.25),
+        inset 0 0 20px rgba(255, 255, 255, 0.1);
     animation: orbFloat 4s ease-in-out infinite;
 }
 
@@ -791,7 +792,7 @@ input:checked+.slider:before {
     font-weight: 800;
     letter-spacing: -0.03em;
     margin: 0 0 0.8rem;
-    background: linear-gradient(135deg, #e0e7ff, #a855f7 40%, #06b6d4);
+    background: linear-gradient(135deg, #f0f0ff 0%, #c084fc 35%, #7c3aed 60%, #38bdf8 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
@@ -799,7 +800,7 @@ input:checked+.slider:before {
 
 .hero-role {
     font-size: 1.1rem;
-    color: rgba(255, 255, 255, 0.4);
+    color: rgba(255, 255, 255, 0.55);
     margin: 0 0 1.5rem;
     font-weight: 400;
     letter-spacing: 1px;
@@ -887,8 +888,8 @@ input:checked+.slider:before {
     width: 16px;
     height: 16px;
     border-radius: 50%;
-    background: #1a1a2e;
-    border: 2.5px solid rgba(255, 255, 255, 0.12);
+    background: #111125;
+    border: 2.5px solid rgba(255, 255, 255, 0.2);
     transform: translateX(-50%);
     z-index: 3;
     transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
@@ -937,12 +938,12 @@ input:checked+.slider:before {
     font-weight: 800;
     letter-spacing: 3px;
     text-transform: uppercase;
-    color: #a855f7;
+    color: #c084fc;
     margin-bottom: 0.5rem;
-    padding: 3px 10px;
-    border: 1px solid rgba(168, 85, 247, 0.25);
+    padding: 4px 14px;
+    border: 1px solid rgba(192, 132, 252, 0.35);
     border-radius: 20px;
-    background: rgba(168, 85, 247, 0.06);
+    background: rgba(168, 85, 247, 0.1);
 }
 
 .ms-title {
@@ -956,7 +957,7 @@ input:checked+.slider:before {
 
 .ms-text {
     font-size: 0.95rem;
-    color: rgba(255, 255, 255, 0.5);
+    color: rgba(255, 255, 255, 0.65);
     line-height: 1.75;
     margin: 0 0 1rem;
 }
@@ -974,11 +975,11 @@ input:checked+.slider:before {
 
 .ms-tag {
     font-size: 0.75rem;
-    padding: 4px 12px;
+    padding: 5px 14px;
     border-radius: 20px;
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    color: rgba(255, 255, 255, 0.6);
+    background: rgba(168, 85, 247, 0.08);
+    border: 1px solid rgba(168, 85, 247, 0.18);
+    color: rgba(255, 255, 255, 0.72);
     font-weight: 500;
 }
 
@@ -1016,9 +1017,10 @@ input:checked+.slider:before {
 
 .ms-card-now {
     padding: 1.5rem;
-    border: 1px solid rgba(6, 182, 212, 0.15);
+    border: 1px solid rgba(6, 182, 212, 0.25);
     border-radius: 16px;
-    background: rgba(6, 182, 212, 0.03);
+    background: rgba(6, 182, 212, 0.05);
+    box-shadow: 0 0 30px rgba(6, 182, 212, 0.05);
 }
 
 /* ── Footer Cards ── */
@@ -1039,9 +1041,9 @@ input:checked+.slider:before {
 .footer-card {
     padding: 2rem;
     border-radius: 20px;
-    border: 1px solid rgba(255, 255, 255, 0.06);
-    background: rgba(255, 255, 255, 0.02);
-    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(12px);
     opacity: 0;
     transform: translateY(30px);
     transition: opacity 0.7s ease, transform 0.7s ease;
@@ -1060,17 +1062,17 @@ input:checked+.slider:before {
 }
 
 .philosophy blockquote {
-    border-left: 3px solid #a855f7;
+    border-left: 3px solid #c084fc;
     padding-left: 1rem;
     margin: 0 0 1rem;
-    color: rgba(255, 255, 255, 0.7);
+    color: rgba(255, 255, 255, 0.8);
     font-style: italic;
     font-size: 0.95rem;
     line-height: 1.6;
 }
 
 .philosophy p {
-    color: rgba(255, 255, 255, 0.45);
+    color: rgba(255, 255, 255, 0.55);
     font-size: 0.9rem;
     line-height: 1.6;
     margin: 0;
@@ -1095,13 +1097,13 @@ input:checked+.slider:before {
 }
 
 .fact-key {
-    color: rgba(255, 255, 255, 0.35);
+    color: rgba(255, 255, 255, 0.45);
     min-width: 70px;
     font-weight: 500;
 }
 
 .fact-val {
-    color: rgba(255, 255, 255, 0.8);
+    color: rgba(255, 255, 255, 0.9);
     font-weight: 600;
 }
 
@@ -1126,6 +1128,84 @@ input:checked+.slider:before {
     background: hsla(var(--hue), 60%, 50%, 0.2);
     transform: translateY(-2px);
     box-shadow: 0 4px 12px hsla(var(--hue), 60%, 50%, 0.15);
+}
+
+/* ── Personal Statement ── */
+.statement {
+    position: relative;
+    z-index: 2;
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 2rem 2rem 4rem;
+}
+
+.statement-inner {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.statement-inner.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.statement-heading {
+    font-size: 1.8rem;
+    font-weight: 800;
+    margin: 0 0 1.5rem;
+    letter-spacing: -0.02em;
+    text-align: center;
+    background: linear-gradient(90deg, #e0e7ff, #c084fc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.statement-body {
+    padding: 2rem;
+    border: 1px solid rgba(168, 85, 247, 0.1);
+    border-radius: 20px;
+    background: #0d0d1a;
+    position: relative;
+    z-index: 3;
+}
+
+.statement-body p {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 1rem;
+    line-height: 1.8;
+    margin: 0 0 1.2rem;
+}
+
+.statement-body p:last-child {
+    margin-bottom: 0;
+}
+
+/* ── Timeline Section Heading ── */
+.timeline-section {
+    position: relative;
+    z-index: 2;
+}
+
+.timeline-heading {
+    font-size: 1.8rem;
+    font-weight: 800;
+    text-align: center;
+    background: linear-gradient(90deg, #c084fc, #38bdf8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin: 0 0 2rem;
+    letter-spacing: -0.02em;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.timeline-heading.show {
+    opacity: 1;
+    transform: translateY(0);
 }
 
 /* ── Responsive ── */
@@ -1211,4 +1291,283 @@ input:checked+.slider:before {
         animation: none;
         opacity: 0.5;
     }
+}
+
+/* =========================================================
+   CREATIVE ENHANCEMENTS
+   ========================================================= */
+
+/* ── 1. Scroll Progress Bar ── */
+.scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    width: 0%;
+    background: linear-gradient(90deg, #818cf8, #a855f7, #ec4899, #22d3ee);
+    z-index: 9999;
+    transition: width 0.1s linear;
+    border-radius: 0 2px 2px 0;
+    box-shadow: 0 0 10px rgba(168, 85, 247, 0.5);
+}
+
+/* ── 2. Mouse Ambient Glow ── */
+.mouse-glow {
+    position: fixed;
+    width: 400px;
+    height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(168, 85, 247, 0.06) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+    transform: translate(-50%, -50%);
+    transition: left 0.3s ease, top 0.3s ease;
+    will-change: left, top;
+}
+
+/* ── 3. Animated Gradient Border on Statement ── */
+.statement-body {
+    position: relative;
+    z-index: 3;
+    overflow: hidden;
+}
+
+.statement-body::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: -1px;
+    right: -1px;
+    bottom: -1px;
+    border-radius: 20px;
+    background: conic-gradient(from var(--angle, 0deg),
+            #818cf8, #a855f7, #ec4899, #22d3ee, #818cf8);
+    z-index: -2;
+    animation: rotateBorder 4s linear infinite;
+    opacity: 0.4;
+}
+
+.statement-body::after {
+    content: '';
+    position: absolute;
+    top: 1px;
+    left: 1px;
+    right: 1px;
+    bottom: 1px;
+    border-radius: 19px;
+    background: #0d0d1a;
+    z-index: -1;
+}
+
+@property --angle {
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
+}
+
+@keyframes rotateBorder {
+    to {
+        --angle: 360deg;
+    }
+}
+
+/* ── 4. Milestone Card Hover Effects ── */
+.ms-card {
+    border-radius: 14px;
+    padding: 1.2rem;
+    transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+        box-shadow 0.3s ease,
+        background 0.3s ease;
+}
+
+.ms.active .ms-card:hover {
+    background: rgba(168, 85, 247, 0.04);
+    box-shadow: 0 8px 30px rgba(168, 85, 247, 0.1);
+    transform: translateY(-4px);
+}
+
+/* ── 5. Staggered Footer Card Reveals ── */
+.footer-card:nth-child(1) {
+    transition-delay: 0s;
+}
+
+.footer-card:nth-child(2) {
+    transition-delay: 0.15s;
+}
+
+.footer-card:nth-child(3) {
+    transition-delay: 0.3s;
+}
+
+/* ── 6. Footer Card Hover Effects ── */
+.footer-card {
+    transition: opacity 0.7s ease, transform 0.7s ease,
+        box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.footer-card:hover {
+    border-color: rgba(168, 85, 247, 0.2);
+    box-shadow: 0 8px 32px rgba(168, 85, 247, 0.08);
+    transform: translateY(-4px);
+}
+
+/* ── 7. Skill Tag Pulse on Hover ── */
+.sk {
+    cursor: default;
+    position: relative;
+    overflow: hidden;
+}
+
+.sk::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: hsla(var(--hue), 60%, 50%, 0.15);
+    transform: translate(-50%, -50%);
+    transition: width 0.4s ease, height 0.4s ease;
+}
+
+.sk:hover::before {
+    width: 200%;
+    height: 200%;
+}
+
+/* ── 8. Ms-Tag hover ── */
+.ms-tag {
+    transition: background 0.3s ease, border-color 0.3s ease, transform 0.2s ease;
+    cursor: default;
+}
+
+.ms-tag:hover {
+    background: rgba(168, 85, 247, 0.15);
+    border-color: rgba(168, 85, 247, 0.35);
+    transform: translateY(-1px);
+}
+
+
+/* Project page cont */
+
+/* --- 1. The Box (Camera Perspective) --- */
+.project-card {
+  background-color: transparent;
+  perspective: 1000px; /* Gives the flip a realistic 3D depth */
+  cursor: pointer;
+  min-height: 400px; /* Ensures all cards are uniformly tall */
+  margin-bottom: 2rem;
+}
+
+/* --- 2. The Coin (The thing that spins) --- */
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-style: preserve-3d; /* CRITICAL: Tells the browser this is a 3D object */
+}
+
+/* When the JS adds the 'is-flipped' class, spin it 180 degrees! */
+.project-card.is-flipped .card-inner {
+  transform: rotateY(180deg);
+}
+
+/* --- 3. The Heads and Tails (Front and Back Faces) --- */
+.card-front, .card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  /* Hides the mirrored text when looking at the back of the div */
+  -webkit-backface-visibility: hidden; 
+  backface-visibility: hidden; 
+  
+  border-radius: 24px;
+  padding: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  
+  /* Using the bento-box glassmorphism look from your About page! */
+  background-color: var(--token-surface, rgba(18, 18, 22, 0.6));
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+/* The front faces normal (0deg) */
+.card-front {
+  transform: rotateY(0deg); 
+}
+
+/* The back starts already flipped (180deg) so it's ready when the coin spins */
+.card-back {
+  transform: rotateY(180deg);
+  /* Give the back a subtle accent so it feels like a different space */
+  border-top: 4px solid var(--token-accent, #6366f1);
+  overflow-y: auto; /* In case you write a lot of text */
+}
+
+/* --- Typography Formatting --- */
+.section-title {
+  color: #ffffff;
+  margin-top: 0;
+  margin-bottom: 1rem;
+  font-size: 1.5rem;
+}
+
+.back-subtitle {
+  color: var(--token-accent, #6366f1);
+  font-size: 1rem;
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.card-front p, .card-back p {
+  color: var(--token-fg, #a1a1aa);
+  line-height: 1.6;
+  font-size: 0.95rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Tech Stack Tags */
+.card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.tag {
+  background: rgba(99, 102, 241, 0.1);
+  color: var(--token-accent, #6366f1);
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  border: 1px solid rgba(99, 102, 241, 0.3);
+}
+
+.flip-hint {
+  margin-top: auto; 
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.4);
+  text-align: right;
+  transition: color 0.3s ease;
+}
+
+.project-card:hover .flip-hint {
+  color: var(--token-accent, #6366f1);
+}
+
+.card-back::-webkit-scrollbar {
+  display: none;
+}
+
+.card-back {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }

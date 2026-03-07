@@ -2,6 +2,7 @@ import { ProjectCard } from "./components/card.js";
 import { initTimeLine } from "./components/timeline.js";
 import { TypeWriter } from "./components/typingCard.js";
 import projectData from './projects.json' with { type: 'json' };
+import milestoneData from './milestone.json' with { type: 'json' };
 
 
 const PAGE_ORDER = ['index.html', 'about.html', 'projects.html', 'contact.html'];
@@ -120,6 +121,17 @@ const setupScrollNavigation = () => {
             const next = getNextPage();
             if (next) {
                 console.log('No-scroll page, scrolling down → navigating to', next);
+                startCooldown();
+                navigateTo(next);
+            }
+        }
+
+        // Scrolling DOWN at the very bottom of a scrollable page → go to next page
+        const atBottom = scrollTop + clientHeight >= scrollHeight - 10;
+        if (e.deltaY > 0 && atBottom && !pageHasNoScroll) {
+            const next = getNextPage();
+            if (next) {
+                console.log('Bottom of scrollable page → navigating to', next);
                 startCooldown();
                 navigateTo(next);
             }
@@ -268,8 +280,7 @@ const renderSiteWiseComp = (currSite) => {
 
     //about page
 
-    if(currSite==="about.html")
-    {
+    if (currSite === "about.html") {
         renderAboutPage();
     }
 };
@@ -297,7 +308,7 @@ const renderprojectCards = () => {
     }
     else {
         projectData.projects.forEach(project => {
-            const myProject = new ProjectCard(project.title, project.description, project.image, project.link, project.tech_stack);
+            const myProject = new ProjectCard(project.title, project.description, project.image, project.link, project.tech_stack, project.motivation, project.tradeoffs, project.reflection);
             myProject.render('project-list');
 
         })
@@ -519,8 +530,8 @@ const setUpContactForm = () => {
             }).catch(error => {
                 console.error("Error:", error);
             }).finally(() => {
-                    submitBtn.innerText = originalText;
-                });
+                submitBtn.innerText = originalText;
+            });
             //extra part ends
 
         }
@@ -536,10 +547,8 @@ const setUpContactForm = () => {
 }
 
 
-const renderAboutPage = () =>
-{
-    initTimeLine();
-
+const renderAboutPage = () => {
+    initTimeLine(milestoneData.milestones);
 }
 
 window.onpopstate = () => location.reload();
