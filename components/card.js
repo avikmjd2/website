@@ -16,9 +16,12 @@ export class ProjectCard
     {
         const card = document.createElement('div');
         card.className = 'project-card'
-        card.addEventListener('click', () => {
-            card.classList.toggle('is-flipped');
-        })
+        
+        
+        // We are avoiding the old method of adding event listerner to all the cards. We will add lister directly to its parent that is projct-list
+        // card.addEventListener('click', () => {
+        //     card.classList.toggle('is-flipped');
+        // })
         const tagsHTML = this.tech_stack.map(tech => `<span class="tag"> ${tech} </span>`).join('');
         card.innerHTML = `
 

@@ -10,9 +10,7 @@ export function initTimeLine(milestones) {
 
     const wrap = document.querySelector('.about-wrap');
 
-    // ───────────────────────────────────────────
-    // 1. RENDER MILESTONES FROM JSON
-    // ───────────────────────────────────────────
+
     if (container && milestones && milestones.length > 0) {
         container.innerHTML = '';
 

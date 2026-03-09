@@ -3,6 +3,7 @@ import { initTimeLine } from "./components/timeline.js";
 import { TypeWriter } from "./components/typingCard.js";
 import projectData from './projects.json' with { type: 'json' };
 import milestoneData from './milestone.json' with { type: 'json' };
+import { stars } from "./components/stars.js";
 
 
 const PAGE_ORDER = ['index.html', 'about.html', 'projects.html', 'contact.html'];
@@ -258,6 +259,10 @@ const updateNavBar = (nw) => {
 const renderSiteWiseComp = (currSite) => {
     console.log("Checking page for components:", currSite);
 
+    
+    if(currSite!=="about.html")
+    stars();
+
     if (currSite === "projects.html") {
         const container = document.getElementById('project-list');
 
@@ -313,6 +318,17 @@ const renderprojectCards = () => {
 
         })
     }
+
+    //add event listener
+    const list = document.getElementById("project-list");
+    list.addEventListener("click",(e)=>{
+        if(!e)
+            return;
+        const card = e.target.closest('.project-card');
+        if(!card) return;
+        card.classList.toggle('is-flipped');
+
+    })
 }
 
 
