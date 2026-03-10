@@ -11,7 +11,8 @@ const PAGE_ORDER = ['index.html', 'about.html', 'projects.html', 'contact.html']
 let _scrollNav = {
     observer: null,
     wheelHandler: null,
-    cooldown: false
+    cooldown: false,
+    timeoutId: null
 };
 
 const getCurrentPageFile = () => {
@@ -39,6 +40,13 @@ const setupNavInteractions = () => {
     const themeToggle = document.getElementById('theme-toggle');
     if (!themeToggle) return;
 
+    const isDark = localStorage.getItem('theme') === 'dark';
+    document.body.classList.toggle('dark-mode', isDark);
+    themeToggle.checked = isDark;
+
+    if (themeToggle.dataset.initialized) return;
+    themeToggle.dataset.initialized = 'true';
+
     if (localStorage.getItem('theme') === 'dark') {
         document.body.classList.add('dark-mode');
         themeToggle.checked = true;
@@ -61,6 +69,10 @@ const cleanupScrollNavigation = () => {
         window.removeEventListener('wheel', _scrollNav.wheelHandler);
         _scrollNav.wheelHandler = null;
     }
+    if (_scrollNav.timeoutId) {
+        clearTimeout(_scrollNav.timeoutId);
+        _scrollNav.timeoutId = null;
+    }
     _scrollNav.cooldown = false;
 };
 
@@ -71,11 +83,12 @@ const setupScrollNavigation = () => {
     // Start with cooldown ON so the IntersectionObserver doesn't fire
     // immediately on pages where the sentinel is already visible (no scrollbar).
     _scrollNav.cooldown = true;
-    setTimeout(() => { _scrollNav.cooldown = false; }, 1000);
+    _scrollNav.timeoutId = setTimeout(() => { _scrollNav.cooldown = false; }, 1200);
 
     const startCooldown = () => {
         _scrollNav.cooldown = true;
-        setTimeout(() => { _scrollNav.cooldown = false; }, 800);
+        if (_scrollNav.timeoutId) clearTimeout(_scrollNav.timeoutId);
+        _scrollNav.timeoutId = setTimeout(() => { _scrollNav.cooldown = false; }, 1200);
     };
 
     // 1) IntersectionObserver for bottom sentinel (scrollable pages → next page)
@@ -112,7 +125,7 @@ const setupScrollNavigation = () => {
             if (prev) {
                 console.log('Top reached → navigating to', prev);
                 startCooldown();
-                navigateTo(prev);
+                navigateTo(prev, "up");
             }
         }
 
@@ -123,7 +136,7 @@ const setupScrollNavigation = () => {
             if (next) {
                 console.log('No-scroll page, scrolling down → navigating to', next);
                 startCooldown();
-                navigateTo(next);
+                navigateTo(next, "down");
             }
         }
 
@@ -134,7 +147,7 @@ const setupScrollNavigation = () => {
             if (next) {
                 console.log('Bottom of scrollable page → navigating to', next);
                 startCooldown();
-                navigateTo(next);
+                navigateTo(next, "down");
             }
         }
     };
@@ -155,23 +168,51 @@ const init = () => {
 document.addEventListener('DOMContentLoaded', init);
 
 // ── SPA navigation ──
-const navigateTo = (url) => {
+const navigateTo = (url, dir = 'down') => {
     cleanupScrollNavigation();
+    const contentDiv = document.getElementById('content');
+
+    if (dir == "up")
+        contentDiv.classList.add('page-transitioning-up')
+    else
+        contentDiv.classList.add('page-transitioning-down')
+
     fetch(url)
         .then(response => response.text())
         .then(html => {
-            const parser = new DOMParser();
-            const doc = parser.parseFromString(html, 'text/html');
-            const contentEl = doc.getElementById('content');
-            if (!contentEl) {
-                console.error('Page has no #content element:', url);
-                return;
-            }
-            document.title = doc.title;
-            document.getElementById('content').innerHTML = contentEl.innerHTML;
-            window.history.pushState({ path: url }, '', url);
-            window.scrollTo(0, 0);
-            init();
+
+            setTimeout(() => {
+
+                const parser = new DOMParser();
+                const doc = parser.parseFromString(html, 'text/html');
+                const contentEl = doc.getElementById('content');
+                if (!contentEl) {
+                    console.error('Page has no #content element:', url);
+                    return;
+                }
+                document.title = doc.title;
+                document.getElementById('content').innerHTML = contentEl.innerHTML;
+                window.history.pushState({ path: url }, '', url);
+
+                init();
+                if (dir == "up") {
+                    setTimeout(() => {
+                        // Scroll slightly above the absolute bottom to prevent trackpad inertial bouncing
+                        const scrollPos = document.body.scrollHeight - window.innerHeight - 50;
+                        window.scrollTo(0, scrollPos > 0 ? scrollPos : document.body.scrollHeight);
+                        contentDiv.classList.remove('page-transitioning-up');
+                    }, 50);
+
+                }
+                else {
+                    window.scrollTo(0, 0);
+                    contentDiv.classList.remove('page-transitioning-down');
+
+                }
+
+
+
+            }, 300);
         })
         .catch(err => console.error('Error loading page:', err));
 };
@@ -259,9 +300,9 @@ const updateNavBar = (nw) => {
 const renderSiteWiseComp = (currSite) => {
     console.log("Checking page for components:", currSite);
 
-    
-    if(currSite!=="about.html")
-    stars();
+
+    if (currSite !== "about.html")
+        stars();
 
     if (currSite === "projects.html") {
         const container = document.getElementById('project-list');
@@ -312,20 +353,20 @@ const renderprojectCards = () => {
         filterAndRenderProjects(activeTags);
     }
     else {
-        projectData.projects.forEach(project => {
+        projectData.projects.forEach((project, index) => {
             const myProject = new ProjectCard(project.title, project.description, project.image, project.link, project.tech_stack, project.motivation, project.tradeoffs, project.reflection);
-            myProject.render('project-list');
+            myProject.render('project-list', index);
 
         })
     }
 
     //add event listener
     const list = document.getElementById("project-list");
-    list.addEventListener("click",(e)=>{
-        if(!e)
+    list.addEventListener("click", (e) => {
+        if (!e)
             return;
         const card = e.target.closest('.project-card');
-        if(!card) return;
+        if (!card) return;
         card.classList.toggle('is-flipped');
 
     })
@@ -437,9 +478,9 @@ const filterAndRenderProjects = (selectedTags) => {
         return selectedTags.some(tag => project.tech_stack.includes(tag));
     });
 
-    filtered.forEach(project => {
+    filtered.forEach((project, index) => {
         const card = new ProjectCard(project.title, project.description, project.image, project.link, project.tech_stack);
-        card.render('project-list');
+        card.render('project-list', index);
     });
 
 

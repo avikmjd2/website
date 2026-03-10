@@ -2,31 +2,34 @@
   "projects": [
     {
       "id": 1,
-      "title": "IIIT Clubs & Events Portal",
-      "description": "A full-stack, federated GraphQL application featuring a microservices architecture and dynamic search/filtering.",
-      "motivation": "TODO: Why you built this — what problem it solves, what inspired it.",
-      "reflection": "TODO: What you'd do differently now with hindsight.",
-      "tradeoffs": "TODO: Why you chose Apollo Federation + FastAPI over alternatives, tradeoffs of microservices vs monolith, etc.",
+      "title": "Federated Campus Event Portal",
+      "description": "A distributed microservices architecture utilizing Apollo Federation to unify independent campus service subgraphs.",
+      "motivation": "I wanted to move beyond simple monoliths. The goal was to build a system where the 'Clubs' management and 'Events' scheduling were entirely independent services, mimicking a real-world enterprise environment where teams scale horizontally without stepping on each other's codebases.",
+      "reflection": "Managing a federated schema is a double-edged sword. While the decoupling is elegant, the local development overhead is significant. Next time, I would invest more in automated CI/CD for schema composition to catch breaking changes before they hit the Gateway.",
+      "tradeoffs": "Chose Apollo Federation + FastAPI to get the best of both worlds: GraphQL's flexible querying and Python's rapid development speed. I used stateless JWT tokens for authentication, allowing each microservice to independently verify user identity without a centralized 'Auth' bottleneck.",
       "tech_stack": [
         "Next.js",
         "Apollo Federation",
         "FastAPI",
-        "MongoDB"
+        "MongoDB",
+        "JWT"
       ],
-      "link": "https://github.com/yourusername/iiit-portal",
+      "link": "https://github.com/yourusername/campus-federation",
       "status": "Completed",
       "image": ""
     },
     {
       "id": 2,
-      "title": "Mass Order Application",
-      "description": "A full-stack web application designed for handling and managing mass orders.",
-      "motivation": "TODO: Why you built this.",
-      "reflection": "TODO: What you'd do differently.",
-      "tradeoffs": "TODO: Tech decisions — why Next.js + FastAPI, what you considered.",
+      "title": "High-Throughput Mass Order System",
+      "description": "A full-stack application optimized for handling high-concurrency order processing and inventory management.",
+      "motivation": "Most apps fail when traffic spikes. I built this to explore how to handle 'Mass' events—where hundreds of state-changing requests hit the server simultaneously. It was a study in preventing race conditions and ensuring data integrity under pressure.",
+      "reflection": "I realized that the database is almost always the bottleneck. If I were to iterate on this, I would implement a Redis-based locking mechanism or a message queue to buffer the 'Mass' incoming writes, ensuring the system never chokes during peak load.",
+      "tradeoffs": "Used FastAPI specifically for its asynchronous nature, allowing the server to handle concurrent I/O-bound tasks without blocking. Next.js was chosen for the frontend to provide an optimistic UI, giving users immediate feedback while the backend processed the heavy order logic.",
       "tech_stack": [
         "Next.js",
-        "FastAPI"
+        "FastAPI",
+        "PostgreSQL",
+        "AsyncIO"
       ],
       "link": "https://github.com/yourusername/mass-order-app",
       "status": "Completed",
@@ -36,9 +39,9 @@
       "id": 3,
       "title": "Planetary Orbit DNN",
       "description": "A from-scratch Deep Neural Network built to predict planetary orbits, featuring real-time visualization.",
-      "motivation": "TODO: Why you chose to build a neural net from scratch instead of using libraries.",
-      "reflection": "TODO: What you'd do differently — GPU acceleration, dataset size, etc.",
-      "tradeoffs": "TODO: Why C/C++ over Python, why Raylib over a full engine, performance vs dev speed.",
+      "motivation": "I have a deep-seated disdain for 'spoon-fed' development. Using a library like TensorFlow feels hollow if you don't understand the tensors moving underneath. I built this to manually implement the backpropagation and gradient descent math, applying it to orbital mechanics—a field of physics I've always been obsessed with—to see if raw C code could accurately 'learn' gravity.",
+      "reflection": "While the C implementation is incredibly lean, the CPU eventually becomes a bottleneck for complex multi-body simulations. If I did this again, I’d write custom CUDA kernels. I’ve realized that while understanding the CPU implementation is vital, the future of these physics-heavy models lives entirely on the GPU.",
+      "tradeoffs": "I chose C/C++ and Raylib over Python to ensure zero overhead. Most ML projects are 90% library overhead and 10% logic; I wanted the inverse. Raylib gave me just enough of a graphical bridge to visualize the orbits without the bloated 'black box' feel of a modern game engine.",
       "tech_stack": [
         "C",
         "C++",
@@ -52,9 +55,9 @@
       "id": 4,
       "title": "Online Compiler",
       "description": "An execution environment utilizing a virtual machine for safe, sandboxed C++ code execution.",
-      "motivation": "TODO: Why you built a sandboxed compiler — what problem it addresses.",
-      "reflection": "TODO: What you'd change — WASM, Docker vs Multipass, etc.",
-      "tradeoffs": "TODO: Why Multipass VM over Docker, FastAPI vs Node, security considerations.",
+      "motivation": "The core challenge here was trust—or rather, the lack of it. I wanted to build a system that could execute potentially malicious C++ code without it ever touching the host. It wasn't just about compiling; it was about building a digital cage.",
+      "reflection": "The startup latency of a full VM via Multipass is the main trade-off. In a production v2, I would explore Firecracker MicroVMs to get that same 'hard' hardware-level isolation but with the boot speed of a container.",
+      "tradeoffs": "I deliberately chose Multipass VMs over Docker. While Docker is the industry standard, it shares the host kernel. For a compiler where users might try kernel-level exploits, 'container escapes' are a real risk. A VM provides a much more robust security boundary, even if it costs more in terms of resources.",
       "tech_stack": [
         "FastAPI",
         "Multipass VM",
@@ -65,44 +68,49 @@
       "image": ""
     },
     {
-      "id": 5,
-      "title": "C-Unplugged Music Player",
-      "description": "A custom audio and music player application.",
-      "motivation": "TODO: Why you built a music player in C.",
-      "reflection": "TODO: What you'd do differently.",
-      "tradeoffs": "TODO: Why pure C, audio library choices, limitations.",
-      "tech_stack": [
-        "C"
-      ],
-      "link": "https://github.com/yourusername/c-unplugged",
-      "status": "Completed",
-      "image": ""
-    },
-    {
       "id": 6,
-      "title": "Custom Text Editor",
-      "description": "A lightweight text editor built entirely from scratch.",
-      "motivation": "TODO: Why you built a text editor from scratch.",
-      "reflection": "TODO: What you'd do differently.",
-      "tradeoffs": "TODO: Why C, terminal rendering choices, feature scope decisions.",
+      "title": "Collaborative C-Text Editor",
+      "description": "A lightweight GUI text editor built entirely from scratch with live collaboration features.",
+      "motivation": "Modern editors like VS Code are built on layers of abstraction (Electron, JS). I wanted to see if I could achieve the same 'magic'—live cursors, bold/italics, and real-time collaboration—using nothing but pure C. It was a test of my ability to handle complex state synchronization and GUI rendering in a manual memory management environment.",
+      "reflection": "The collaboration logic is the hardest part. Managing race conditions between two people typing at once in C is a nightmare. I’d likely move toward a CRDT (Conflict-free Replicated Data Type) approach next time to make the 'live' aspect more resilient to network lag.",
+      "tradeoffs": "Chose C over a modern managed language to keep the binary tiny and the performance instantaneous. I had to build my own rich-text logic for bold and italics since I didn't have a high-level CSS engine to rely on, which was exhausting but rewarding.",
       "tech_stack": [
-        "C"
+        "C",
+        "Sockets",
+        "Custom GUI"
       ],
       "link": "https://github.com/yourusername/c-text-editor",
       "status": "Completed",
       "image": ""
     },
     {
+      "id": 5,
+      "title": "C-Unplugged Music Player",
+      "description": "A CLI-based audio player focusing on efficient data structures and terminal UI manipulation.",
+      "motivation": "This started as a course project to master Circular Linked Lists, but I pushed it further. I wanted to build a functional Command Line Interface (CLI) with rich text colors and a custom audio engine that could actually interface with local binary audio files rather than just simulating a playlist.",
+      "reflection": "While the Circular Linked List was perfect for 'infinite' looping of playlists, managing the raw audio buffers in C taught me how much we take modern high-level audio APIs for granted. If I did it again, I'd implement a multi-threaded approach to separate the UI rendering from the audio playback stream.",
+      "tradeoffs": "Chose pure C to keep the memory footprint near zero. I prioritized the 'CLI experience'—using ANSI escape codes for colors and custom formatting—over a standard GUI to keep the focus on the underlying data structures and file I/O.",
+      "tech_stack": [
+        "C",
+        "Circular Linked Lists",
+        "Audio Libraries"
+      ],
+      "link": "https://github.com/yourusername/c-unplugged",
+      "status": "Completed",
+      "image": ""
+    },
+    {
       "id": 7,
-      "title": "Line-Following Robot",
-      "description": "A hardware robotics project utilizing a microcontroller and PID control logic for precise pathing.",
-      "motivation": "TODO: Why you built this — course project, interest in hardware, etc.",
-      "reflection": "TODO: What you'd do differently — sensor choices, PID tuning approach.",
-      "tradeoffs": "TODO: Why ESP32 over Arduino, PID vs simpler control, hardware constraints.",
+      "title": "PID-Controlled Line Follower",
+      "description": "An autonomous robotics project utilizing a 6-sensor IR array and PID control logic for high-speed path tracking.",
+      "motivation": "I wanted to see math manifest in the physical world. Using a 6-sensor array made the data input much noisier than a standard 2-sensor setup, forcing me to dive deep into control theory to keep the robot on the track.",
+      "reflection": "The manual tuning of Kp, Ki, and Kd constants was an exhausting process of trial and error. In a future version, I would implement an auto-tuning algorithm or a Kalman filter to smooth out the jittery IR sensor readings before they hit the PID controller.",
+      "tradeoffs": "Chose an ESP32 for its high clock speed compared to a standard Arduino, which was necessary to process the 6-sensor array data at a frequency high enough to maintain smooth movement at high speeds. The 'surreal' feeling of the first successful lap made the hardware frustrations worth it.",
       "tech_stack": [
         "ESP32",
         "C++",
-        "Hardware"
+        "PID Control",
+        "IR Sensors"
       ],
       "link": "https://github.com/yourusername/line-follower",
       "status": "Completed",
@@ -110,16 +118,34 @@
     },
     {
       "id": 8,
-      "title": "Flappy Bird Clone",
-      "description": "A recreation of the popular mobile game using a modern game engine.",
-      "motivation": "TODO: Why you built this — learning Unity, game dev interest.",
-      "reflection": "TODO: What you'd do differently.",
-      "tradeoffs": "TODO: Why Unity over Godot/custom engine, C# vs other options.",
+      "title": "Physics-Based Flappy Clone",
+      "description": "A recreation of the classic mobile game, focusing on object-oriented design and C# scripting in Unity.",
+      "motivation": "After working so much in 'from-scratch' C, I wanted to explore the other side of the spectrum—working within a heavy-duty engine. This was an exercise in understanding the Unity lifecycle and C# event-based programming.",
+      "reflection": "Coming from low-level C, Unity's pre-defined physics felt 'too easy,' but the real challenge shifted toward software architecture—where to place the graphics logic vs. the custom C# scripts to keep the project modular and performant.",
+      "tradeoffs": "I chose Unity over a custom engine to focus purely on the game mechanics and C# implementation. The tradeoff was losing the granular control I love in C, but gaining a massive productivity boost in asset management and physics calculations.",
       "tech_stack": [
         "Unity",
-        "C#"
+        "C#",
+        "Game Physics"
       ],
       "link": "https://github.com/yourusername/flappy-clone",
+      "status": "Completed",
+      "image": ""
+    },
+    {
+      "id": 9,
+      "title": "Twixt Strategy Engine",
+      "description": "A low-level C implementation of the Twixt board game featuring custom graph-based move validation and intersection geometry.",
+      "motivation": "I wanted to build a game where the challenge wasn't just the 'graphics,' but the underlying discrete mathematics. Twixt is a game of connectivity, and I built this to master manual graph construction and pathfinding in a memory-constrained environment without the help of high-level libraries.",
+      "reflection": "Writing a BFS from scratch in C—complete with a manual queue implementation—made me appreciate the 'hidden' costs of search algorithms. If I were to scale this into a full AI with Minimax, I would shift to a Bitboard representation to make the intersection and connectivity checks near-instantaneous.",
+      "tradeoffs": "Chose pure C over C++ to ensure I had to build every data structure (Linked Lists, Queues, Adjacency Lists) myself. For the move validation, I implemented a geometric orientation test to determine if two bridges intersected, which avoided the floating-point inaccuracies of traditional slope-intercept math.",
+      "tech_stack": [
+        "C",
+        "Graph Theory",
+        "Computational Geometry",
+        "BFS"
+      ],
+      "link": "https://github.com/yourusername/twixt-c-engine",
       "status": "Completed",
       "image": ""
     }

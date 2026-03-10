@@ -17,7 +17,6 @@ export class ProjectCard
         const card = document.createElement('div');
         card.className = 'project-card'
         
-        
         // We are avoiding the old method of adding event listerner to all the cards. We will add lister directly to its parent that is projct-list
         // card.addEventListener('click', () => {
         //     card.classList.toggle('is-flipped');
@@ -53,10 +52,18 @@ export class ProjectCard
         return(card)
     }
 
-    render(contid)
+    render(contid,index=0)
     {
         const container = document.getElementById(contid);
         if(container)
-            container.appendChild(this.createHTML())
+        {
+            // container.appendChild(this.createHTML())
+            const htmlMake = this.createHTML();
+
+            htmlMake.classList.add('stagger-pop');
+            htmlMake.style.animationDelay = `${index * 80}ms`;
+            container.appendChild(htmlMake);
+
+        }
     }
 }
