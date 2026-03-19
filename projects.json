@@ -11,8 +11,7 @@
         "Next.js",
         "Apollo Federation",
         "FastAPI",
-        "MongoDB",
-        "JWT"
+        "MongoDB"
       ],
       "link": "https://github.com/yourusername/campus-federation",
       "status": "Completed",
@@ -28,7 +27,6 @@
       "tech_stack": [
         "Next.js",
         "FastAPI",
-        "PostgreSQL",
         "AsyncIO"
       ],
       "link": "https://github.com/yourusername/mass-order-app",
@@ -61,7 +59,7 @@
       "tech_stack": [
         "FastAPI",
         "Multipass VM",
-        "C++"
+        "Next.js"
       ],
       "link": "https://github.com/yourusername/online-compiler",
       "status": "Completed",
@@ -76,8 +74,7 @@
       "tradeoffs": "Chose C over a modern managed language to keep the binary tiny and the performance instantaneous. I had to build my own rich-text logic for bold and italics since I didn't have a high-level CSS engine to rely on, which was exhausting but rewarding.",
       "tech_stack": [
         "C",
-        "Sockets",
-        "Custom GUI"
+        "Sockets"
       ],
       "link": "https://github.com/yourusername/c-text-editor",
       "status": "Completed",
@@ -91,9 +88,7 @@
       "reflection": "While the Circular Linked List was perfect for 'infinite' looping of playlists, managing the raw audio buffers in C taught me how much we take modern high-level audio APIs for granted. If I did it again, I'd implement a multi-threaded approach to separate the UI rendering from the audio playback stream.",
       "tradeoffs": "Chose pure C to keep the memory footprint near zero. I prioritized the 'CLI experience'—using ANSI escape codes for colors and custom formatting—over a standard GUI to keep the focus on the underlying data structures and file I/O.",
       "tech_stack": [
-        "C",
-        "Circular Linked Lists",
-        "Audio Libraries"
+        "C"
       ],
       "link": "https://github.com/yourusername/c-unplugged",
       "status": "Completed",
@@ -125,8 +120,7 @@
       "tradeoffs": "I chose Unity over a custom engine to focus purely on the game mechanics and C# implementation. The tradeoff was losing the granular control I love in C, but gaining a massive productivity boost in asset management and physics calculations.",
       "tech_stack": [
         "Unity",
-        "C#",
-        "Game Physics"
+        "C#"
       ],
       "link": "https://github.com/yourusername/flappy-clone",
       "status": "Completed",
@@ -140,14 +134,40 @@
       "reflection": "Writing a BFS from scratch in C—complete with a manual queue implementation—made me appreciate the 'hidden' costs of search algorithms. If I were to scale this into a full AI with Minimax, I would shift to a Bitboard representation to make the intersection and connectivity checks near-instantaneous.",
       "tradeoffs": "Chose pure C over C++ to ensure I had to build every data structure (Linked Lists, Queues, Adjacency Lists) myself. For the move validation, I implemented a geometric orientation test to determine if two bridges intersected, which avoided the floating-point inaccuracies of traditional slope-intercept math.",
       "tech_stack": [
-        "C",
-        "Graph Theory",
-        "Computational Geometry",
-        "BFS"
+        "C"
       ],
       "link": "https://github.com/yourusername/twixt-c-engine",
       "status": "Completed",
       "image": ""
+    },
+    {
+      "id": 10,
+      "title": "Bespoke Vanilla SPA Portfolio",
+      "description": "A high-performance Single Page Application (SPA) built entirely with Vanilla JS, CSS, and HTML—zero external frameworks.",
+      "motivation": "To prove that frameworks like React are a preference, not a requirement. I built a custom routing and state management system to prove I can handle the browser DOM at its most fundamental level.",
+      "reflection": "The biggest challenge was the environment lifecycle—manually clearing JS and CSS states when the content div changed. It forced me to implement my own cleanup functions to prevent memory leaks.",
+      "tradeoffs": "I rejected all external modules to ensure 100% code ownership and a near-zero initial load time. Every page is fetched dynamically from the server via the History API, balancing performance with a professional, minimalistic aesthetic.",
+      "tech_stack": [
+        "Vanilla JS",
+        "CSS3",
+        "HTML5"
+      ],
+      "link": "https://your-portfolio-link.com",
+      "status": "In Progress"
+    },
+    {
+      "id": 11,
+      "title": "Morphological Analyser (FST & Neural Hybrid)",
+      "description": "A linguistic engine designed to deconstruct English word structures using Finite-State Transducers with a Neural Model fallback.",
+      "motivation": "I wanted to bridge the gap between rule-based systems and machine learning. Traditional FSTs are incredibly fast and predictable for regular English morphology (like 'run' to 'running'), but they struggle with edge cases. This project explores using a rule-based FST core with a simple neural model to handle the 'irregular' linguistic gaps.",
+      "reflection": "The real challenge was the 'Two-level morphology'—mapping the lexical level to the surface level. While Python made the data handling seamless, I learned that the FST's strength lies in its interpretability, whereas the neural fallback is essential for the 'noise' of natural language.",
+      "tradeoffs": "Chose Python to leverage its rich NLP ecosystem and to easily integrate the neural experiment. While C would be faster for raw state transitions, Python allowed for faster iteration on the complex linguistic rules and easier evaluation against standard datasets like UniMorph.",
+      "tech_stack": [
+        "Python",
+        "Upcoming"
+      ],
+      "link": "https://github.com/yourusername/morph-fst",
+      "status": "In Progress"
     }
   ]
 }

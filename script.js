@@ -4,6 +4,13 @@ import { TypeWriter } from "./components/typingCard.js";
 import projectData from './projects.json' with { type: 'json' };
 import milestoneData from './milestone.json' with { type: 'json' };
 import { stars } from "./components/stars.js";
+import { Boot } from "./components/boot.js";
+
+
+const boot = new Boot();
+
+if(boot)
+boot.start();
 
 
 const PAGE_ORDER = ['index.html', 'about.html', 'projects.html', 'contact.html'];
@@ -75,6 +82,44 @@ const cleanupScrollNavigation = () => {
     }
     _scrollNav.cooldown = false;
 };
+
+function showToast(text)
+{
+
+    const toast = document.getElementById('scroll-toast');
+    if (!toast.classList.contains('toast-hidden')) return;
+
+    const originalContent = toast.innerHTML;
+
+
+    toast.classList.remove('toast-hidden');
+    toast.innerHTML = `<span> ${text} </span>`;
+    toast.classList.add("success");
+
+    setTimeout(() => 
+    {
+        toast.classList.add('toast-hidden');
+        setTimeout(() => 
+        {
+            toast.classList.remove('success');
+            toast.innerHTML = originalContent;
+        }, 500)
+    }, 2000);
+
+}
+
+async function copyToClipboard(text) 
+{
+    try 
+    {
+        await navigator.clipboard.writeText(text);
+        showToast("Link Copied");
+    }
+    catch(err)
+    {
+        console.error(err);
+    }  
+}
 
 // ── Core scroll navigation setup ──
 const setupScrollNavigation = () => {
@@ -190,6 +235,9 @@ const navigateTo = (url, dir = 'down') => {
                     console.error('Page has no #content element:', url);
                     return;
                 }
+                if(boot)
+                boot.destroy()
+
                 document.title = doc.title;
                 document.getElementById('content').innerHTML = contentEl.innerHTML;
                 window.history.pushState({ path: url }, '', url);
@@ -302,7 +350,11 @@ const renderSiteWiseComp = (currSite) => {
 
 
     if (currSite !== "about.html")
-        stars();
+    {
+        const starDelay = !boot._hasRun ? 4500 : 0;
+        setTimeout(() => stars(), starDelay);
+
+    }
 
     if (currSite === "projects.html") {
         const container = document.getElementById('project-list');
@@ -361,13 +413,48 @@ const renderprojectCards = () => {
     }
 
     //add event listener
+    // const list = document.getElementById("project-list");
+    // list.addEventListener("click", (e) => {
+    //     if (!e)
+    //         return;
+    //     const card = e.target.closest('.project-card');
+    //     if (!card) return;
+    //     card.classList.toggle('is-flipped');
+
+    // })
+
+    // list.addEventListener("click",(e)=>{
+    //     if(!e) return;
+    //     const git = e.target.closest(".github");
+    //     if(!git) return;
+
+    //     e.preventDefault();
+    // })
+
+
+    //combine both
     const list = document.getElementById("project-list");
     list.addEventListener("click", (e) => {
         if (!e)
             return;
         const card = e.target.closest('.project-card');
-        if (!card) return;
-        card.classList.toggle('is-flipped');
+        const git = e.target.closest(".github");
+
+        if (!card && !git) return;
+
+        if(git)
+        {
+            // alert("DONE");
+            e.preventDefault();
+            const link = git.getAttribute('href');
+            copyToClipboard(link);
+
+        }
+        else
+        {
+                card.classList.toggle('is-flipped');
+                
+        }
 
     })
 }
@@ -609,5 +696,7 @@ const renderAboutPage = () => {
 }
 
 window.onpopstate = () => location.reload();
+
+
 
 
