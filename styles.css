@@ -63,6 +63,35 @@
     --spaceXl: 4rem;
 
 
+
+    --cardBg: rgba(30, 30, 35, 0.4);
+    --cardBorder: rgba(255, 255, 255, 0.08);
+    --cardShadow: rgba(0, 0, 0, 0.4);
+    --cardShadowInset: rgba(255, 255, 255, 0.1);
+    
+    --cardBgHover: rgba(45, 45, 55, 0.6);
+    --cardBorderHover: rgba(255, 255, 255, 0.2);
+    --cardShadowHover: rgba(0, 0, 0, 0.6);
+    --cardShadowInsetHover: rgba(255, 255, 255, 0.2);
+    
+    --gradientCyanHalf: rgba(6, 182, 212, 0.5);
+    --gradientPinkHalf: rgba(236, 72, 153, 0.5);
+    
+    --cardTitleBg: rgba(20, 20, 25, 0.8);
+    --cardTitleBorder: rgba(255, 255, 255, 0.05);
+    --cardTitleBgHover: rgba(30, 30, 35, 0.9);
+    
+    --accentPink: #ec4899;
+    --accentCyan: #06b6d4;
+    
+    --textTitleStrong: rgba(255, 255, 255, 0.95);
+    --textMutedCard: rgba(255, 255, 255, 0.55);
+    --textPill: rgba(255, 255, 255, 0.8);
+    
+    --pillBg: rgba(255, 255, 255, 0.05);
+    --pillBorder: rgba(255, 255, 255, 0.1);
+
+
 }
 
 body.dark-mode {
@@ -111,6 +140,7 @@ body.dark-mode {
     --tagBg: rgba(168, 85, 247, 0.1);
     --tagText: #c084fc;
     --tagBorder: rgba(168, 85, 247, 0.25);
+    
 }
 
 
@@ -297,6 +327,7 @@ input:checked+.slider:before {
 
 .index-body {
     min-height: 200vh;
+    z-index: 0;
 
 }
 
@@ -315,7 +346,19 @@ input:checked+.slider:before {
     width: 100vw;
     height: 100vh;
     z-index: 50;
+
+    animation: heroFade linear forwards;
+    animation-timeline: scroll();
+    animation-range: 150vh 200vh
 }
+
+
+
+@keyframes heroFade {
+    from { opacity: 1; pointer-events: auto; }
+    to   { opacity: 0; pointer-events: none; }
+}
+
 
 .hero-title {
     font-weight: 800;
@@ -1963,4 +2006,231 @@ input:checked+.slider:before {
 #content {
     will-change: opacity, transform;
 } */
+
+
+
+.horizontal-cards {
+    height: 300vh;
+    position: relative;
+    z-index: 1;
+    overflow-x: clip;
+}
+
+.innerzone {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+}
+
+#cards {
+    display: flex;
+    gap: 4rem;
+    padding: 0 10vw;
+    padding-right: 12vw;
+    will-change: transform;
+}
+
+
+
+
+
+
+/* ── Base Card ── */
+.card {
+    flex-shrink: 0;
+    width: 400px; 
+    height: 60vh;
+    padding: 3rem;
+    gap: 1.5rem;
+    
+    background: var(--cardBg); 
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    
+    border-radius: 32px; 
+    
+    border: 1px solid var(--cardBorder);
+    box-shadow: 0 30px 60px var(--cardShadow), 
+                inset 0 1px 0 var(--cardShadowInset);
+    
+    padding: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    position: relative;
+    overflow: hidden;
+    
+    transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+                background 0.4s ease,
+                border-color 0.4s ease;
+}
+
+.card:hover {
+    transform: translateY(-4px) scale(1.02); 
+    background: var(--cardBgHover);
+    border-color: var(--cardBorderHover);
+    box-shadow: 0 40px 80px var(--cardShadowHover), 
+                inset 0 1px 0 var(--cardShadowInsetHover);
+}
+
+.card::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--gradientCyanHalf), var(--gradientPinkHalf));
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.card:hover::after {
+    opacity: 1;
+}
+
+.card-title {
+    width: 380px;
+    background: linear-gradient(145deg, var(--cardTitleBg), transparent 80%);
+    border: 1px solid var(--cardTitleBorder);
+    justify-content: center;
+    cursor: default;
+}
+
+.card-title:hover {
+    transform: none; 
+    box-shadow: none;
+    background: linear-gradient(145deg, var(--cardTitleBgHover), transparent 80%);
+}
+
+.card-title::after {
+    opacity: 1;
+    background: linear-gradient(90deg, var(--accent), var(--accentPink), var(--accentCyan));
+}
+
+.title-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.card-tag {
+    font-size: 0.6rem;
+    font-weight: 800;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid var(--borderAccent);
+    background: var(--accentLight);
+    padding: 4px 12px;
+    border-radius: 20px;
+    align-self: flex-start;
+}
+
+.card-heading {
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    font-weight: 900;
+    line-height: 1.1;
+    margin: 0;
+    letter-spacing: -0.04em;
+    background: var(--textTitleColor);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.card-desc {
+    font-size: var(--textSm);
+    color: var(--textMuted);
+    line-height: 1.7;
+    margin: 0;
+}
+
+.scroll-hint {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 0.5rem;
+}
+
+.scroll-hint span {
+    display: block;
+    width: 6px;
+    height: 6px;
+    border-right: 1.5px solid var(--accent);
+    border-bottom: 1.5px solid var(--accent);
+    transform: rotate(-45deg);
+    animation: hintPulse 1.6s ease-in-out infinite;
+}
+
+.scroll-hint span:nth-child(2) { animation-delay: 0.15s; }
+.scroll-hint span:nth-child(3) { animation-delay: 0.30s; }
+
+.scroll-hint p {
+    font-size: 0.65rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--textMuted);
+    margin: 0;
+}
+
+@keyframes hintPulse {
+    0%, 100% { opacity: 0.2; }
+    50%       { opacity: 1;   }
+}
+
+.achievementTitle {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--textTitleStrong);
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+}
+
+.achievementDesc {
+    font-size: 1.05rem;
+    color: var(--textMutedCard);
+    line-height: 1.8;
+    margin: 0;
+    flex: 1;
+}
+
+.achievement-year {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: var(--textPill);
+    padding: 8px 16px;
+    background: var(--pillBg);
+    border: 1px solid var(--pillBorder);
+    border-radius: 30px;
+    margin-top: auto;
+    align-self: flex-start;
+    backdrop-filter: blur(10px);
+}
+
+.card a {
+    font-size: var(--textSm);
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: gap 0.2s ease;
+    align-self: flex-start;
+}
+
+.card a::after { content: '→'; }
+.card a:hover  { gap: 8px; }
+
+@media (prefers-reduced-motion: reduce) {
+    .scroll-hint span { animation: none; opacity: 0.5; }
+    .card { transition: none; }
+}
 

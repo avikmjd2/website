@@ -1,0 +1,28 @@
+{
+  "achievements": [
+    {
+      "year": "2026",
+      "title": "Winner – Pixelate (ERC)",
+      "desc": "Secured top placement in the Electronics and Robotics Club's Pixelate competition.",
+      "link": null
+    },
+    {
+      "year": "2026",
+      "title": "Winner – Worst UI Hackathon (OSDG)",
+      "desc": "Won the Open Source Developers Group event by creatively engineering an intentionally frustrating and unconventional user experience.",
+      "link": null
+    },
+    {
+      "year": "2026",
+      "title": "Campus Tech Team Inductions",
+      "desc": "Selected to contribute to the technical initiatives for the Student Alumni Connect Cell (SACC), The Gaming Club (TGC), and the quantum club.",
+      "link": null
+    },
+    {
+      "year": "2025",
+      "title": "Admitted to IIIT Hyderabad",
+      "desc": "Began my UG1 journey pursuing a Dual Degree in B.Tech Computer Science and MS by Research in Computational Linguistics.",
+      "link": null
+    }
+  ]
+}

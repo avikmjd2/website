@@ -5,6 +5,9 @@ import projectData from './projects.json' with { type: 'json' };
 import milestoneData from './milestone.json' with { type: 'json' };
 import { stars } from "./components/stars.js";
 import { Boot } from "./components/boot.js";
+import achievements from './achievement.json' with {type:'json'}
+import { Achievement } from "./components/achievementCard.js";
+import { initHorizontalScroll } from "./components/horizontalScroll.js";
 
 
 const boot = new Boot();
@@ -356,6 +359,17 @@ const renderSiteWiseComp = (currSite) => {
 
     }
 
+    if (currSite === "index.html" || currSite === "/")
+    {
+        const containerAchievement = document.getElementById('cards');
+        if(containerAchievement)
+        {
+            containerAchievement.innerHTML = "";
+            renderAchievementCards();
+            initHorizontalScroll();
+        }
+    }
+
     if (currSite === "projects.html") {
         const container = document.getElementById('project-list');
 
@@ -693,6 +707,35 @@ const setUpContactForm = () => {
 
 const renderAboutPage = () => {
     initTimeLine(milestoneData.milestones);
+}
+
+function renderAchievementCards()
+{
+    
+    const container = document.getElementById('cards');
+    if (!container) return;
+
+    const titleCard = document.createElement('div');
+    titleCard.className = 'card card-title';
+    titleCard.innerHTML = `
+    <div class="title-inner">
+        <span class="card-tag">Portfolio</span>
+        <h2 class="card-heading">Recent<br>Achievements</h2>
+        <p class="card-desc">A few things I've built, won, and learned along the way.</p>
+        <div class="scroll-hint">
+            <span></span><span></span><span></span>
+            <p>scroll</p>
+        </div>
+    </div>
+`;
+    container.appendChild(titleCard);
+
+
+    achievements.achievements.forEach((achieve)=>{
+        const newAchieve = new Achievement(achieve.title,achieve.desc,achieve.year,achieve.link);
+        newAchieve.render("cards");
+
+    })
 }
 
 window.onpopstate = () => location.reload();
