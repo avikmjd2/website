@@ -14,7 +14,7 @@
     
 
     <style>
-        body { background-color: #121216; color: #ffffff; margin: 0; }
+        body { background-color: #0d0d1a; color: #f0ece4; margin: 0; }
         .main-nav { display: flex; justify-content: space-between; }
     </style>
 
@@ -49,7 +49,11 @@
                 <span class="slider"></span>
             </label>
         </div>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
     </nav>
+    <div class="nav-overlay" id="nav-overlay"></div>
 
     
 
@@ -60,7 +64,7 @@
                 <h1 class="hero-title">Avik Majumder</h1>
 
                 <div class="picture-box">
-                    <img src="public/home-bg.jpg" alt="Avik">
+                    <img src="public/imageSelf.png" alt="Avik" fetchpriority="high" decoding="async">
                 </div>
             </div>
             <div class="scroll-spacer" style="height: 200vh;"></div>

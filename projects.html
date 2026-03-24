@@ -13,7 +13,7 @@
 
     <link rel="preload" href="./font/outfit/outfit-v15-latin-700.woff2" as="font" type="font/woff2" crossorigin>
     <style>
-        body { background-color: #121216; color: #ffffff; margin: 0; }
+        body { background-color: #0d0d1a; color: #f0ece4; margin: 0; }
         .main-nav { display: flex; justify-content: space-between; }
     </style>
 
@@ -39,7 +39,11 @@
                 <span class="slider"></span>
             </label>
         </div>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
     </nav>
+    <div class="nav-overlay" id="nav-overlay"></div>
 
     <div id="content">
         <div class="tag-container hidden" id="tag-container">

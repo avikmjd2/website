@@ -5,7 +5,19 @@ export function initHorizontalScroll() {
     if (!section || !track) 
         return;
 
+    // Skip horizontal scroll on mobile — cards stack vertically via CSS
+    if (window.innerWidth <= 768) {
+        section.style.height = '';
+        track.style.transform = '';
+        return;
+    }
+
     const setHeight = () => {
+        if (window.innerWidth <= 768) {
+            section.style.height = '';
+            track.style.transform = '';
+            return;
+        }
         section.style.height = `${window.innerHeight + track.scrollWidth}px`;
     };
 
@@ -13,6 +25,8 @@ export function initHorizontalScroll() {
     window.addEventListener('resize', setHeight);
 
     const onScroll = () => {
+        if (window.innerWidth <= 768) return;
+        
         const rect = section.getBoundingClientRect();
         const total = section.offsetHeight - window.innerHeight;
         if (total <= 0) return;

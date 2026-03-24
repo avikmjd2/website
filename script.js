@@ -67,6 +67,34 @@ const setupNavInteractions = () => {
         const mode = document.body.classList.contains('dark-mode') ? 'dark' : 'light';
         localStorage.setItem('theme', mode);
     });
+
+    // ── Hamburger menu toggle ──
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.querySelector('.nav-links');
+    const overlay = document.getElementById('nav-overlay');
+
+    if (hamburger && navLinks) {
+        const closeNav = () => {
+            hamburger.classList.remove('active');
+            navLinks.classList.remove('open');
+            if (overlay) overlay.classList.remove('show');
+        };
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navLinks.classList.toggle('open');
+            if (overlay) overlay.classList.toggle('show');
+        });
+
+        if (overlay) {
+            overlay.addEventListener('click', closeNav);
+        }
+
+        // Close nav when a link is clicked
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', closeNav);
+        });
+    }
 };
 
 // ── Cleanup old scroll listeners/observers ──
