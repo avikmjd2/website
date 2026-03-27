@@ -29,7 +29,8 @@ export class Boot {
         if (this._hasRun) { return; }
         this._hasRun = true;
 
-        const isHome = window.location.pathname === '/' || window.location.pathname === '/index.html'
+        const path = window.location.pathname;
+        const isHome = path.substring(path.lastIndexOf('/') + 1) === '' || path.substring(path.lastIndexOf('/') + 1) === 'index.html'
 
         if (!isHome) { this.skip(); return; }
 
