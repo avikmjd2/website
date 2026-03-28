@@ -11,6 +11,8 @@ export function initTimeLine(milestones) {
 
     if (container && milestones && milestones.length > 0) {
         container.innerHTML = '';
+        container.setAttribute('role', 'list');
+        container.setAttribute('aria-label', 'Career Timeline');
 
         milestones.forEach((m, i) => {
             const side = m.side || (i % 2 === 0 ? 'left' : 'right');
@@ -19,22 +21,25 @@ export function initTimeLine(milestones) {
             const el = document.createElement('div');
             el.className = `ms ms-${side}`;
             el.id = `ms-${i}`;
+            el.setAttribute('role', 'listitem');
+            el.setAttribute('tabindex', '0');
+            el.setAttribute('aria-label', `Milestone: ${m.year}, ${m.title}`);
 
             let tagsHtml = '';
             if (m.tags && m.tags.length > 0) {
-                tagsHtml = `<div class="ms-tags">${m.tags.map(t => `<span class="ms-tag">${t}</span>`).join('')}</div>`;
+                tagsHtml = `<div class="ms-tags" aria-label="Technologies used: ${m.tags.join(', ')}">${m.tags.map(t => `<span class="ms-tag">${t}</span>`).join('')}</div>`;
             }
 
             let ctaHtml = '';
             if (isCurrent) {
-                ctaHtml = `<a href="projects.html" class="ms-cta">Explore My Projects →</a>`;
+                ctaHtml = `<a href="projects.html" class="ms-cta" aria-label="Explore My Projects related to this milestone">Explore My Projects →</a>`;
             }
 
             el.innerHTML = `
-                <div class="ms-dot ${isCurrent ? 'ms-dot-now' : ''}"></div>
+                <div class="ms-dot ${isCurrent ? 'ms-dot-now' : ''}" aria-hidden="true"></div>
                 <div class="ms-card ${isCurrent ? 'ms-card-now' : ''}">
-                    <div class="ms-year">${m.year}</div>
-                    <h2 class="ms-title">${m.title}</h2>
+                    <div class="ms-year" aria-hidden="true">${m.year}</div>
+                    <h2 class="ms-title" aria-hidden="true">${m.title}</h2>
                     <p class="ms-text">${m.description}</p>
                     ${tagsHtml}
                     ${ctaHtml}

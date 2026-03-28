@@ -29,6 +29,11 @@
 </head>
 
 <body>
+    <script>
+        if (localStorage.getItem('theme') === 'dark') {
+            document.body.classList.add('dark-mode');
+        }
+    </script>
     <nav class="main-nav">
         <div class="logo">NAVBAR</div>
         <ul class="nav-links">

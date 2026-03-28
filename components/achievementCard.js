@@ -12,6 +12,7 @@ export class Achievement
     {
         const newCard = document.createElement('div');
         newCard.classList.add("card");
+        newCard.setAttribute("tabindex", "0");
         newCard.innerHTML = `
         <div class="achievementTitle"> ${this.title} </div>
         <p class="achievementDesc">${this.desc}</p>

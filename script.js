@@ -64,18 +64,16 @@ const setupNavInteractions = () => {
     document.body.classList.toggle('dark-mode', isDark);
     themeToggle.checked = isDark;
 
+    themeToggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+
     if (themeToggle.dataset.initialized) return;
     themeToggle.dataset.initialized = 'true';
-
-    // if (localStorage.getItem('theme') === 'dark') {
-    //     document.body.classList.add('dark-mode');
-    //     themeToggle.checked = true;
-    // }
 
     themeToggle.addEventListener('change', () => {
         document.body.classList.toggle('dark-mode');
         const mode = document.body.classList.contains('dark-mode') ? 'dark' : 'light';
         localStorage.setItem('theme', mode);
+        themeToggle.setAttribute('aria-label', mode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
     });
 
     // ── Hamburger menu toggle ──
@@ -84,15 +82,24 @@ const setupNavInteractions = () => {
     const overlay = document.getElementById('nav-overlay');
 
     if (hamburger && navLinks) {
+        // Initialize ARIA for hamburger
+        hamburger.setAttribute('aria-expanded', 'false');
+        hamburger.setAttribute('aria-controls', 'nav-links'); // Assuming navLinks has or needs an ID, but valid standard context
+        navLinks.id = navLinks.id || 'primary-nav';
+        hamburger.setAttribute('aria-controls', navLinks.id);
+
         const closeNav = () => {
             hamburger.classList.remove('active');
             navLinks.classList.remove('open');
+            hamburger.setAttribute('aria-expanded', 'false');
             if (overlay) overlay.classList.remove('show');
         };
 
         hamburger.addEventListener('click', () => {
+            const isExpanding = !hamburger.classList.contains('active');
             hamburger.classList.toggle('active');
             navLinks.classList.toggle('open');
+            hamburger.setAttribute('aria-expanded', isExpanding ? 'true' : 'false');
             if (overlay) overlay.classList.toggle('show');
         });
 
@@ -500,9 +507,16 @@ const renderprojectCards = () => {
 
     //combine both
     const list = document.getElementById("project-list");
-    list.addEventListener("click", (e) => {
-        if (!e)
-            return;
+
+    const handleProjectInteraction = (e) => {
+        if (!e) return;
+        
+        // If it's a keydown event, only proceed on Enter or Space
+        if (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ') return;
+        
+        // Prevent default spacebar scrolling if it's a project card
+        if (e.type === 'keydown' && e.key === ' ') e.preventDefault();
+
         const card = e.target.closest('.project-card');
         const git = e.target.closest(".github");
 
@@ -522,7 +536,10 @@ const renderprojectCards = () => {
                 
         }
 
-    })
+    };
+
+    list.addEventListener("click", handleProjectInteraction);
+    list.addEventListener("keydown", handleProjectInteraction);
 }
 
 
@@ -558,20 +575,27 @@ function setUpTagFilter() {
 
 
     if (btn && page && container) {
+        btn.setAttribute('aria-haspopup', 'dialog');
+        btn.setAttribute('aria-expanded', 'false');
+        btn.setAttribute('aria-controls', 'tag-container');
+
         btn.onclick = () => {
             _scrollNav.cooldown = true;
             setTimeout(() => { _scrollNav.cooldown = false; }, 1000);
             page.classList.toggle("hidden");
             container.classList.toggle("hidden");
+            btn.setAttribute('aria-expanded', 'true');
         };
     }
 
     if (close && page && container) {
+        close.setAttribute('aria-label', 'Close filter dialog');
         close.onclick = () => {
             _scrollNav.cooldown = true;
             setTimeout(() => { _scrollNav.cooldown = false; }, 1000);
             page.classList.toggle("hidden");
             container.classList.toggle("hidden");
+            if (btn) btn.setAttribute('aria-expanded', 'false');
         };
     }
 }
@@ -586,9 +610,9 @@ function setUpFilter() {
     const allTags = new Set();
     projectData.projects.forEach(p => p.tech_stack.forEach(t => allTags.add(t)));
 
-    group.innerHTML = Array.from(allTags).map(tag => `
-        <label class="checkbox-item">
-            <input type="checkbox" value="${tag}" class="filter-checkbox">
+    group.innerHTML = Array.from(allTags).map((tag, i) => `
+        <label class="checkbox-item" for="filter-tag-${i}">
+            <input type="checkbox" id="filter-tag-${i}" value="${tag}" class="filter-checkbox" aria-label="Filter by ${tag}">
             ${tag}
         </label>
     `).join('');

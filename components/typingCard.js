@@ -14,6 +14,9 @@ export class TypeWriter
 
         this._timeOutId = null;
 
+        // Initialize ARIA attributes for the typewriter container
+        this.element.setAttribute('aria-live', 'polite');
+        this.element.setAttribute('aria-atomic', 'true');
 
         this.type();
 
@@ -30,7 +33,7 @@ export class TypeWriter
         else
             this.currentText = stringType.substring(0, this.currentText.length + 1);
 
-        this.element.innerHTML = `<span class="typed-text">${this.currentText}</span>`;
+        this.element.innerHTML = `<span class="typed-text" aria-hidden="true">${this.currentText}</span><span class="visually-hidden">${stringType}</span>`;
 
         let change;
         if(this.isErasing)
