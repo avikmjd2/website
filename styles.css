@@ -634,7 +634,7 @@ input:checked+.slider:before {
 }
 
 .project-card.is-flipped:hover .card-inner {
-    transform: rotateY(180deg) translateY(-6px); 
+    transform: rotateY(180deg) translateY(-6px);
 }
 
 .project-card:hover .card-front,
@@ -2450,7 +2450,8 @@ input:checked+.slider:before {
 @media (max-width: 768px) {
 
     /* Stop horizontal scrolling on mobile */
-    html, body {
+    html,
+    body {
         overflow-x: hidden;
         width: 100%;
         position: relative;
@@ -2833,14 +2834,14 @@ input:checked+.slider:before {
         border-radius: 20px;
         padding: 16px;
     }
-    
+
     .toast-buttons {
         display: flex;
         gap: 15px;
         justify-content: center;
         width: 100%;
     }
-    
+
     #toast-yes {
         flex: 1;
         padding: 8px 0;
@@ -3008,14 +3009,15 @@ input:checked+.slider:before {
 
 
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
 }
 
 /* --- Accessibility --- */
@@ -3038,8 +3040,8 @@ input:checked+.slider:before {
     border-radius: 4px;
 }
 
-.card:focus-visible, 
-.ms:focus-visible, 
+.card:focus-visible,
+.ms:focus-visible,
 .project-card:focus-visible {
     outline-offset: 8px;
     border-radius: 32px;
