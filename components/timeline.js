@@ -107,24 +107,33 @@ export function initTimeLine(milestones) {
         return len;
     }
 
+    let scrollTicking = false;
+
     function onScroll() {
-        const rect = wrap.getBoundingClientRect();
-        const total = rect.height - window.innerHeight;
-        if (total <= 0) return;
-
-        const scrolled = -rect.top;
-        const pct = Math.max(0, Math.min(1, scrolled / total));
-
-        if (pathLen > 0) {
-            fillPath.setAttribute('stroke-dashoffset', pathLen * (1 - pct));
-        }
-
-        if (traveler && pathLen > 0) {
-            try {
-                const point = fillPath.getPointAtLength(pct * pathLen);
-                traveler.setAttribute('cx', point.x);
-                traveler.setAttribute('cy', point.y);
-            } catch (e) {}
+        if (!scrollTicking) {
+            window.requestAnimationFrame(() => {
+                const rect = wrap.getBoundingClientRect();
+                const total = rect.height - window.innerHeight;
+                
+                if (total > 0) {
+                    const scrolled = -rect.top;
+                    const pct = Math.max(0, Math.min(1, scrolled / total));
+                    
+                    if (pathLen > 0) {
+                        fillPath.setAttribute('stroke-dashoffset', pathLen * (1 - pct));
+                    }
+                    
+                    if (traveler && pathLen > 0) {
+                        try {
+                            const point = fillPath.getPointAtLength(pct * pathLen);
+                            traveler.setAttribute('cx', point.x);
+                            traveler.setAttribute('cy', point.y);
+                        } catch (e) {}
+                    }
+                }
+                scrollTicking = false;
+            });
+            scrollTicking = true;
         }
     }
 
