@@ -1088,7 +1088,14 @@ input:checked+.slider:before {
 
 /* Keep the glowing fill path always using the accent */
 #road-fill {
-    stroke: url(#roadGrad);
+    stroke: url(#grad);
+    filter: drop-shadow(0px 0px 8px rgba(220, 165, 75, 0.6));
+    will-change: stroke-dashoffset;
+}
+
+#traveler {
+    filter: drop-shadow(0px 0px 10px rgba(220, 165, 75, 0.9));
+    will-change: cx, cy;
 }
 
 #stars-canvas {
