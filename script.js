@@ -25,6 +25,10 @@ let _scrollNav = {
     timeoutId: null
 };
 
+let _typeWriterInstance = null;
+let _timelineDestroy = null;
+
+
 const getCurrentPageFile = () => {
     const path = window.location.pathname;
     const file = path.substring(path.lastIndexOf('/') + 1);
@@ -50,6 +54,12 @@ const setupNavInteractions = () => {
     const themeToggle = document.getElementById('theme-toggle');
     if (!themeToggle) return;
 
+    if(!localStorage.getItem('theme'))
+    {
+        // const mode = document.body.classList.contains('dark-mode') ? 'dark' : 'light';
+        localStorage.setItem('theme', "dark");
+    }
+
     const isDark = localStorage.getItem('theme') === 'dark';
     document.body.classList.toggle('dark-mode', isDark);
     themeToggle.checked = isDark;
@@ -57,10 +67,10 @@ const setupNavInteractions = () => {
     if (themeToggle.dataset.initialized) return;
     themeToggle.dataset.initialized = 'true';
 
-    if (localStorage.getItem('theme') === 'dark') {
-        document.body.classList.add('dark-mode');
-        themeToggle.checked = true;
-    }
+    // if (localStorage.getItem('theme') === 'dark') {
+    //     document.body.classList.add('dark-mode');
+    //     themeToggle.checked = true;
+    // }
 
     themeToggle.addEventListener('change', () => {
         document.body.classList.toggle('dark-mode');
@@ -246,6 +256,20 @@ document.addEventListener('DOMContentLoaded', init);
 // ── SPA navigation ──
 const navigateTo = (url, dir = 'down') => {
     cleanupScrollNavigation();
+
+     if (_typeWriterInstance) 
+    {      
+        _typeWriterInstance.destroy();
+        _typeWriterInstance = null;
+    }
+
+    if (_timelineDestroy) 
+    {
+        _timelineDestroy();
+        _timelineDestroy = null;
+    }
+
+
     const contentDiv = document.getElementById('content');
 
     if (dir == "up")
@@ -297,7 +321,9 @@ const navigateTo = (url, dir = 'down') => {
 };
 
 document.addEventListener('click', (e) => {
-    if (e.target.tagName === 'A' && e.target.getAttribute('href').endsWith('.html')) {
+
+    const href = e.target.getAttribute('href');
+    if (e.target.tagName === 'A' && href && e.target.getAttribute('href').endsWith('.html')) {
         e.preventDefault();
         const url = e.target.getAttribute('href');
         navigateTo(url);
@@ -637,7 +663,7 @@ function renderContactText() {
         eraseSpeed: 50,
         pauseDuration: 1500
     };
-    new TypeWriter(target, config);
+    _typeWriterInstance =  new TypeWriter(target, config);
 }
 
 
@@ -734,7 +760,7 @@ const setUpContactForm = () => {
 
 
 const renderAboutPage = () => {
-    initTimeLine(milestoneData.milestones);
+    _timelineDestroy = initTimeLine(milestoneData.milestones);
 }
 
 function renderAchievementCards()
@@ -766,7 +792,7 @@ function renderAchievementCards()
     })
 }
 
-window.onpopstate = () => location.reload();
+
 
 
 

@@ -3,13 +3,11 @@ export function initTimeLine(milestones) {
     const bgPath = document.getElementById('road-bg');
     const fillPath = document.getElementById('road-fill');
     const traveler = document.getElementById('traveler');
-    const canvas = document.getElementById('stars-canvas');
     const container = document.getElementById('milestones');
 
     if (!svg || !bgPath || !fillPath) return;
 
     const wrap = document.querySelector('.about-wrap');
-
 
     if (container && milestones && milestones.length > 0) {
         container.innerHTML = '';
@@ -50,50 +48,6 @@ export function initTimeLine(milestones) {
     const allMs = document.querySelectorAll('.ms');
     const footerCards = document.querySelectorAll('[data-reveal]');
 
-    // ───────────────────────────────────────────
-    // 2. STARS BACKGROUND
-    // ───────────────────────────────────────────
-    if (canvas) {
-        const ctx = canvas.getContext('2d');
-        const stars = [];
-        const COUNT = 120;
-
-        function initStars() {
-            canvas.width = wrap.offsetWidth;
-            canvas.height = wrap.offsetHeight;
-            stars.length = 0;
-            for (let i = 0; i < COUNT; i++) {
-                stars.push({
-                    x: Math.random() * canvas.width,
-                    y: Math.random() * canvas.height,
-                    r: Math.random() * 1.4 + 0.3,
-                    a: Math.random() * 0.5 + 0.1,
-                    speed: Math.random() * 0.005 + 0.002
-                });
-            }
-        }
-
-        function drawStars() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            const t = Date.now();
-            stars.forEach(s => {
-                const flicker = Math.sin(t * s.speed) * 0.3 + 0.7;
-                ctx.beginPath();
-                ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-                ctx.fillStyle = `rgba(255,255,255,${s.a * flicker})`;
-                ctx.fill();
-            });
-            requestAnimationFrame(drawStars);
-        }
-
-        initStars();
-        drawStars();
-        window.addEventListener('resize', initStars);
-    }
-
-    // ───────────────────────────────────────────
-    // 3. BUILD THE WINDING SVG PATH
-    // ───────────────────────────────────────────
     let pathLen = 0;
 
     function buildPath() {
@@ -104,7 +58,6 @@ export function initTimeLine(milestones) {
         svg.setAttribute('height', h);
         svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
 
-        // Collect waypoints: hero orb → each ms-dot → bottom
         const pts = [];
         const heroOrb = document.querySelector('.hero-orb');
         if (heroOrb) {
@@ -125,12 +78,10 @@ export function initTimeLine(milestones) {
             }
         });
 
-        // End point
         pts.push({ x: w / 2, y: h - 60 });
 
         if (pts.length < 2) return 0;
 
-        // Build smooth bezier curve
         let d = `M ${pts[0].x} ${pts[0].y}`;
         for (let i = 1; i < pts.length; i++) {
             const prev = pts[i - 1];
@@ -143,10 +94,7 @@ export function initTimeLine(milestones) {
         bgPath.setAttribute('d', d);
         fillPath.setAttribute('d', d);
 
-        // Get total path length
         const len = fillPath.getTotalLength();
-
-        // Set stroke-dasharray to total length so we can reveal it with dashoffset
         fillPath.setAttribute('stroke-dasharray', len);
         fillPath.setAttribute('stroke-dashoffset', len);
 
@@ -154,9 +102,6 @@ export function initTimeLine(milestones) {
         return len;
     }
 
-    // ───────────────────────────────────────────
-    // 4. SCROLL HANDLER
-    // ───────────────────────────────────────────
     function onScroll() {
         const rect = wrap.getBoundingClientRect();
         const total = rect.height - window.innerHeight;
@@ -165,68 +110,51 @@ export function initTimeLine(milestones) {
         const scrolled = -rect.top;
         const pct = Math.max(0, Math.min(1, scrolled / total));
 
-        // Animate path fill — reveal the colored path up to current scroll
         if (pathLen > 0) {
-            const offset = pathLen * (1 - pct);
-            fillPath.setAttribute('stroke-dashoffset', offset);
+            fillPath.setAttribute('stroke-dashoffset', pathLen * (1 - pct));
         }
 
-        // Move traveler dot along path
         if (traveler && pathLen > 0) {
             try {
                 const point = fillPath.getPointAtLength(pct * pathLen);
                 traveler.setAttribute('cx', point.x);
                 traveler.setAttribute('cy', point.y);
-            } catch (e) { /* path not ready */ }
+            } catch (e) {}
         }
-
-        // Activate milestones when scrolled past their dot
-        allMs.forEach(ms => {
-            const dot = ms.querySelector('.ms-dot');
-            if (!dot) return;
-            const dotRect = dot.getBoundingClientRect();
-            const trigger = window.innerHeight * 0.7;
-            if (dotRect.top < trigger) {
-                ms.classList.add('active');
-            }
-        });
-
-        // Footer card reveals
-        footerCards.forEach(card => {
-            const r = card.getBoundingClientRect();
-            if (r.top < window.innerHeight * 0.85) {
-                card.classList.add('show');
-            }
-        });
     }
 
-    window.addEventListener('scroll', onScroll, { passive: true });
-
-    // ───────────────────────────────────────────
-    // 5. INITIALIZE — wait for layout to settle
-    // ───────────────────────────────────────────
-    // Use multiple rAF + setTimeout to ensure DOM is fully laid out
-    requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-            buildPath();
-            onScroll();
+    const msObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('active');
+                msObserver.unobserve(entry.target);
+            }
         });
-    });
+    }, { threshold: 0, rootMargin: '0px 0px -30% 0px' });
 
-    // Also rebuild after a short delay for safety
+    allMs.forEach(ms => msObserver.observe(ms));
+
+    const cardObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('show');
+                cardObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0, rootMargin: '0px 0px -15% 0px' });
+
+    footerCards.forEach(card => cardObserver.observe(card));
+
+    const _onResize = () => { buildPath(); onScroll(); };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', _onResize);
+
     setTimeout(() => {
         buildPath();
         onScroll();
     }, 300);
 
-    window.addEventListener('resize', () => {
-        buildPath();
-        onScroll();
-    });
-
-    // ───────────────────────────────────────────
-    // 6. SCROLL PROGRESS BAR
-    // ───────────────────────────────────────────
     const progressBar = document.getElementById('scroll-progress');
     if (progressBar) {
         window.addEventListener('scroll', () => {
@@ -237,14 +165,18 @@ export function initTimeLine(milestones) {
         }, { passive: true });
     }
 
-    // ───────────────────────────────────────────
-    // 7. MOUSE AMBIENT GLOW
-    // ───────────────────────────────────────────
     const mouseGlow = document.getElementById('mouse-glow');
-    if (mouseGlow) {
-        window.addEventListener('mousemove', (e) => {
-            mouseGlow.style.left = e.clientX + 'px';
-            mouseGlow.style.top = e.clientY + 'px';
-        }, { passive: true });
-    }
+    const _onMouseMove = (e) => {
+        mouseGlow.style.left = e.clientX + 'px';
+        mouseGlow.style.top = e.clientY + 'px';
+    };
+    if (mouseGlow) window.addEventListener('mousemove', _onMouseMove, { passive: true });
+
+    return () => {
+        window.removeEventListener('scroll', onScroll);
+        window.removeEventListener('resize', _onResize);
+        if (mouseGlow) window.removeEventListener('mousemove', _onMouseMove);
+        msObserver.disconnect();
+        cardObserver.disconnect();
+    };
 }

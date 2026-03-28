@@ -58,17 +58,20 @@
                     <div class="form-group">
                         <label for="user-name">Name:</label>
                         <input type="text" id="user-name" name="name" required>
+                        <span class="error-msg"></span>  
                     </div>
 
 
                     <div class="form-group">
                         <label for="user-email">Email:</label>
                         <input type="email" id="user-email" name="email" required>
+                        <span class="error-msg"></span>  
                     </div>
 
                     <div class="form-group">
                         <label for="user-message">Message:</label>
                         <textarea id="user-message" name="message" rows="4" required></textarea>
+                        <span class="error-msg"></span>  
                     </div>
 
                     <button type="submit">Send Message</button>
@@ -76,6 +79,11 @@
             </div>
 
 
+        </div>
+        <div id="success-state" class="hidden">
+            <h3>Message Sent!</h3>
+            <p>Thank you for reaching out. I'll get back to you soon.</p>
+            <button id="reset-form-btn">Send Another Message</button>
         </div>
     </div>
 
@@ -87,11 +95,6 @@
         </div>
     </div>
 
-    <div id="success-state" class="hidden">
-        <h3>Message Sent!</h3>
-        <p>Thank you for reaching out. I'll get back to you soon.</p>
-        <button id="reset-form-btn">Send Another Message</button>
-    </div>
     
 
 <footer class="site-footer">

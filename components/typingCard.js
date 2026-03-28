@@ -12,6 +12,8 @@ export class TypeWriter
         this.currentText = '';
         this.isErasing = false;
 
+        this._timeOutId = null;
+
 
         this.type();
 
@@ -48,6 +50,12 @@ export class TypeWriter
             change = 500;
         }
 
-        setTimeout(() => this.type(), change);
+        this._timeoutId = setTimeout(() => this.type(), change);
+    }
+
+
+    destroy() 
+    {
+        clearTimeout(this._timeoutId);
     }
 }
