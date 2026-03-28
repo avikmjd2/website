@@ -2906,6 +2906,28 @@ input:checked+.slider:before {
     color: var(--accent);
 }
 
+.footer-resume-btn {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--bgBase);
+    background: var(--accent);
+    padding: 0.5rem 1.25rem;
+    border-radius: 20px;
+    text-decoration: none;
+    transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    border: 1px solid var(--accent);
+}
+
+.footer-resume-btn:hover {
+    background: transparent;
+    color: var(--accent);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(184, 134, 11, 0.3);
+}
+
 .footer-socials {
     display: flex;
     gap: 1.5rem;
