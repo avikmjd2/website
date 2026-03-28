@@ -1,10 +1,14 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Home</title>
+    <script>
+        document.documentElement.classList.remove('no-js');
+        document.documentElement.classList.add('js-enabled');
+    </script>
     <!-- <link rel="stylesheet" href="styles.css"> -->
     <!-- <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -84,6 +88,33 @@
             <div class="innerzone">
                 <div id="cards">
                     <!-- All the cards having class card -->
+                    <noscript>
+                        <div class="card card-title" style="margin-bottom: 2rem;">
+                            <div class="title-inner">
+                                <span class="card-tag">Portfolio</span>
+                                <h2 class="card-heading">Recent<br>Achievements</h2>
+                                <p class="card-desc">A few things I've built, won, and learned along the way.</p>
+                            </div>
+                        </div>
+                        <div class="card" style="margin-bottom: 2rem;">
+                            <div class="card-top">
+                                <h3 class="card-title">Inter-College Hackathon Winner</h3>
+                                <p class="card-desc">First place out of 50+ teams for building a real-time collaborative code editor.</p>
+                                <div class="card-meta">
+                                    <span class="card-year">2023</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card" style="margin-bottom: 2rem;">
+                            <div class="card-top">
+                                <h3 class="card-title">Dean's List</h3>
+                                <p class="card-desc">Awarded for academic excellence in Computer Science fundamental courses.</p>
+                                <div class="card-meta">
+                                    <span class="card-year">2024</span>
+                                </div>
+                            </div>
+                        </div>
+                    </noscript>
                 </div>
             </div>
         </div>

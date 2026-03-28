@@ -342,7 +342,7 @@ document.addEventListener("visibilitychange", (e) => {
             "scroll_loc_y": window.scrollY,
             "scroll_loc_x": window.scrollX,
         }
-        localStorage.setItem("scrollLoc", JSON.stringify(mydata));
+        sessionStorage.setItem("scrollLoc", JSON.stringify(mydata));
 
     }
 })
@@ -350,7 +350,7 @@ document.addEventListener("visibilitychange", (e) => {
 
 const loadData = () => {
     try {
-        const myData = localStorage.getItem("scrollLoc");
+        const myData = sessionStorage.getItem("scrollLoc");
         if (myData) {
             const actData = JSON.parse(myData)
 
@@ -375,7 +375,7 @@ const loadData = () => {
 
                 noBtn.onclick = () => {
                     toast.classList.add('toast-hidden');
-                    localStorage.removeItem("scrollLoc");
+                    sessionStorage.removeItem("scrollLoc");
                 };
 
                 setTimeout(() => toast.classList.add('toast-hidden'), 10000);
@@ -406,12 +406,10 @@ const renderSiteWiseComp = (currSite) => {
     console.log("Checking page for components:", currSite);
 
 
-    if (currSite !== "about.html")
-    {
-        const starDelay = !boot._hasRun ? 4500 : 0;
-        setTimeout(() => stars(), starDelay);
+    
+    const starDelay = !boot._hasRun ? 4500 : 0;
+    setTimeout(() => stars(), starDelay);
 
-    }
 
     if (currSite === "index.html" || currSite === "/")
     {

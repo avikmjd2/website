@@ -29,7 +29,7 @@
 
     --cardBg: #ffffff;
     --cardBorder: rgba(0, 0, 0, 0.07);
-    --cardBackBg: #faf7f0;
+    --cardBackBg: #ffffff;
     --cardText: #1a1a2e;
     --cardTextMuted: #5c5a6f;
     --cardAccent: #b8860b;
@@ -65,35 +65,33 @@
     --spaceLg: 2rem;
     --spaceXl: 4rem;
 
+    /* Achievement / Horizontal-scroll cards — light mode */
+    --cardBg: rgba(255, 255, 255, 0.85);
+    --cardBorder: rgba(184, 134, 11, 0.1);
+    --cardShadow: rgba(0, 0, 0, 0.06);
+    --cardShadowInset: rgba(255, 255, 255, 0.6);
 
+    --cardBgHover: rgba(255, 255, 255, 0.95);
+    --cardBorderHover: rgba(184, 134, 11, 0.22);
+    --cardShadowHover: rgba(0, 0, 0, 0.1);
+    --cardShadowInsetHover: rgba(255, 255, 255, 0.8);
 
-    --cardBg: rgba(30, 28, 24, 0.4);
-    --cardBorder: rgba(255, 255, 255, 0.08);
-    --cardShadow: rgba(0, 0, 0, 0.4);
-    --cardShadowInset: rgba(255, 255, 255, 0.1);
+    --gradientCyanHalf: rgba(184, 134, 11, 0.25);
+    --gradientPinkHalf: rgba(139, 105, 20, 0.25);
 
-    --cardBgHover: rgba(45, 40, 30, 0.6);
-    --cardBorderHover: rgba(255, 255, 255, 0.2);
-    --cardShadowHover: rgba(0, 0, 0, 0.6);
-    --cardShadowInsetHover: rgba(255, 255, 255, 0.2);
+    --cardTitleBg: rgba(250, 247, 240, 0.95);
+    --cardTitleBorder: rgba(184, 134, 11, 0.08);
+    --cardTitleBgHover: rgba(245, 240, 230, 0.98);
 
-    --gradientCyanHalf: rgba(212, 162, 55, 0.5);
-    --gradientPinkHalf: rgba(184, 134, 11, 0.5);
+    --accentPink: #b8860b;
+    --accentCyan: #996d00;
 
-    --cardTitleBg: rgba(20, 18, 14, 0.8);
-    --cardTitleBorder: rgba(255, 255, 255, 0.05);
-    --cardTitleBgHover: rgba(30, 28, 22, 0.9);
+    --textTitleStrong: #1a1a2e;
+    --textMutedCard: #5c5a6f;
+    --textPill: #6b5a30;
 
-    --accentPink: #d4a237;
-    --accentCyan: #c28e1f;
-
-    --textTitleStrong: rgba(255, 255, 255, 0.95);
-    --textMutedCard: rgba(255, 255, 255, 0.55);
-    --textPill: rgba(255, 255, 255, 0.8);
-
-    --pillBg: rgba(255, 255, 255, 0.05);
-    --pillBorder: rgba(255, 255, 255, 0.1);
-
+    --pillBg: rgba(184, 134, 11, 0.06);
+    --pillBorder: rgba(184, 134, 11, 0.15);
 
 }
 
@@ -147,6 +145,32 @@ body.dark-mode {
     --timelineDot: #d4a237;
     --timelineDotActive: #f5d590;
     --timelineDotNow: #c28e1f;
+
+    /* Achievement / Horizontal-scroll cards — dark mode */
+    --cardShadow: rgba(0, 0, 0, 0.4);
+    --cardShadowInset: rgba(255, 255, 255, 0.1);
+
+    --cardBgHover: rgba(45, 40, 30, 0.6);
+    --cardBorderHover: rgba(255, 255, 255, 0.2);
+    --cardShadowHover: rgba(0, 0, 0, 0.6);
+    --cardShadowInsetHover: rgba(255, 255, 255, 0.2);
+
+    --gradientCyanHalf: rgba(212, 162, 55, 0.5);
+    --gradientPinkHalf: rgba(184, 134, 11, 0.5);
+
+    --cardTitleBg: rgba(20, 18, 14, 0.8);
+    --cardTitleBorder: rgba(255, 255, 255, 0.05);
+    --cardTitleBgHover: rgba(30, 28, 22, 0.9);
+
+    --accentPink: #d4a237;
+    --accentCyan: #c28e1f;
+
+    --textTitleStrong: rgba(255, 255, 255, 0.95);
+    --textMutedCard: rgba(255, 255, 255, 0.55);
+    --textPill: rgba(255, 255, 255, 0.8);
+
+    --pillBg: rgba(255, 255, 255, 0.05);
+    --pillBorder: rgba(255, 255, 255, 0.1);
 }
 
 
@@ -605,8 +629,16 @@ input:checked+.slider:before {
     flex-direction: column;
 }
 
-.project-card:hover {
+.project-card:hover .card-inner {
     transform: translateY(-6px);
+}
+
+.project-card.is-flipped:hover .card-inner {
+    transform: rotateY(180deg) translateY(-6px); 
+}
+
+.project-card:hover .card-front,
+.project-card:hover .card-back {
     box-shadow: var(--glowStrong), 0 20px 40px rgba(0, 0, 0, 0.1);
 }
 
@@ -1672,12 +1704,13 @@ input:checked+.slider:before {
 .statement-body::before {
     content: '';
     position: absolute;
-    top: -1px;
-    left: -1px;
-    right: -1px;
-    bottom: -1px;
-    border-radius: 20px;
-    background: conic-gradient(from var(--angle, 0deg),
+    /* Oversized so rotation still covers all corners */
+    top: 50%;
+    left: 50%;
+    width: 200%;
+    height: 200%;
+    transform: translate(-50%, -50%);
+    background: conic-gradient(from 0deg,
             #d4a237, #b8860b, #f5d590, #996d00, #d4a237);
     z-index: -2;
     animation: rotateBorder 4s linear infinite;
@@ -1696,15 +1729,9 @@ input:checked+.slider:before {
     z-index: -1;
 }
 
-@property --angle {
-    syntax: "<angle>";
-    initial-value: 0deg;
-    inherits: false;
-}
-
 @keyframes rotateBorder {
     to {
-        --angle: 360deg;
+        transform: translate(-50%, -50%) rotate(360deg);
     }
 }
 
@@ -2956,4 +2983,37 @@ input:checked+.slider:before {
         width: 18px;
         height: 18px;
     }
+}
+
+.no-js [data-reveal],
+.no-js .hidden .ms-card .ms-dot {
+    opacity: 1 !important;
+    transform: none !important;
+    display: block !important;
+}
+
+.no-js .toggle-wrapper,
+.no-js #theme-toggle,
+.no-js .mouse-glow,
+.no-js .scroll-progress,
+.no-js #boot {
+    display: none !important;
+}
+
+.no-js #content {
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

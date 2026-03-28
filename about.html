@@ -1,10 +1,14 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>About — Avik Majumder</title>
+    <script>
+        document.documentElement.classList.remove('no-js');
+        document.documentElement.classList.add('js-enabled');
+    </script>
 
     <script type="application/ld+json">
     {
@@ -26,23 +30,7 @@
         rel="stylesheet"> -->
     <link rel="preload" href="./font/outfit/outfit-v15-latin-700.woff2" as="font" type="font/woff2" crossorigin>
     
-    <noscript>
-        <style>
-            [data-reveal],
-            .hidden .ms-card .ms-dot {
-                opacity: 1 !important;
-                transform: none !important;
-                display: block !important;
-            }
 
-            .toggle-wrapper,
-            #theme-toggle,
-            .mouse-glow,
-            .scroll-progress {
-                display: none !important;
-            }
-        </style>
-    </noscript>
 
     <style>
         body { background-color: #0d0d1a; color: #f0ece4; margin: 0; }
@@ -170,13 +158,22 @@
                     <h2 class="timeline-heading" data-reveal>My Journey</h2>
                     <div class="milestones" id="milestones">
                         <noscript>
-                            <ul>
-                                <li><strong>2023:</strong> Started Dual Degree at IIIT Hyderabad</li>
-                                <li><strong>2024:</strong> Built Morphological Analyzer</li>
-                                
+                            <ul style="list-style-type: none; padding: 0;">
+                                <li style="margin-bottom: 1rem; padding: 1rem; border-left: 2px solid var(--accent); background: var(--cardBg);">
+                                    <strong>2023:</strong> Joined IIIT Hyderabad for Dual Degree Program
+                                </li>
+                                <li style="margin-bottom: 1rem; padding: 1rem; border-left: 2px solid var(--accent); background: var(--cardBg);">
+                                    <strong>2024:</strong> Built Morphological Analyzer for English & Bengali
+                                </li>
+                                <li style="margin-bottom: 1rem; padding: 1rem; border-left: 2px solid var(--accent); background: var(--cardBg);">
+                                    <strong>2025:</strong> Developed High-Throughput Mass Order System
+                                </li>
+                                <li style="margin-bottom: 1rem; padding: 1rem; border-left: 2px solid var(--accent); background: var(--cardBg);">
+                                    <strong>2026:</strong> Exploring Quantum Computing & Systems Architecture
+                                </li>
                             </ul>
                         </noscript>
-                        <!-- Data is injhected from JavaScript -->
+                        <!-- Data is injected from JavaScript -->
                     </div>
                 </section>
 

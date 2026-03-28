@@ -1,10 +1,14 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Projects</title>
+    <script>
+        document.documentElement.classList.remove('no-js');
+        document.documentElement.classList.add('js-enabled');
+    </script>
     <!-- <script src="script.js" type="module" defer></script> -->
     <!-- <link rel="stylesheet" href="styles.css"> -->
     <!-- <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -67,7 +71,34 @@
                 </button>
             </div>
             <div id="project-list">
-
+                <noscript>
+                    <div style="display: grid; gap: 2rem; width: 100%;">
+                        <div class="project-card" style="padding: 2rem; border: 1px solid var(--cardBorder); background: var(--cardBg); border-radius: 24px;">
+                            <h3>Federated Campus Event Portal</h3>
+                            <p>A distributed microservices architecture utilizing Apollo Federation to unify independent campus service subgraphs.</p>
+                            <div class="tech-stack" style="margin-top:1rem; display:flex; gap:0.5rem; flex-wrap:wrap;">
+                                <span class="tech-tag" style="background:var(--tagBg); padding:0.25rem 0.75rem; border-radius:12px; font-size:0.8rem;">Next.js</span>
+                                <span class="tech-tag" style="background:var(--tagBg); padding:0.25rem 0.75rem; border-radius:12px; font-size:0.8rem;">FastAPI</span>
+                            </div>
+                        </div>
+                        <div class="project-card" style="padding: 2rem; border: 1px solid var(--cardBorder); background: var(--cardBg); border-radius: 24px;">
+                            <h3>Planetary Orbit DNN</h3>
+                            <p>A from-scratch Deep Neural Network built to predict planetary orbits, featuring real-time visualization.</p>
+                            <div class="tech-stack" style="margin-top:1rem; display:flex; gap:0.5rem; flex-wrap:wrap;">
+                                <span class="tech-tag" style="background:var(--tagBg); padding:0.25rem 0.75rem; border-radius:12px; font-size:0.8rem;">C/C++</span>
+                                <span class="tech-tag" style="background:var(--tagBg); padding:0.25rem 0.75rem; border-radius:12px; font-size:0.8rem;">Raylib</span>
+                            </div>
+                        </div>
+                        <div class="project-card" style="padding: 2rem; border: 1px solid var(--cardBorder); background: var(--cardBg); border-radius: 24px;">
+                            <h3>Collaborative C-Text Editor</h3>
+                            <p>A lightweight GUI text editor built entirely from scratch with live collaboration features.</p>
+                            <div class="tech-stack" style="margin-top:1rem; display:flex; gap:0.5rem; flex-wrap:wrap;">
+                                <span class="tech-tag" style="background:var(--tagBg); padding:0.25rem 0.75rem; border-radius:12px; font-size:0.8rem;">C</span>
+                                <span class="tech-tag" style="background:var(--tagBg); padding:0.25rem 0.75rem; border-radius:12px; font-size:0.8rem;">Sockets</span>
+                            </div>
+                        </div>
+                    </div>
+                </noscript>
             </div>
 
             <div id="page-bottom-reached" style="height: 1px;"></div>
