@@ -291,6 +291,12 @@ body {
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
+    text-decoration: none;
+}
+
+.logo-dot {
+    color: var(--accent);
+    -webkit-text-fill-color: var(--accent);
 }
 
 .nav-links {
