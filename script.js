@@ -76,13 +76,13 @@ const setupNavInteractions = () => {
         themeToggle.setAttribute('aria-label', mode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
     });
 
-    // ── Hamburger menu toggle ──
+
     const hamburger = document.getElementById('hamburger');
     const navLinks = document.querySelector('.nav-links');
     const overlay = document.getElementById('nav-overlay');
 
     if (hamburger && navLinks) {
-        // Initialize ARIA for hamburger
+    
         hamburger.setAttribute('aria-expanded', 'false');
         hamburger.setAttribute('aria-controls', 'nav-links'); // Assuming navLinks has or needs an ID, but valid standard context
         navLinks.id = navLinks.id || 'primary-nav';
@@ -114,7 +114,7 @@ const setupNavInteractions = () => {
     }
 };
 
-// ── Cleanup old scroll listeners/observers ──
+//Cleanup old scroll listeners/observers
 const cleanupScrollNavigation = () => {
     if (_scrollNav.observer) {
         _scrollNav.observer.disconnect();
@@ -169,12 +169,9 @@ async function copyToClipboard(text)
     }  
 }
 
-// ── Core scroll navigation setup ──
 const setupScrollNavigation = () => {
     cleanupScrollNavigation();
 
-    // Start with cooldown ON so the IntersectionObserver doesn't fire
-    // immediately on pages where the sentinel is already visible (no scrollbar).
     _scrollNav.cooldown = true;
     _scrollNav.timeoutId = setTimeout(() => { _scrollNav.cooldown = false; }, 1200);
 
@@ -184,7 +181,7 @@ const setupScrollNavigation = () => {
         _scrollNav.timeoutId = setTimeout(() => { _scrollNav.cooldown = false; }, 1200);
     };
 
-    // 1) IntersectionObserver for bottom sentinel (scrollable pages → next page)
+    //IntersectionObserver for bottom sentinel (scrollable pages → next page)
     const sentinel = document.getElementById('page-bottom-reached');
     if (sentinel) {
         _scrollNav.observer = new IntersectionObserver((entries) => {
@@ -201,8 +198,7 @@ const setupScrollNavigation = () => {
         _scrollNav.observer.observe(sentinel);
     }
 
-    // 2) Wheel listener for scroll-up (navigate to previous page)
-    //    AND for pages that have no scrollbar (navigate next on scroll-down)
+    //Wheel listener for scroll-up (navigate to previous page) AND for pages that have no scrollbar (navigate next on scroll-down)
     _scrollNav.wheelHandler = (e) => {
         if (_scrollNav.cooldown) return;
 
@@ -222,8 +218,7 @@ const setupScrollNavigation = () => {
             }
         }
 
-        // Scrolling DOWN on a page with no scrollbar → go to next page
-        // (For scrollable pages the IntersectionObserver handles this)
+        // Scrolling DOWN on a page with no scrollbar → go to next page (For scrollable pages the IntersectionObserver handles this)
         if (e.deltaY > 0 && pageHasNoScroll) {
             const next = getNextPage();
             if (next) {
@@ -248,7 +243,7 @@ const setupScrollNavigation = () => {
     window.addEventListener('wheel', _scrollNav.wheelHandler, { passive: true });
 };
 
-// ── Init ──
+
 const init = () => {
     const currpage = getCurrentPageFile();
     setupNavInteractions();
@@ -260,7 +255,7 @@ const init = () => {
 
 document.addEventListener('DOMContentLoaded', init);
 
-// ── SPA navigation ──
+
 const navigateTo = (url, dir = 'down') => {
     cleanupScrollNavigation();
 
@@ -307,7 +302,6 @@ const navigateTo = (url, dir = 'down') => {
                 init();
                 if (dir == "up") {
                     setTimeout(() => {
-                        // Scroll slightly above the absolute bottom to prevent trackpad inertial bouncing
                         const scrollPos = document.body.scrollHeight - window.innerHeight - 50;
                         window.scrollTo(0, scrollPos > 0 ? scrollPos : document.body.scrollHeight);
                         contentDiv.classList.remove('page-transitioning-up');
@@ -815,6 +809,21 @@ function renderAchievementCards()
 }
 
 
+// document.addEventListener("contextmenu",(e)=>{
+//     e.preventDefault
+//     alert("NOT ALLOWED");
+// })
+
+
+const images = document.querySelectorAll('img');
+
+images.forEach(img => 
+{
+  img.addEventListener('contextmenu', (e) => 
+{
+    e.preventDefault();
+  });
+});
 
 
 

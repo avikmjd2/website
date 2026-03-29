@@ -281,6 +281,30 @@ body {
     transition: background 0.4s ease;
 }
 
+.terminal-prompt {
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 1.1rem;
+    color: var(--accent);
+    margin: 0 auto 0.75rem auto;
+    display: table;
+    font-weight: 500;
+    background: var(--bgBase);
+    padding: 0 0.8rem;
+    position: relative;
+    z-index: 10;
+}
+
+.terminal-prompt::after {
+    content: '█';
+    margin-left: 6px;
+    animation: term-blink 1s step-end infinite;
+}
+
+@keyframes term-blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
 .logo {
     font-family: 'Outfit', sans-serif;
     font-weight: 800;
@@ -498,7 +522,7 @@ input:checked+.slider:before {
     }
 }
 
-/* ── Mobile: replace scroll-driven hero with simple fade-in ── */
+
 @media (max-width: 768px) {
     .name-container {
         position: relative;
@@ -1076,9 +1100,8 @@ input:checked+.slider:before {
     color: var(--btnText);
 }
 
-/* =========================================================
-   ABOUT PAGE — WINDING PATH TIMELINE
-   ========================================================= */
+
+/* About- timeline */
 
 .about-wrap {
     position: relative;
@@ -1086,13 +1109,11 @@ input:checked+.slider:before {
     overflow: hidden;
 }
 
-/* ── Make the SVG road path visible in light mode ── */
 #road-bg {
     stroke: var(--borderAccent);
     opacity: 1;
 }
 
-/* Keep the glowing fill path always using the accent */
 #road-fill {
     stroke: url(#grad);
     filter: drop-shadow(0px 0px 8px rgba(220, 165, 75, 0.6));
@@ -1231,7 +1252,7 @@ input:checked+.slider:before {
     }
 }
 
-/* ── Milestones ── */
+/* Milestones/*/
 .milestones {
     position: relative;
     z-index: 2;
@@ -1562,7 +1583,7 @@ input:checked+.slider:before {
     margin-bottom: 0;
 }
 
-/* ── Timeline Section Heading ── */
+/*Timeline Section Heading */
 .timeline-section {
     position: relative;
     z-index: 2;
@@ -1589,7 +1610,7 @@ input:checked+.slider:before {
     transform: translateY(0);
 }
 
-/* ── Responsive ── */
+/*Responsive*/
 @media (max-width: 800px) {
 
     .ms-left,
@@ -1674,11 +1695,8 @@ input:checked+.slider:before {
     }
 }
 
-/* =========================================================
-   CREATIVE ENHANCEMENTS
-   ========================================================= */
 
-/* ── 1. Scroll Progress Bar ── */
+/*1. Scroll Progress Bar*/
 .scroll-progress {
     position: fixed;
     top: 0;
@@ -1692,7 +1710,7 @@ input:checked+.slider:before {
     box-shadow: 0 0 10px rgba(212, 162, 55, 0.5);
 }
 
-/* ── 2. Mouse Ambient Glow ── */
+/*2. Mouse Ambient Glow*/
 .mouse-glow {
     position: fixed;
     width: 400px;
@@ -1706,7 +1724,7 @@ input:checked+.slider:before {
     will-change: left, top;
 }
 
-/* ── 3. Animated Gradient Border on Statement ── */
+/*Animated Gradient Border on Statement*/
 .statement-body {
     position: relative;
     z-index: 3;
@@ -1747,7 +1765,7 @@ input:checked+.slider:before {
     }
 }
 
-/* ── 4. Milestone Card Hover Effects ── */
+/* Milestone Card Hover Effects */
 .ms-card {
     border-radius: 14px;
     padding: 1.2rem;
@@ -1763,7 +1781,7 @@ input:checked+.slider:before {
     transform: translateY(-4px);
 }
 
-/* ── 5. Staggered Footer Card Reveals ── */
+/* Staggered Footer Card Reveals*/
 .footer-card:nth-child(1) {
     transition-delay: 0s;
 }
@@ -1776,7 +1794,7 @@ input:checked+.slider:before {
     transition-delay: 0.3s;
 }
 
-/* ── 6. Footer Card Hover Effects ── */
+/* Footer Card Hover Effects */
 .footer-card {
     transition: opacity 0.7s ease, transform 0.7s ease,
         box-shadow 0.3s ease, border-color 0.3s ease;
@@ -1788,7 +1806,7 @@ input:checked+.slider:before {
     transform: translateY(-4px);
 }
 
-/* ── 7. Skill Tag Pulse on Hover ── */
+/*Skill Tag Pulse on Hover*/
 .sk {
     cursor: default;
     position: relative;
@@ -1813,7 +1831,7 @@ input:checked+.slider:before {
     height: 200%;
 }
 
-/* ── 8. Ms-Tag hover ── */
+
 .ms-tag {
     transition: background 0.3s ease, border-color 0.3s ease, transform 0.2s ease;
     cursor: default;
@@ -1828,7 +1846,6 @@ input:checked+.slider:before {
 
 /* Project page cont */
 
-/* --- 1. The Box (Camera Perspective) --- */
 .project-card {
     background-color: transparent;
     perspective: 1000px;
@@ -1839,7 +1856,6 @@ input:checked+.slider:before {
     margin-bottom: 2rem;
 }
 
-/* --- 2. The Coin (The thing that spins) --- */
 .card-inner {
     position: relative;
     width: 100%;
@@ -1849,12 +1865,12 @@ input:checked+.slider:before {
     /* CRITICAL: Tells the browser this is a 3D object */
 }
 
-/* When the JS adds the 'is-flipped' class, spin it 180 degrees! */
+
 .project-card.is-flipped .card-inner {
     transform: rotateY(180deg);
 }
 
-/* --- 3. The Heads and Tails (Front and Back Faces) --- */
+
 .card-front,
 .card-back {
     position: absolute;
@@ -1873,13 +1889,13 @@ input:checked+.slider:before {
     box-shadow: var(--glowSoft);
 }
 
-/* The front faces normal (0deg) */
+
 .card-front {
     transform: rotateY(0deg);
     overflow-y: auto;
 }
 
-/* The back starts already flipped (180deg) so it's ready when the coin spins */
+
 .card-back {
     transform: rotateY(180deg);
     background-color: var(--cardBackBg);
@@ -2111,42 +2127,38 @@ input:checked+.slider:before {
     color: rgba(255, 255, 255, 0.2);
 }
 
-/* timestamp — dim */
+
 .wt {
     color: rgba(255, 255, 255, 0.55);
 }
 
-/* normal text */
 .p {
     color: #d4a237;
 }
 
-/* gold — highlight */
 .g {
     color: #2dcc70;
 }
 
-/* green — OK */
+
 .y {
     color: #f0a500;
 }
 
-/* yellow — WARN */
 .er {
     color: #ff5f57;
 }
 
-/* red — ERROR */
+
 .cy {
     color: #f5d590;
 }
 
-/* warm gold — module names */
 .dm {
     color: rgba(255, 255, 255, 0.18);
 }
 
-/* very dim */
+
 .bl {
     opacity: 0;
 }
@@ -2422,9 +2434,6 @@ input:checked+.slider:before {
     }
 }
 
-/* =========================================================
-   COMPREHENSIVE RESPONSIVE — HAMBURGER & MOBILE LAYOUT
-   ========================================================= */
 
 /* ── Hamburger Button (hidden on desktop) ── */
 .hamburger {
@@ -2605,7 +2614,6 @@ input:checked+.slider:before {
         margin: 3vh auto;
     }
 
-    /* — Scroll toast — */
     #scroll-toast {
         padding: 12px 18px;
         font-size: 0.9rem;
@@ -2648,7 +2656,7 @@ input:checked+.slider:before {
     }
 }
 
-/* ── Small Mobile (≤ 480px) ── */
+/* ── Mobile */
 @media (max-width: 480px) {
 
     /* — Nav — */
@@ -2671,7 +2679,7 @@ input:checked+.slider:before {
         height: 200px;
     }
 
-    /* — Horizontal Cards (vertical stack from 768px) — */
+    
     .card {
         width: min(300px, 92vw);
         min-height: 260px;
@@ -2879,9 +2887,7 @@ input:checked+.slider:before {
     opacity: 1;
 }
 
-/* =========================================================
-   SITE FOOTER — Premium Gold Accent
-   ========================================================= */
+
 .site-footer {
     position: relative;
     z-index: 10;
@@ -3067,7 +3073,7 @@ input:checked+.slider:before {
     border: 0 !important;
 }
 
-/* Global Keyboard Focus Styles */
+
 *:focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 4px;
@@ -3132,4 +3138,14 @@ input:checked+.slider:before {
         max-width: 100%;
         margin: 0 auto;
     }
+}
+
+
+img {
+  -webkit-user-drag: none;
+  user-select: none;
+  -moz-user-select: none;
+  -webkit-user-select: none;
+  -ms-user-select: none;
+  -webkit-touch-callout: none;
 }
