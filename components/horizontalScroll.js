@@ -1,4 +1,12 @@
+let _hScrollCleanup = null;
+
 export function initHorizontalScroll() {
+    // Clean up previous listeners
+    if (_hScrollCleanup) {
+        _hScrollCleanup();
+        _hScrollCleanup = null;
+    }
+
     const section = document.querySelector('.horizontal-cards');
     const track = document.getElementById('cards');
 
@@ -38,4 +46,10 @@ export function initHorizontalScroll() {
     };
 
     window.addEventListener('scroll', onScroll, { passive: true });
-}
+
+    // Store cleanup function
+    _hScrollCleanup = () => {
+        window.removeEventListener('resize', setHeight);
+        window.removeEventListener('scroll', onScroll);
+    };
+}

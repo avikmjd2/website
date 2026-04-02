@@ -5,15 +5,15 @@ import projectData from './projects.json' with { type: 'json' };
 import milestoneData from './milestone.json' with { type: 'json' };
 import { stars } from "./components/stars.js";
 import { Boot } from "./components/boot.js";
-import achievements from './achievement.json' with {type:'json'}
+import achievements from './achievement.json' with {type: 'json'}
 import { Achievement } from "./components/achievementCard.js";
 import { initHorizontalScroll } from "./components/horizontalScroll.js";
 
 
 const boot = new Boot();
 
-if(boot)
-boot.start();
+if (boot)
+    boot.start();
 
 
 const PAGE_ORDER = ['index.html', 'about.html', 'projects.html', 'contact.html'];
@@ -27,7 +27,7 @@ let _scrollNav = {
 
 let _typeWriterInstance = null;
 let _timelineDestroy = null;
-
+let _autoScroll = localStorage.getItem('autoscroll') === 'true';
 
 const getCurrentPageFile = () => {
     const path = window.location.pathname;
@@ -49,13 +49,42 @@ const getPrevPage = () => {
     return PAGE_ORDER[idx - 1];
 };
 
-// ── Theme toggle ──
+let _settingsCloseHandler = null;
+
 const setupNavInteractions = () => {
+    if (_settingsCloseHandler) {
+        document.removeEventListener('click', _settingsCloseHandler);
+        _settingsCloseHandler = null;
+    }
+
+    const settingsBtn = document.getElementById('settingsBtn');
+    const panel = document.getElementById('panel');
+
+    if (settingsBtn && panel) {
+        if (!settingsBtn.dataset.initialized) {
+            settingsBtn.dataset.initialized = 'true';
+            settingsBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const isOpen = panel.classList.toggle('open');
+                settingsBtn.classList.toggle('active', isOpen);
+                settingsBtn.setAttribute('aria-expanded', isOpen);
+            });
+        }
+
+        _settingsCloseHandler = (e) => {
+            if (!settingsBtn.contains(e.target) && !panel.contains(e.target)) {
+                panel.classList.remove('open');
+                settingsBtn.classList.remove('active');
+                settingsBtn.setAttribute('aria-expanded', 'false');
+            }
+        };
+        document.addEventListener('click', _settingsCloseHandler);
+    }
+
     const themeToggle = document.getElementById('theme-toggle');
     if (!themeToggle) return;
 
-    if(!localStorage.getItem('theme'))
-    {
+    if (!localStorage.getItem('theme')) {
         // const mode = document.body.classList.contains('dark-mode') ? 'dark' : 'light';
         localStorage.setItem('theme', "dark");
     }
@@ -76,13 +105,30 @@ const setupNavInteractions = () => {
         themeToggle.setAttribute('aria-label', mode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
     });
 
+    const autoNavigation = document.getElementById("autoscroll-toggle");
+    if (autoNavigation) {
+        autoNavigation.checked = _autoScroll;
+
+        autoNavigation.addEventListener('change', () => {
+            _autoScroll = !_autoScroll;
+            localStorage.setItem('autoscroll', _autoScroll);
+            if (_autoScroll) {
+                setupScrollNavigation();
+            } else {
+                cleanupScrollNavigation();
+            }
+        });
+    }
+
 
     const hamburger = document.getElementById('hamburger');
+
     const navLinks = document.querySelector('.nav-links');
     const overlay = document.getElementById('nav-overlay');
 
-    if (hamburger && navLinks) {
-    
+    if (hamburger && navLinks && !hamburger.dataset.initialized) {
+        hamburger.dataset.initialized = 'true';
+
         hamburger.setAttribute('aria-expanded', 'false');
         hamburger.setAttribute('aria-controls', 'nav-links'); // Assuming navLinks has or needs an ID, but valid standard context
         navLinks.id = navLinks.id || 'primary-nav';
@@ -114,7 +160,7 @@ const setupNavInteractions = () => {
     }
 };
 
-//Cleanup old scroll listeners/observers
+
 const cleanupScrollNavigation = () => {
     if (_scrollNav.observer) {
         _scrollNav.observer.disconnect();
@@ -131,8 +177,7 @@ const cleanupScrollNavigation = () => {
     _scrollNav.cooldown = false;
 };
 
-function showToast(text)
-{
+function showToast(text) {
 
     const toast = document.getElementById('scroll-toast');
     if (!toast.classList.contains('toast-hidden')) return;
@@ -144,11 +189,9 @@ function showToast(text)
     toast.innerHTML = `<span> ${text} </span>`;
     toast.classList.add("success");
 
-    setTimeout(() => 
-    {
+    setTimeout(() => {
         toast.classList.add('toast-hidden');
-        setTimeout(() => 
-        {
+        setTimeout(() => {
             toast.classList.remove('success');
             toast.innerHTML = originalContent;
         }, 500)
@@ -156,21 +199,20 @@ function showToast(text)
 
 }
 
-async function copyToClipboard(text) 
-{
-    try 
-    {
+async function copyToClipboard(text) {
+    try {
         await navigator.clipboard.writeText(text);
         showToast("Link Copied");
     }
-    catch(err)
-    {
+    catch (err) {
         console.error(err);
-    }  
+    }
 }
 
 const setupScrollNavigation = () => {
     cleanupScrollNavigation();
+
+    if(!_autoScroll) return;
 
     _scrollNav.cooldown = true;
     _scrollNav.timeoutId = setTimeout(() => { _scrollNav.cooldown = false; }, 1200);
@@ -259,14 +301,12 @@ document.addEventListener('DOMContentLoaded', init);
 const navigateTo = (url, dir = 'down') => {
     cleanupScrollNavigation();
 
-     if (_typeWriterInstance) 
-    {      
+    if (_typeWriterInstance) {
         _typeWriterInstance.destroy();
         _typeWriterInstance = null;
     }
 
-    if (_timelineDestroy) 
-    {
+    if (_timelineDestroy) {
         _timelineDestroy();
         _timelineDestroy = null;
     }
@@ -292,8 +332,8 @@ const navigateTo = (url, dir = 'down') => {
                     console.error('Page has no #content element:', url);
                     return;
                 }
-                if(boot)
-                boot.destroy()
+                if (boot)
+                    boot.destroy()
 
                 document.title = doc.title;
                 document.getElementById('content').innerHTML = contentEl.innerHTML;
@@ -407,16 +447,14 @@ const renderSiteWiseComp = (currSite) => {
     console.log("Checking page for components:", currSite);
 
 
-    
+
     const starDelay = !boot._hasRun ? 4500 : 0;
     setTimeout(() => stars(), starDelay);
 
 
-    if (currSite === "index.html" || currSite === "/")
-    {
+    if (currSite === "index.html" || currSite === "/") {
         const containerAchievement = document.getElementById('cards');
-        if(containerAchievement)
-        {
+        if (containerAchievement) {
             containerAchievement.innerHTML = "";
             renderAchievementCards();
             initHorizontalScroll();
@@ -504,10 +542,10 @@ const renderprojectCards = () => {
 
     const handleProjectInteraction = (e) => {
         if (!e) return;
-        
+
         // If it's a keydown event, only proceed on Enter or Space
         if (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ') return;
-        
+
         // Prevent default spacebar scrolling if it's a project card
         if (e.type === 'keydown' && e.key === ' ') e.preventDefault();
 
@@ -516,18 +554,16 @@ const renderprojectCards = () => {
 
         if (!card && !git) return;
 
-        if(git)
-        {
+        if (git) {
             // alert("DONE");
             e.preventDefault();
             const link = git.getAttribute('href');
             copyToClipboard(link);
 
         }
-        else
-        {
-                card.classList.toggle('is-flipped');
-                
+        else {
+            card.classList.toggle('is-flipped');
+
         }
 
     };
@@ -679,7 +715,7 @@ function renderContactText() {
         eraseSpeed: 50,
         pauseDuration: 1500
     };
-    _typeWriterInstance =  new TypeWriter(target, config);
+    _typeWriterInstance = new TypeWriter(target, config);
 }
 
 
@@ -779,9 +815,8 @@ const renderAboutPage = () => {
     _timelineDestroy = initTimeLine(milestoneData.milestones);
 }
 
-function renderAchievementCards()
-{
-    
+function renderAchievementCards() {
+
     const container = document.getElementById('cards');
     if (!container) return;
 
@@ -801,8 +836,8 @@ function renderAchievementCards()
     container.appendChild(titleCard);
 
 
-    achievements.achievements.forEach((achieve)=>{
-        const newAchieve = new Achievement(achieve.title,achieve.desc,achieve.year,achieve.link);
+    achievements.achievements.forEach((achieve) => {
+        const newAchieve = new Achievement(achieve.title, achieve.desc, achieve.year, achieve.link);
         newAchieve.render("cards");
 
     })
@@ -817,14 +852,10 @@ function renderAchievementCards()
 
 const images = document.querySelectorAll('img');
 
-images.forEach(img => 
-{
-  img.addEventListener('contextmenu', (e) => 
-{
-    e.preventDefault();
-  });
+images.forEach(img => {
+    img.addEventListener('contextmenu', (e) => {
+        e.preventDefault();
+    });
 });
-
-
 
 

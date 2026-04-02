@@ -301,8 +301,15 @@ body {
 }
 
 @keyframes term-blink {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0; }
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0;
+    }
 }
 
 .logo {
@@ -399,6 +406,90 @@ input:checked+.slider {
 
 input:checked+.slider:before {
     transform: translateX(24px);
+}
+
+
+/* ── Settings Button ── */
+.settings-btn {
+    all: unset;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    cursor: pointer;
+    border-radius: 50%;
+    background: transparent;
+    transition: background 0.25s ease;
+}
+
+.settings-btn svg {
+    width: 20px;
+    height: 20px;
+    fill: var(--textMuted);
+    transition: fill 0.25s ease, transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.settings-btn:hover svg {
+    fill: var(--accent);
+    transform: rotate(45deg);
+}
+
+.settings-btn.active svg {
+    fill: var(--accent);
+    transform: rotate(90deg);
+}
+
+/* ── Settings Panel (Popover) ── */
+.panel {
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+    min-width: 220px;
+    background: var(--surfaceCard);
+    border: 1px solid var(--borderLight);
+    border-radius: 16px;
+    padding: 1rem 1.2rem;
+    box-shadow: var(--glowSoft);
+    z-index: 10001;
+
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+
+    /* hidden by default */
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-8px) scale(0.97);
+    transition: opacity 0.2s ease, visibility 0.2s ease, transform 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.panel.open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0) scale(1);
+}
+
+.panel-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: var(--textMuted);
+    font-weight: 600;
+}
+
+.toggle-badge {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--textMain);
+}
+
+.panel .nav-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 0.3rem;
 }
 
 
@@ -833,7 +924,7 @@ input:checked+.slider:before {
     font-size: var(--textXl);
     background: linear-gradient(135deg, var(--textMain) 0%, var(--accent) 100%);
     -webkit-background-clip: text;
-    /* -webkit-text-fill-color: transparent; */
+    background-clip: text;
     margin-bottom: 10px;
 }
 
@@ -2528,6 +2619,54 @@ input:checked+.slider:before {
         order: 2;
     }
 
+    .main-nav>div[style] {
+        display: flex !important;
+        flex-direction: row;
+        align-items: center;
+        gap: 10px;
+    }
+
+    /* Show settings gear on mobile */
+    .settings-btn {
+        display: flex !important;
+        order: 2;
+        width: 38px;
+        height: 38px;
+    }
+
+    /* Panel as popover on mobile */
+    .panel {
+        position: fixed;
+        top: auto;
+        bottom: 70px;
+        right: 16px;
+        left: auto;
+        min-width: 200px;
+        width: calc(100vw - 32px);
+        max-width: 280px;
+        flex-direction: column;
+        gap: 0.5rem;
+        padding: 1rem 1.2rem;
+        border-radius: 16px;
+        z-index: 10002;
+    }
+
+    .panel::before {
+        display: none;
+    }
+
+    .panel .panel-label {
+        display: block;
+    }
+
+    .panel .toggle-badge {
+        display: block;
+    }
+
+    .panel .nav-actions {
+        margin-bottom: 0.3rem;
+    }
+
     .main-nav {
         padding: 0.8rem 5%;
     }
@@ -2679,7 +2818,7 @@ input:checked+.slider:before {
         height: 200px;
     }
 
-    
+
     .card {
         width: min(300px, 92vw);
         min-height: 260px;
@@ -3131,7 +3270,7 @@ input:checked+.slider:before {
         gap: 2.5rem;
         text-align: center;
     }
-    
+
     #pfp-image {
         width: 180px;
         height: 180px;
@@ -3142,10 +3281,167 @@ input:checked+.slider:before {
 
 
 img {
-  -webkit-user-drag: none;
-  user-select: none;
-  -moz-user-select: none;
-  -webkit-user-select: none;
-  -ms-user-select: none;
-  -webkit-touch-callout: none;
+    -webkit-user-drag: none;
+    user-select: none;
+    -moz-user-select: none;
+    -webkit-user-select: none;
+    -ms-user-select: none;
+    -webkit-touch-callout: none;
 }
+
+
+
+.settings-btn {
+    position: relative;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: none;
+    background: #1c1f2b;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s, transform 0.35s cubic-bezier(.34, 1.56, .64, 1);
+    outline: none;
+    box-shadow: 0 0 0 0 rgba(196, 155, 57, 0);
+}
+
+.settings-btn:hover {
+    background: #252838;
+    box-shadow: 0 0 0 3px rgba(196, 155, 57, 0.18);
+}
+
+.settings-btn.active {
+    transform: rotate(65deg);
+    background: #252838;
+    box-shadow: 0 0 0 3px rgba(196, 155, 57, 0.35);
+}
+
+
+.settings-btn svg {
+    width: 22px;
+    height: 22px;
+    fill: #c49b39;
+    transition: fill 0.2s;
+    pointer-events: none;
+}
+
+
+.panel {
+    position: absolute;
+    top: calc(100% + 14px);
+    /* left: 50%;
+transform: translateX(-50%) scale(0.92);
+transform-origin: top center; */
+    right: 0;
+    left: auto;
+    transform: scale(0.92);
+    transform-origin: top right;
+    background: #1c1f2b;
+    border: 1px solid #2a2d3e;
+    border-radius: 14px;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.22s ease, transform 0.25s cubic-bezier(.34, 1.4, .64, 1);
+    white-space: nowrap;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+    min-width: 180px;
+}
+
+.panel.open {
+    opacity: 1;
+    pointer-events: auto;
+    /* transform: translateX(-50%) scale(1); */
+    transform: scale(1);
+}
+
+.panel-label {
+    color: #8b90a8;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+    flex: 1;
+}
+
+.toggle-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+}
+
+
+.panel::before {
+    content: '';
+    position: absolute;
+    top: -7px;
+    /* left: 50%;
+    transform: translateX(-50%); */
+    right: 14px;
+    left: auto;
+    transform: none;
+    width: 12px;
+    height: 12px;
+    background: #1c1f2b;
+    border-left: 1px solid #2a2d3e;
+    border-top: 1px solid #2a2d3e;
+    rotate: 45deg;
+}
+
+
+.toggle-badge {
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: #c49b39;
+    background: rgba(196, 155, 57, 0.12);
+    border: 1px solid rgba(196, 155, 57, 0.28);
+    border-radius: 6px;
+    padding: 2px 7px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+
+/* ── Shared Settings Styles ── */
+.panel .nav-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 0.3rem;
+}
+
+/* ── Mobile Side Menu Overrides (VERY END) ── */
+@media (max-width: 768px) {
+    /* Show settings gear on mobile */
+    .settings-btn {
+        display: flex !important;
+    }
+
+    .panel {
+        position: fixed;
+        top: auto;
+        bottom: 70px;
+        right: 16px;
+        left: auto;
+        min-width: 200px;
+        width: calc(100vw - 32px);
+        max-width: 280px;
+        flex-direction: column;
+        gap: 0.5rem;
+        padding: 1rem 1.2rem;
+        border-radius: 16px;
+        z-index: 10002;
+        white-space: normal;
+    }
+
+    .panel.open {
+        transform: scale(1);
+    }
+
+    .panel::before {
+        display: none;
+    }
+}
