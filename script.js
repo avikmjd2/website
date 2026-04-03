@@ -11,6 +11,7 @@ import { initHorizontalScroll } from "./components/horizontalScroll.js";
 
 
 const boot = new Boot();
+const pageCache = new Map();
 
 if (boot)
     boot.start();
@@ -22,7 +23,8 @@ let _scrollNav = {
     observer: null,
     wheelHandler: null,
     cooldown: false,
-    timeoutId: null
+    timeoutId: null,
+    resize: null
 };
 
 let _typeWriterInstance = null;
@@ -170,6 +172,11 @@ const cleanupScrollNavigation = () => {
         window.removeEventListener('wheel', _scrollNav.wheelHandler);
         _scrollNav.wheelHandler = null;
     }
+    if (_scrollNav.resize) 
+    {
+        window.removeEventListener('resize', _scrollNav.resize);
+        _scrollNav.resize = null;
+    }
     if (_scrollNav.timeoutId) {
         clearTimeout(_scrollNav.timeoutId);
         _scrollNav.timeoutId = null;
@@ -223,7 +230,6 @@ const setupScrollNavigation = () => {
         _scrollNav.timeoutId = setTimeout(() => { _scrollNav.cooldown = false; }, 1200);
     };
 
-    //IntersectionObserver for bottom sentinel (scrollable pages → next page)
     const sentinel = document.getElementById('page-bottom-reached');
     if (sentinel) {
         _scrollNav.observer = new IntersectionObserver((entries) => {
@@ -240,17 +246,23 @@ const setupScrollNavigation = () => {
         _scrollNav.observer.observe(sentinel);
     }
 
-    //Wheel listener for scroll-up (navigate to previous page) AND for pages that have no scrollbar (navigate next on scroll-down)
+
+    let cachedScrollHeight = document.documentElement.scrollHeight;
+    let cachedClientHeight = document.documentElement.clientHeight;
+
+    _scrollNav.resize = () => {
+        cachedScrollHeight = document.documentElement.scrollHeight;
+        cachedClientHeight = document.documentElement.clientHeight;
+    };
+    window.addEventListener('resize', _scrollNav.resize, { passive: true });
+
     _scrollNav.wheelHandler = (e) => {
         if (_scrollNav.cooldown) return;
 
         const scrollTop = window.scrollY || document.documentElement.scrollTop;
-        const scrollHeight = document.documentElement.scrollHeight;
-        const clientHeight = document.documentElement.clientHeight;
         const atTop = scrollTop <= 1;
-        const pageHasNoScroll = scrollHeight <= clientHeight + 5;
+        const pageHasNoScroll = cachedScrollHeight <= cachedClientHeight + 5;
 
-        // Scrolling UP at the very top → go to previous page
         if (e.deltaY < 0 && atTop) {
             const prev = getPrevPage();
             if (prev) {
@@ -260,7 +272,6 @@ const setupScrollNavigation = () => {
             }
         }
 
-        // Scrolling DOWN on a page with no scrollbar → go to next page (For scrollable pages the IntersectionObserver handles this)
         if (e.deltaY > 0 && pageHasNoScroll) {
             const next = getNextPage();
             if (next) {
@@ -270,8 +281,7 @@ const setupScrollNavigation = () => {
             }
         }
 
-        // Scrolling DOWN at the very bottom of a scrollable page → go to next page
-        const atBottom = scrollTop + clientHeight >= scrollHeight - 10;
+        const atBottom = scrollTop + cachedClientHeight >= cachedScrollHeight - 10;
         if (e.deltaY > 0 && atBottom && !pageHasNoScroll) {
             const next = getNextPage();
             if (next) {
@@ -334,12 +344,50 @@ const navigateTo = (url, dir = 'ukn') => {
     else
         contentDiv.classList.add('page-transitioning-down')
 
-    fetch(url)
-        .then(response => response.text())
-        .then(html => {
 
-            setTimeout(() => {
+    const changeContent = (title,contentHTML) =>{
 
+        setTimeout(() => {
+            if (boot)
+                boot.destroy()
+    
+            document.title = title;
+            document.getElementById('content').innerHTML = contentHTML;
+            window.history.pushState({ path: url }, '', url);
+            init();
+            if (dir == "up") {
+                setTimeout(() => {
+                    const scrollPos = document.body.scrollHeight - window.innerHeight - 50;
+                    window.scrollTo(0, scrollPos > 0 ? scrollPos : document.body.scrollHeight);
+                    contentDiv.classList.remove('page-transitioning-up');
+                }, 50);
+    
+            }
+            else {
+                window.scrollTo(0, 0);
+                contentDiv.classList.remove('page-transitioning-down');
+    
+            }
+    
+    
+            const existingLoader = document.getElementById('loader');
+            if (existingLoader) existingLoader.remove();
+            
+        }, 300);
+    }
+
+
+    if(pageCache.has(url))
+    {
+        const cachedData = pageCache.get(url);
+        changeContent(cachedData.title, cachedData.content);
+    }
+    else
+    {
+        fetch(url)
+            .then(response => response.text())
+            .then(html => {
+    
                 const parser = new DOMParser();
                 const doc = parser.parseFromString(html, 'text/html');
                 const contentEl = doc.getElementById('content');
@@ -347,41 +395,23 @@ const navigateTo = (url, dir = 'ukn') => {
                     console.error('Page has no #content element:', url);
                     return;
                 }
-                if (boot)
-                    boot.destroy()
 
-                document.title = doc.title;
-                document.getElementById('content').innerHTML = contentEl.innerHTML;
-                window.history.pushState({ path: url }, '', url);
+                pageCache.set(url, {
+                        title: doc.title,
+                        content: contentEl.innerHTML
+                });
 
-                init();
-                if (dir == "up") {
-                    setTimeout(() => {
-                        const scrollPos = document.body.scrollHeight - window.innerHeight - 50;
-                        window.scrollTo(0, scrollPos > 0 ? scrollPos : document.body.scrollHeight);
-                        contentDiv.classList.remove('page-transitioning-up');
-                    }, 50);
-
-                }
-                else {
-                    window.scrollTo(0, 0);
-                    contentDiv.classList.remove('page-transitioning-down');
-
-                }
-
-
+                changeContent(doc.title, contentEl.innerHTML);
+            })
+            .catch((err) => {
+                console.error('Error loading page:', err);
+                contentDiv.innerHTML = `<span>WE ENCOUNTERED A PROBLEM. PLEASE RELOAD</span>`;
                 const existingLoader = document.getElementById('loader');
                 if (existingLoader) existingLoader.remove();
+    
+            });
 
-            }, 300);
-        })
-        .catch((err) => {
-            console.error('Error loading page:', err);
-            contentDiv.innerHTML = `<span>WE ENCOUNTERED A PROBLEM. PLEASE RELOAD</span>`;
-            const existingLoader = document.getElementById('loader');
-            if (existingLoader) existingLoader.remove();
-
-        });
+    }
 
         
     
