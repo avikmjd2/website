@@ -298,7 +298,7 @@ const init = () => {
 document.addEventListener('DOMContentLoaded', init);
 
 
-const navigateTo = (url, dir = 'down') => {
+const navigateTo = (url, dir = 'ukn') => {
     cleanupScrollNavigation();
 
     if (_typeWriterInstance) {
@@ -313,6 +313,21 @@ const navigateTo = (url, dir = 'down') => {
 
 
     const contentDiv = document.getElementById('content');
+    
+    if(!_autoScroll && dir==='ukn')
+    {
+        const loader = document.createElement('div');
+        loader.id = 'loader';
+        loader.className = 'page-loader';
+        loader.innerHTML = `<div class="loader-ring"></div><span class="loader-text">Loading</span>`;
+        document.body.appendChild(loader);
+        requestAnimationFrame(() => loader.classList.add('show'));
+        
+
+        dir = 'down'
+
+    }
+    
 
     if (dir == "up")
         contentDiv.classList.add('page-transitioning-up')
@@ -355,10 +370,21 @@ const navigateTo = (url, dir = 'down') => {
                 }
 
 
+                const existingLoader = document.getElementById('loader');
+                if (existingLoader) existingLoader.remove();
 
             }, 300);
         })
-        .catch(err => console.error('Error loading page:', err));
+        .catch((err) => {
+            console.error('Error loading page:', err);
+            contentDiv.innerHTML = `<span>WE ENCOUNTERED A PROBLEM. PLEASE RELOAD</span>`;
+            const existingLoader = document.getElementById('loader');
+            if (existingLoader) existingLoader.remove();
+
+        });
+
+        
+    
 };
 
 document.addEventListener('click', (e) => {
@@ -444,7 +470,7 @@ const updateNavBar = (nw) => {
 }
 
 const renderSiteWiseComp = (currSite) => {
-    console.log("Checking page for components:", currSite);
+    // console.log("Checking page for components:", currSite);
 
 
 
