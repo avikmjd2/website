@@ -51,7 +51,7 @@ My design system is strictly enforced via CSS variables.
 *   **Body Font:** `Inter` (Long-form Paragraphs, The 150-word Statement)
 
 **Justification:**
-I chose a geometric sans-serif (`Outfit`) for my display font because its sharp, circular terminals and structural weight convey a highly modern, technical, and forward-thinking aesthetic—perfectly representing a Computer Science researcher. However, geometric fonts cause immense eye strain for long paragraphs. Therefore, I strictly paired it with `Inter` for my body text. `Inter` was built meticulously for computer screens; it features a very tall x-height and excellent character disambiguation, ensuring my 150-word statement is perfectly legible even on compressed mobile screens.
+I chose a geometric sans-serif (`Outfit`) for my display font because its sharp, circular terminals and structural weight convey a highly modern, technical, and forward-thinking aesthetic. However, geometric fonts cause immense eye strain for long paragraphs. Therefore, I strictly paired it with `Inter` for my body text. `Inter` was built meticulously for computer screens; it features a very tall x-height and excellent character disambiguation, ensuring my 150-word statement is perfectly legible even on compressed mobile screens.
 
 ### Responsive Architecture & Structural Grid
 My site utilizes CSS Grid and Flexbox exclusively. To satisfy the structural layout constraint, my mobile view is a stacked, single-column Flexbox layout that automatically breaks into a **Non-Uniform CSS Grid** on desktop.
@@ -79,7 +79,7 @@ Every animation strictly serves a unified communicative purpose:
 My approach to `prefers-reduced-motion` is layered across four scoped `@media (prefers-reduced-motion: reduce)` blocks in `styles.css`, plus one global catch-all:
 
 1.  **Timeline & About page** (line ~1765): Milestone cards and footer cards are set to `opacity: 1; transform: none; transition: none` so they appear instantly without any slide-in. The decorative `hero-orb` float and `scroll-arrow` pulse animations are disabled entirely with `animation: none`.
-2.  **Starfield background** (line ~2151): Background `.star` twinkle animations are killed (`animation: none; opacity: 0.4`). Stars become static but still visible — the aesthetic remains without the motion.
+2.  **Starfield background** (line ~2151): Background `.star` twinkle animations are killed (`animation: none; opacity: 0.4`). Stars become static but still visible, the aesthetic remains without the motion.
 3.  **Achievement cards & scroll hints** (line ~2520): The horizontal scroll section's `.scroll-hint` arrows and `.card` hover transitions are disabled.
 4.  **Global catch-all** (line ~3193): A universal `*, *::before, *::after` rule compresses all remaining `animation-duration` and `transition-duration` values to `0.01ms` and forces `animation-iteration-count: 1`. I chose `0.01ms` instead of `0s` or `animation: none` deliberately — setting duration to zero or `none` can break JavaScript logic that listens for `transitionend` or `animationend` events. By using `0.01ms`, the browser resolves the motion instantly but still fires the completion event, keeping programmatic state chains intact.
 *   *Why this matters:* Users with vestibular motion disorders (who set this preference at the OS level) experience the full site content without any jarring movement, while all interactive JS-driven state transitions still function correctly.

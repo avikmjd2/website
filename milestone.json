@@ -3,63 +3,63 @@
         {
             "year": "2020",
             "title": "Eureka Junior",
-            "description": "8th grade. Pitched a process for extracting hydrogen from plastic waste. Came 4th overall. The rank wasn't the point, seeing how an idea could become something real was. First time I understood why people build things that go beyond a classroom.",
+            "description": "8th grade. Pitched a way to extract hydrogen from plastic waste. Came 4th. The ranking didn't matter, what got me was that an idea in your head could become something you stand up and explain. Had not felt that rush before.",
             "tags": ["Science", "Startups"],
             "side": "left"
         },
         {
             "year": "2021",
-            "title": "The Spark",
-            "description": "Started learning Java in 9th grade, supposed to be just boards prep. But something about the logic of it got under my skin. The way you could make a machine think in steps. CS stopped being a subject and started being something I actually wanted to do.",
+            "title": "First Code",
+            "description": "Java in 9th grade, just for boards. But writing something and watching a machine actually do it. Spent way more time on it than I was supposed to.",
             "tags": ["Java", "First Code"],
             "side": "right"
         },
         {
             "year": "2023",
             "title": "Class 10",
-            "description": "98.2%. The academics were never the hard part, the harder question was what came next. Physics was the love, but chemistry wasn't. The answer kept pointing back to code.",
+            "description": "98.2%. Wasn't the hard part. The hard part was figuring out what to do next. Liked physics, maths, hated chemistry. Liked Computers.",
             "tags": ["Boards", "98.2%"],
             "side": "left"
         },
         {
             "year": "2025",
-            "title": "The Gauntlet",
-            "description": "Class 12 boards-96.8%. JEE Mains, JEE Advanced, NEST, IACS. AIR 40 in NEST. AIR 2 in IACS. Chose IIIT Hyderabad anyway, CS over pure science. Probably the most honest decision I've made.",
+            "title": "The 12th",
+            "description": "96.8% in boards. Gave JEE Mains, Advanced, BITSAT, NEST, IACS. AIR 40 in NEST, AIR 2 in IACS. Took IIIT Hyderabad for CS anyway.",
             "tags": ["96.8%", "NEST AIR 40", "IACS AIR 2", "IIIT-H"],
             "side": "right"
         },
         {
             "year": "2025",
-            "title": "Down to the Metal",
-            "description": "First semester at IIIT-H. Built a music player in C, a board game engine with hand-rolled graph algorithms, a sandboxed compiler around a VM, a neural network from scratch pointed at orbital mechanics. All in a few months. I couldn't trust abstractions I didn't understand, still can't.",
+            "title": "Inside the hood",
+            "description": "First sem at IIIT-H. Music player in C, a sandboxed online compiler, a neural network I pointed at orbital mechanics just to see what happened. I don't like using things I don't understand.",
             "tags": ["C", "Systems", "Neural Networks"],
             "side": "left"
         },
         {
             "year": "2025",
             "title": "Competitive Programming",
-            "description": "Picked up Codeforces alongside coursework. The grind of contest programming is a different kind of thinking less about building, more about seeing the solution before you write a line. Currently rated 1300. Still climbing.",
+            "description": "Started Codeforces. It's less about building and more about figuring out the problem before you write anything. Rated 1300.",
             "tags": ["Codeforces", "1300"],
             "side": "right"
         },
         {
             "year": "2025",
             "title": "Durga Netra",
-            "description": "The Eureka instinct from 2020 came back. Building Durga Netra AI, an anomaly detection layer for campus security. First time the systems work and the startup mindset were pointing at the same problem.",
-            "tags": ["Startup", "AI"],
+            "description": "Building Durga Netra AI, anomaly detection for campus security cameras as part of startip aid.",
+            "tags": ["Startup", "AI", "Startup AID"],
             "side": "left"
         },
         {
             "year": "Now",
-            "title": "The Universe Computes",
-            "description": "Self-learning quantum computing on the side. The idea that reality has a computational structure underneath it, that computation isn't something we invented but something we discovered is too interesting to leave alone. Still in it.",
+            "title": "Quantum",
+            "description": "Learning quantum computing. The math is hard and I'm slow at it. But the idea that computation is something the universe already does is too interesting to let go.",
             "tags": ["Quantum", "Physics"],
             "side": "right"
         },
         {
             "year": "Now",
-            "title": "The Road Ahead",
-            "description": "Every line of code, every linguistic model, every system I build — shapes the future I believe in. The journey is just getting started.",
+            "title": "What's Next",
+            "description": "Not sure yet. More building, more breaking things, probably. Somewhere between systems and language there's something interesting. Still looking.",
             "tags": [],
             "side": "left",
             "current": true
