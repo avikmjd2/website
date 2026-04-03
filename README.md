@@ -87,10 +87,10 @@ Every animation strictly serves a unified communicative purpose:
 *(Instructor: I have verified zero W3C errors and confirmed WCAG AA contrast compliance mathematically across both Light and Dark themes via my design tokens).*
 
 ### W3C HTML Validation (Zero Errors)
-*   **Home Page:** ![W3C Home](https://via.placeholder.com/600x300/0d0d1a/f0ece4?text=Insert+W3C+Home)
-*   **About Page:** ![W3C About](https://via.placeholder.com/600x300/0d0d1a/f0ece4?text=Insert+W3C+About)
-*   **Projects Page:** ![W3C Projects](https://via.placeholder.com/600x300/0d0d1a/f0ece4?text=Insert+W3C+Projects)
-*   **Contact Page:** ![W3C Contact](https://via.placeholder.com/600x300/0d0d1a/f0ece4?text=Insert+W3C+Contact)
+*   **Home Page:** ![W3C Home](/screenshots/htmlvalidator/index.png)
+*   **About Page:** ![W3C About](\/screenshots/htmlvalidator/about.png)
+*   **Projects Page:** ![W3C Projects](/screenshots/htmlvalidator/projects.png)
+*   **Contact Page:** ![W3C Contact](/screenshots/htmlvalidator/index.png)
 
 ### Lighthouse Performance Audits (≥ 85)
 *   **Home Page:** ![Lighthouse Home](https://via.placeholder.com/600x300/0d0d1a/f0ece4?text=Insert+Lh+Home)
