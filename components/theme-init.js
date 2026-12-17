@@ -22,3 +22,8 @@ window.getSetting = (key) => {
 if (window.getSetting('theme') === 'dark') {
     document.body.classList.add('dark-mode');
 }
+
+// terminal mode = boot screen + cinematic home scroll. styles.css only enables those under html.terminal-mode
+if (window.getSetting('terminalMode') === 'true') {
+    document.documentElement.classList.add('terminal-mode');
+}

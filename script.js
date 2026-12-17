@@ -118,6 +118,18 @@ const setupNavInteractions = () => {
         });
     }
 
+    // terminal mode: boot screen + cinematic home scroll (css is gated on html.terminal-mode)
+    const terminalToggle = document.getElementById("terminal-toggle");
+    if (terminalToggle) {
+        terminalToggle.checked = document.documentElement.classList.contains('terminal-mode');
+
+        terminalToggle.addEventListener('change', () => {
+            const isOn = terminalToggle.checked;
+            document.documentElement.classList.toggle('terminal-mode', isOn);
+            localStorage.setItem('terminalMode', isOn);
+        });
+    }
+
 
     const hamburger = document.getElementById('hamburger');
 

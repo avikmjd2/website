@@ -29,6 +29,9 @@ export class Boot {
         if (this._hasRun) { return; }
         this._hasRun = true;
 
+        // terminal mode off -> no boot screen at all (styles.css also hides #boot)
+        if (!document.documentElement.classList.contains('terminal-mode')) { return; }
+
         const path = window.location.pathname;
         const isHome = path.substring(path.lastIndexOf('/') + 1) === '' || path.substring(path.lastIndexOf('/') + 1) === 'index.html'
 

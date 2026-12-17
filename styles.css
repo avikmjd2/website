@@ -686,6 +686,42 @@ input:checked+.slider:before {
 }
 
 
+/* ── Default (professional) mode ──
+   Without html.terminal-mode (toggle in settings, default in theme-init.js) the
+   boot screen is hidden and desktop gets the same simple hero as mobile: name and
+   photo visible right away, no scroll-driven animation, no 200vh spacer.
+   The cinematic rules above are untouched and come back in terminal mode. */
+html:not(.terminal-mode) #boot {
+    display: none;
+}
+
+html:not(.terminal-mode) .index-body {
+    min-height: auto;
+}
+
+html:not(.terminal-mode) .name-container {
+    position: relative;
+    height: auto;
+    min-height: 85vh;
+    padding: 15vh 1rem 5vh;
+    animation: none;
+}
+
+html:not(.terminal-mode) .hero-title {
+    animation: heroFadeInMobile 1s ease-out both;
+    animation-timeline: auto;
+}
+
+html:not(.terminal-mode) .picture-box {
+    animation: heroFadeInMobile 1s ease-out 0.3s both;
+    animation-timeline: auto;
+}
+
+html:not(.terminal-mode) .scroll-spacer {
+    display: none !important;
+}
+
+
 
 #curr-nav {
     color: var(--accent) !important;
