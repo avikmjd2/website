@@ -742,7 +742,7 @@ const filterAndRenderProjects = (selectedTags) => {
     });
 
     filtered.forEach((project, index) => {
-        const card = new ProjectCard(project.title, project.description, project.image, project.link, project.tech_stack);
+        const card = new ProjectCard(project.title, project.description, project.image, project.link, project.tech_stack, project.motivation, project.tradeoffs, project.reflection);
         card.render('project-list', index);
     });
 
