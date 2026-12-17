@@ -7,7 +7,7 @@ import { stars } from "./components/stars.js";
 import { Boot } from "./components/boot.js";
 import achievements from './achievement.json' with {type: 'json'}
 import { Achievement } from "./components/achievementCard.js";
-import { initHorizontalScroll } from "./components/horizontalScroll.js";
+import { initHorizontalScroll, destroyHorizontalScroll } from "./components/horizontalScroll.js";
 
 
 const boot = new Boot();
@@ -310,6 +310,8 @@ const navigateTo = (url, dir = 'ukn', { push = true } = {}) => {
         _timelineDestroy();
         _timelineDestroy = null;
     }
+
+    destroyHorizontalScroll();
 
 
     const contentDiv = document.getElementById('content');

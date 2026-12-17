@@ -1,5 +1,13 @@
 let _hScrollCleanup = null;
 
+// called by the SPA router when leaving the home page
+export function destroyHorizontalScroll() {
+    if (_hScrollCleanup) {
+        _hScrollCleanup();
+        _hScrollCleanup = null;
+    }
+}
+
 export function initHorizontalScroll() {
     // Clean up previous listeners
     if (_hScrollCleanup) {
