@@ -691,7 +691,8 @@ input:checked+.slider:before {
    boot screen is hidden and desktop gets the same simple hero as mobile: name and
    photo visible right away, no scroll-driven animation, no 200vh spacer.
    The cinematic rules above are untouched and come back in terminal mode. */
-html:not(.terminal-mode) #boot {
+/* .replaying = replayed from the footer easter egg, show it anyway */
+html:not(.terminal-mode) #boot:not(.replaying) {
     display: none;
 }
 

@@ -17,6 +17,30 @@ if (boot)
     boot.start();
 
 
+// ── Easter egg: replay the boot screen ──
+// click "root@avik:~#" in the footer, or type "boot" anywhere outside the form fields.
+// the footer is outside #content so this only needs to run once
+const footerBrand = document.querySelector('.footer-brand');
+if (footerBrand) {
+    footerBrand.style.cursor = 'pointer';
+    footerBrand.title = 'reboot';
+    footerBrand.addEventListener('click', () => boot.replay());
+}
+
+let _typedKeys = '';
+document.addEventListener('keydown', (e) => {
+    const tag = e.target.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || e.target.isContentEditable) return;
+    if (e.key.length !== 1) return; // only letters etc, not Shift/Enter/arrows
+
+    _typedKeys = (_typedKeys + e.key.toLowerCase()).slice(-4);
+    if (_typedKeys === 'boot') {
+        _typedKeys = '';
+        boot.replay();
+    }
+});
+
+
 const PAGE_ORDER = ['index.html', 'about.html', 'projects.html', 'contact.html'];
 
 let _scrollNav = {
@@ -127,6 +151,9 @@ const setupNavInteractions = () => {
             const isOn = terminalToggle.checked;
             document.documentElement.classList.toggle('terminal-mode', isOn);
             localStorage.setItem('terminalMode', isOn);
+
+            // turning it on plays the boot right away so you see what changed
+            if (isOn) boot.replay();
         });
     }
 

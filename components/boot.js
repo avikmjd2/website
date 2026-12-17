@@ -52,6 +52,7 @@ export class Boot {
     // }
 
     skip() {
+        this._removeSkipListeners();
         const ele = document.getElementById('boot');
 
         if (!ele) return;
@@ -63,7 +64,8 @@ export class Boot {
         content.style.transition = 'opacity 0.8s ease';
         content.style.opacity = '1';
 
-        setTimeout(() => {
+        // kept so replay() can cancel it (otherwise it would hide a replay started right after)
+        this._skipTimer = setTimeout(() => {
 
             // if(ele)
             ele.style.display = 'none';
@@ -87,6 +89,50 @@ export class Boot {
         const last = this.lines[this.lines.length - 1].d;
         const t = setTimeout(() => this.skip(), last + 500);
         this.timers.push(t);
+
+        // click or Esc skips it. added on the next tick so the click that started a replay doesnt skip it straight away
+        this._skipHandler = (e) => {
+            if (e.type === 'keydown' && e.key !== 'Escape') return;
+            this.destroy();
+        };
+        const t2 = setTimeout(() => {
+            document.addEventListener('click', this._skipHandler);
+            document.addEventListener('keydown', this._skipHandler);
+        }, 0);
+        this.timers.push(t2);
+    }
+
+    // easter egg: footer "root@avik:~#" or typing "boot". works on any page, even with terminal mode off
+    replay() {
+        this.destroy();
+        clearTimeout(this._skipTimer);
+
+        let ele = document.getElementById('boot');
+        if (!ele) {
+            // only index.html has the boot markup, build it on the other pages
+            ele = document.createElement('div');
+            ele.id = 'boot';
+            ele.innerHTML = `<div id="boot-lines"></div>`;
+            document.body.appendChild(ele);
+        }
+
+        document.getElementById('boot-lines').innerHTML = '';
+        ele.classList.remove('hide');
+        ele.classList.add('replaying'); // lets it show even when styles.css hides #boot (terminal mode off)
+        ele.style.display = '';
+
+        window.scrollTo(0, 0);
+        document.getElementById('content').style.opacity = '0';
+        document.querySelector('.main-nav').classList.add('hidden');
+
+        this._runBoot();
+    }
+
+    _removeSkipListeners() {
+        if (!this._skipHandler) return;
+        document.removeEventListener('click', this._skipHandler);
+        document.removeEventListener('keydown', this._skipHandler);
+        this._skipHandler = null;
     }
 
     _addLine(h) {
@@ -103,5 +149,11 @@ export class Boot {
     destroy() {
         this.timers.forEach(clearTimeout);
         this.timers = [];
+        this._removeSkipListeners();
+
+        // stopped half way (skip, or a page change) -> dont leave the black screen up
+        const ele = document.getElementById('boot');
+        if (ele && !ele.classList.contains('hide') && getComputedStyle(ele).display !== 'none')
+            this.skip();
     }
 }
