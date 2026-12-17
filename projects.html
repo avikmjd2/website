@@ -114,42 +114,121 @@
             </div>
             <div id="project-list">
                 <noscript>
+                    <!-- sync:projects -->
+                    <!-- generated from the json files by tools/syncNoscript.mjs, dont edit by hand -->
                     <div style="display: grid; gap: 2rem; width: 100%;">
-                        <div class="project-card" style="padding: 2rem; border: 1px solid var(--cardBorder); background: var(--cardBg); border-radius: 24px;">
-                            <h3>High Throughput Mass Order System</h3>
-                            <p><strong>What it does:</strong> A full stack application optimized for handling high concurrency order processing and inventory management originally build for HackIIIT.</p>
-                            <p><strong>Why I built it:</strong> Most apps fail when traffic spikes. I built this to explore how to handle 'Mass' events—where hundreds of state changing requests hit the server simultaneously. It was a study in preventing race conditions and ensuring data integrity under pressure.</p>
-                            <p><strong>Looking back:</strong> I realized that the database is almost always the bottleneck. If I were to iterate on this, I would implement a Redis based locking mechanism or a message queue to buffer the 'Mass' incoming writes, ensuring the system never chokes during peak load.</p>
-                            <p><strong>Tradeoffs:</strong> Used FastAPI specifically for its asynchronous nature, allowing the server to handle concurrent I/O bound tasks without blocking. Next.js was chosen for the frontend to provide an optimistic UI, giving users immediate feedback while the backend processed the heavy order logic.</p>
-                            <div class="tech-stack" style="margin-top:1rem; display:flex; gap:0.5rem; flex-wrap:wrap;">
-                                <span class="tech-tag" style="background:var(--tagBg); padding:0.25rem 0.75rem; border-radius:12px; font-size:0.8rem;">Next.js</span>
-                                <span class="tech-tag" style="background:var(--tagBg); padding:0.25rem 0.75rem; border-radius:12px; font-size:0.8rem;">FastAPI</span>
-                                <span class="tech-tag" style="background:var(--tagBg); padding:0.25rem 0.75rem; border-radius:12px; font-size:0.8rem;">AsyncIO</span>
-                            </div>
-                        </div>
                         <div class="project-card" style="padding: 2rem; border: 1px solid var(--cardBorder); background: var(--cardBg); border-radius: 24px;">
                             <h3>Planetary Orbit DNN</h3>
                             <p><strong>What it does:</strong> A from scratch Deep Neural Network built to predict planetary orbits, featuring real time visualization.</p>
                             <p><strong>Why I built it:</strong> I have a deep seated disdain for spoon fed development. Using a library like TensorFlow feels hollow if you don't understand the tensors moving underneath. I built this to manually implement the backpropagation and gradient descent math, applying it to orbital mechanics—a field of physics I've always been obsessed with—to see if raw C code could accurately 'learn' gravity.</p>
-                            <p><strong>Looking back:</strong> While the C implementation is incredibly lean, the CPU eventually becomes a bottleneck for complex multi body simulations. If I did this again, I’d write custom CUDA kernels. I’ve realized that while understanding the CPU implementation is vital, the future of these physics heavy models lives entirely on the GPU.</p>
                             <p><strong>Tradeoffs:</strong> I chose C/C++ and Raylib over Python to ensure zero overhead. Most ML projects are 90% library overhead and 10% logic; I wanted the inverse. Raylib gave me just enough of a graphical bridge to visualize the orbits without the bloated black box feel of a modern game engine.</p>
+                            <p><strong>Looking back:</strong> While the C implementation is incredibly lean, the CPU eventually becomes a bottleneck for complex multi body simulations. If I did this again, I’d write custom CUDA kernels. I’ve realized that while understanding the CPU implementation is vital, the future of these physics heavy models lives entirely on the GPU.</p>
                             <div class="tech-stack" style="margin-top:1rem; display:flex; gap:0.5rem; flex-wrap:wrap;">
-                                <span class="tech-tag" style="background:var(--tagBg); padding:0.25rem 0.75rem; border-radius:12px; font-size:0.8rem;">C/C++</span>
+                                <span class="tech-tag" style="background:var(--tagBg); padding:0.25rem 0.75rem; border-radius:12px; font-size:0.8rem;">C</span>
+                                <span class="tech-tag" style="background:var(--tagBg); padding:0.25rem 0.75rem; border-radius:12px; font-size:0.8rem;">C++</span>
                                 <span class="tech-tag" style="background:var(--tagBg); padding:0.25rem 0.75rem; border-radius:12px; font-size:0.8rem;">Raylib</span>
                             </div>
+                            <p><a href="https://github.com/avikmjd2/spacesimNN" target="_blank" rel="noopener noreferrer">View source</a></p>
                         </div>
                         <div class="project-card" style="padding: 2rem; border: 1px solid var(--cardBorder); background: var(--cardBg); border-radius: 24px;">
                             <h3>Online Compiler</h3>
                             <p><strong>What it does:</strong> An execution environment utilizing a virtual machine for safe, sandboxed C++ code execution.</p>
                             <p><strong>Why I built it:</strong> The core challenge here was trust—or rather, the lack of it. I wanted to build a system that could execute potentially malicious C++ code without it ever touching the host. It wasn't just about compiling; it was about building a digital cage.</p>
-                            <p><strong>Looking back:</strong> The startup latency of a full VM via Multipass is the main trade off. In a production v2, I would explore Firecracker MicroVMs to get that same 'hard' hardware level isolation but with the boot speed of a container.</p>
                             <p><strong>Tradeoffs:</strong> I deliberately chose Multipass VMs over Docker. While Docker is the industry standard, it shares the host kernel. For a compiler where users might try kernel level exploits, 'container escapes' are a real risk. A VM provides a much more robust security boundary, even if it costs more in terms of resources.</p>
+                            <p><strong>Looking back:</strong> The startup latency of a full VM via Multipass is the main trade off. In a production v2, I would explore Firecracker MicroVMs to get that same 'hard' hardware level isolation but with the boot speed of a container.</p>
                             <div class="tech-stack" style="margin-top:1rem; display:flex; gap:0.5rem; flex-wrap:wrap;">
                                 <span class="tech-tag" style="background:var(--tagBg); padding:0.25rem 0.75rem; border-radius:12px; font-size:0.8rem;">FastAPI</span>
                                 <span class="tech-tag" style="background:var(--tagBg); padding:0.25rem 0.75rem; border-radius:12px; font-size:0.8rem;">Multipass VM</span>
+                                <span class="tech-tag" style="background:var(--tagBg); padding:0.25rem 0.75rem; border-radius:12px; font-size:0.8rem;">Next.js</span>
+                            </div>
+                            <p><a href="https://github.com/avikmjd2/online-compiler-v1" target="_blank" rel="noopener noreferrer">View source</a></p>
+                        </div>
+                        <div class="project-card" style="padding: 2rem; border: 1px solid var(--cardBorder); background: var(--cardBg); border-radius: 24px;">
+                            <h3>C Unplugged Music Player</h3>
+                            <p><strong>What it does:</strong> A CLI based audio player focusing on efficient data structures and terminal UI manipulation.</p>
+                            <p><strong>Why I built it:</strong> This started as a course project to master Circular Linked Lists, but I pushed it further. I wanted to build a functional Command Line Interface (CLI) with rich text colors and a custom audio engine that could actually interface with local binary audio files rather than just simulating a playlist.</p>
+                            <p><strong>Tradeoffs:</strong> Chose pure C to keep the memory footprint near zero. I prioritized the 'CLI experience'—using ANSI escape codes for colors and custom formatting—over a standard GUI to keep the focus on the underlying data structures and file I/O.</p>
+                            <p><strong>Looking back:</strong> While the Circular Linked List was perfect for 'infinite' looping of playlists, managing the raw audio buffers in C taught me how much we take modern high level audio APIs for granted. If I did it again, I'd implement a multi threaded approach to separate the UI rendering from the audio playback stream.</p>
+                            <div class="tech-stack" style="margin-top:1rem; display:flex; gap:0.5rem; flex-wrap:wrap;">
+                                <span class="tech-tag" style="background:var(--tagBg); padding:0.25rem 0.75rem; border-radius:12px; font-size:0.8rem;">C</span>
+                            </div>
+                            <p><a href="https://github.com/avikmjd2/C-Unplugged" target="_blank" rel="noopener noreferrer">View source</a></p>
+                        </div>
+                        <div class="project-card" style="padding: 2rem; border: 1px solid var(--cardBorder); background: var(--cardBg); border-radius: 24px;">
+                            <h3>PID Controlled Line Follower</h3>
+                            <p><strong>What it does:</strong> An autonomous robotics project utilizing a 6 sensor IR array and PID control logic for high speed path tracking.</p>
+                            <p><strong>Why I built it:</strong> I wanted to see math manifest in the physical world. Using a 6 sensor array made the data input much noisier than a standard 2 sensor setup, forcing me to dive deep into control theory to keep the robot on the track.</p>
+                            <p><strong>Tradeoffs:</strong> Chose an ESP32 for its high clock speed compared to a standard Arduino, which was necessary to process the 6 sensor array data at a frequency high enough to maintain smooth movement at high speeds. The 'surreal' feeling of the first successful lap made the hardware frustrations worth it.</p>
+                            <p><strong>Looking back:</strong> The manual tuning of Kp, Ki, and Kd constants was an exhausting process of trial and error. In a future version, I would implement an auto tuning algorithm or a Kalman filter to smooth out the jittery IR sensor readings before they hit the PID controller.</p>
+                            <div class="tech-stack" style="margin-top:1rem; display:flex; gap:0.5rem; flex-wrap:wrap;">
+                                <span class="tech-tag" style="background:var(--tagBg); padding:0.25rem 0.75rem; border-radius:12px; font-size:0.8rem;">ESP32</span>
+                                <span class="tech-tag" style="background:var(--tagBg); padding:0.25rem 0.75rem; border-radius:12px; font-size:0.8rem;">C++</span>
+                                <span class="tech-tag" style="background:var(--tagBg); padding:0.25rem 0.75rem; border-radius:12px; font-size:0.8rem;">PID Control</span>
+                                <span class="tech-tag" style="background:var(--tagBg); padding:0.25rem 0.75rem; border-radius:12px; font-size:0.8rem;">IR Sensors</span>
                             </div>
                         </div>
+                        <div class="project-card" style="padding: 2rem; border: 1px solid var(--cardBorder); background: var(--cardBg); border-radius: 24px;">
+                            <h3>Physics Based Flappy Clone</h3>
+                            <p><strong>What it does:</strong> A recreation of the classic mobile game, focusing on object oriented design and C# scripting in Unity.</p>
+                            <p><strong>Why I built it:</strong> After working so much in 'from scratch' C, I wanted to explore the other side of the spectrum—working within a heavy duty engine. This was an exercise in understanding the Unity lifecycle and C# event based programming.</p>
+                            <p><strong>Tradeoffs:</strong> I chose Unity over a custom engine to focus purely on the game mechanics and C# implementation. The tradeoff was losing the granular control I love in C, but gaining a massive productivity boost in asset management and physics calculations.</p>
+                            <p><strong>Looking back:</strong> Coming from low level C, Unity's pre defined physics felt 'too easy,' but the real challenge shifted toward software architecture—where to place the graphics logic vs. the custom C# scripts to keep the project modular and performant.</p>
+                            <div class="tech-stack" style="margin-top:1rem; display:flex; gap:0.5rem; flex-wrap:wrap;">
+                                <span class="tech-tag" style="background:var(--tagBg); padding:0.25rem 0.75rem; border-radius:12px; font-size:0.8rem;">Unity</span>
+                                <span class="tech-tag" style="background:var(--tagBg); padding:0.25rem 0.75rem; border-radius:12px; font-size:0.8rem;">C#</span>
+                            </div>
+                        </div>
+                        <div class="project-card" style="padding: 2rem; border: 1px solid var(--cardBorder); background: var(--cardBg); border-radius: 24px;">
+                            <h3>Twixt Strategy Engine</h3>
+                            <p><strong>What it does:</strong> A low level C implementation of the Twixt board game featuring custom graph based move validation and intersection geometry.</p>
+                            <p><strong>Why I built it:</strong> I wanted to build a game where the challenge wasn't just the 'graphics,' but the underlying discrete mathematics. Twixt is a game of connectivity, and I built this to master manual graph construction and pathfinding in a memory constrained environment without the help of high level libraries.</p>
+                            <p><strong>Tradeoffs:</strong> Chose pure C over C++ to ensure I had to build every data structure (Linked Lists, Queues, Adjacency Lists) myself. For the move validation, I implemented a geometric orientation test to determine if two bridges intersected, which avoided the floating point inaccuracies of traditional slope intercept math.</p>
+                            <p><strong>Looking back:</strong> Writing a BFS from scratch in C—complete with a manual queue implementation—made me appreciate the 'hidden' costs of search algorithms. If I were to scale this into a full AI with Minimax, I would shift to a Bitboard representation to make the intersection and connectivity checks near instantaneous.</p>
+                            <div class="tech-stack" style="margin-top:1rem; display:flex; gap:0.5rem; flex-wrap:wrap;">
+                                <span class="tech-tag" style="background:var(--tagBg); padding:0.25rem 0.75rem; border-radius:12px; font-size:0.8rem;">C</span>
+                            </div>
+                            <p><a href="https://github.com/avikmjd2/TwIXT" target="_blank" rel="noopener noreferrer">View source</a></p>
+                        </div>
+                        <div class="project-card" style="padding: 2rem; border: 1px solid var(--cardBorder); background: var(--cardBg); border-radius: 24px;">
+                            <h3>Bespoke Vanilla SPA Portfolio</h3>
+                            <p><strong>What it does:</strong> A high performance Single Page Application (SPA) built entirely with Vanilla JS, CSS, and HTML—zero external frameworks.</p>
+                            <p><strong>Why I built it:</strong> To prove that frameworks like React are a preference, not a requirement. I built a custom routing and state management system to prove I can handle the browser DOM at its most fundamental level.</p>
+                            <p><strong>Tradeoffs:</strong> I rejected all external modules to ensure 100% code ownership and a near zero initial load time. Every page is fetched dynamically from the server via the History API, balancing performance with a professional, minimalistic aesthetic.</p>
+                            <p><strong>Looking back:</strong> The biggest challenge was the environment lifecycle—manually clearing JS and CSS states when the content div changed. It forced me to implement my own cleanup functions to prevent memory leaks.</p>
+                            <div class="tech-stack" style="margin-top:1rem; display:flex; gap:0.5rem; flex-wrap:wrap;">
+                                <span class="tech-tag" style="background:var(--tagBg); padding:0.25rem 0.75rem; border-radius:12px; font-size:0.8rem;">Vanilla JS</span>
+                                <span class="tech-tag" style="background:var(--tagBg); padding:0.25rem 0.75rem; border-radius:12px; font-size:0.8rem;">CSS3</span>
+                                <span class="tech-tag" style="background:var(--tagBg); padding:0.25rem 0.75rem; border-radius:12px; font-size:0.8rem;">HTML5</span>
+                            </div>
+                            <p><a href="https://avikmjd2.github.io/website/" target="_blank" rel="noopener noreferrer">View source</a></p>
+                        </div>
+                        <div class="project-card" style="padding: 2rem; border: 1px solid var(--cardBorder); background: var(--cardBg); border-radius: 24px;">
+                            <h3>Morphological Analyser (FST &amp; Neural Hybrid)</h3>
+                            <p><strong>What it does:</strong> A linguistic engine designed to deconstruct English word structures using Finite State Transducers with a Neural Model fallback.</p>
+                            <p><strong>Why I built it:</strong> I wanted to bridge the gap between rule based systems and machine learning. Traditional FSTs are incredibly fast and predictable for regular English morphology (like 'run' to 'running'), but they struggle with edge cases. This project explores using a rule based FST core with a simple neural model to handle the 'irregular' linguistic gaps.</p>
+                            <p><strong>Tradeoffs:</strong> Chose Python to leverage its rich NLP ecosystem and to easily integrate the neural experiment. While C would be faster for raw state transitions, Python allowed for faster iteration on the complex linguistic rules and easier evaluation against standard datasets like UniMorph.</p>
+                            <p><strong>Looking back:</strong> The real challenge was the 'Two level morphology'—mapping the lexical level to the surface level. While Python made the data handling seamless, I learned that the FST's strength lies in its interpretability, whereas the neural fallback is essential for the 'noise' of natural language.</p>
+                            <div class="tech-stack" style="margin-top:1rem; display:flex; gap:0.5rem; flex-wrap:wrap;">
+                                <span class="tech-tag" style="background:var(--tagBg); padding:0.25rem 0.75rem; border-radius:12px; font-size:0.8rem;">Python</span>
+                                <span class="tech-tag" style="background:var(--tagBg); padding:0.25rem 0.75rem; border-radius:12px; font-size:0.8rem;">Upcoming</span>
+                            </div>
+                            <p><a href="https://github.com/avikmjd2/fst" target="_blank" rel="noopener noreferrer">View source</a></p>
+                        </div>
+                        <div class="project-card" style="padding: 2rem; border: 1px solid var(--cardBorder); background: var(--cardBg); border-radius: 24px;">
+                            <h3>High Throughput Mass Order System</h3>
+                            <p><strong>What it does:</strong> A full stack application optimized for handling high concurrency order processing and inventory management originally build for HackIIIT.</p>
+                            <p><strong>Why I built it:</strong> Most apps fail when traffic spikes. I built this to explore how to handle 'Mass' events—where hundreds of state changing requests hit the server simultaneously. It was a study in preventing race conditions and ensuring data integrity under pressure.</p>
+                            <p><strong>Tradeoffs:</strong> Used FastAPI specifically for its asynchronous nature, allowing the server to handle concurrent I/O bound tasks without blocking. Next.js was chosen for the frontend to provide an optimistic UI, giving users immediate feedback while the backend processed the heavy order logic.</p>
+                            <p><strong>Looking back:</strong> I realized that the database is almost always the bottleneck. If I were to iterate on this, I would implement a Redis based locking mechanism or a message queue to buffer the 'Mass' incoming writes, ensuring the system never chokes during peak load.</p>
+                            <div class="tech-stack" style="margin-top:1rem; display:flex; gap:0.5rem; flex-wrap:wrap;">
+                                <span class="tech-tag" style="background:var(--tagBg); padding:0.25rem 0.75rem; border-radius:12px; font-size:0.8rem;">Next.js</span>
+                                <span class="tech-tag" style="background:var(--tagBg); padding:0.25rem 0.75rem; border-radius:12px; font-size:0.8rem;">FastAPI</span>
+                                <span class="tech-tag" style="background:var(--tagBg); padding:0.25rem 0.75rem; border-radius:12px; font-size:0.8rem;">AsyncIO</span>
+                            </div>
+                            <p><a href="https://github.com/avikmjd2/hack iiit" target="_blank" rel="noopener noreferrer">View source</a></p>
+                        </div>
                     </div>
+                    <!-- /sync:projects -->
                 </noscript>
             </div>
 
