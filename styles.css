@@ -306,6 +306,14 @@ body {
     transition: background 0.4s ease;
 }
 
+/* .main-nav is the only child of <header>, so sticky on the nav had no room to stick
+   (sticky only works inside its parent). Making the header sticky keeps the nav on top. */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 10000;
+}
+
 .terminal-prompt {
     font-family: 'Consolas', 'Courier New', monospace;
     font-size: 1.1rem;
@@ -2648,6 +2656,9 @@ html:not(.terminal-mode) .scroll-spacer {
     html,
     body {
         overflow-x: hidden;
+        /* clip = same look, but unlike hidden it doesnt turn body into a scroll container,
+           which was breaking the sticky navbar. older browsers just keep "hidden" above */
+        overflow-x: clip;
         width: 100%;
         position: relative;
     }
