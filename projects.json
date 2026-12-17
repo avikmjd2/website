@@ -1,6 +1,70 @@
 {
   "projects": [
     {
+      "id": 12,
+      "title": "cogforge",
+      "description": "A deep learning library I wrote from scratch on NumPy, going from a small autograd engine up to GPT style and encoder-decoder transformers, with an optional CuPy GPU backend.",
+      "motivation": "I didn't want my understanding of transformers to stop at calling model.fit(). Every op in cogforge has a backward pass I derived and wrote by hand, from broadcasting in matmul to LayerNorm, attention and RoPE.",
+      "reflection": "Every intermediate tensor allocates a full gradient buffer, which roughly doubles memory. If I rebuilt it I'd allocate gradients lazily, put proper gradient check tests in the repo, and replace the global flags with context managers on a shared Module class.",
+      "tradeoffs": "I wrote a closed form backward for every op instead of composing small primitives. That makes LayerNorm and the fused cross entropy faster and lighter on memory, but every new layer means more calculus I can get wrong. NumPy and CuPy swap through one global module, so model code runs on GPU unchanged, as long as you pick the device before building the model.",
+      "tech_stack": [
+        "Python",
+        "NumPy",
+        "CuPy",
+        "Autograd",
+        "Transformers"
+      ],
+      "link": "https://github.com/avikmjd2/cogforge",
+      "status": "In Progress"
+    },
+    {
+      "id": 13,
+      "title": "When Does the Similarity Measure Matter?",
+      "description": "A Computational Linguistics research project with Rushil Sharma comparing twelve similarity measures on English and Hindi word embeddings against human ratings, and testing why cosine sometimes loses.",
+      "motivation": "Everyone compares word vectors with cosine and almost nobody checks if it is the right choice. I wanted to test that instead of assuming it.",
+      "reflection": "My favourite result is the rotation test: cosine doesn't change, but the rank advantage disappears, so it lives on a handful of coordinates. With only two Hindi models we couldn't separate language from model, which is the first thing I'd fix with more time.",
+      "tradeoffs": "We fixed one comparison, vector Spearman against cosine, before looking at results instead of picking whichever measure won. That keeps the gaps honest, and a split half check agreed almost exactly. We used only pretrained models, which made the project finishable but left the training question untested.",
+      "tech_stack": [
+        "Python",
+        "NumPy",
+        "SciPy",
+        "NLP",
+        "Statistics"
+      ],
+      "link": "https://github.com/avikmjd2/cl2",
+      "status": "Completed"
+    },
+    {
+      "id": 14,
+      "title": "Tiny Slurm: Distributed Compute Cluster",
+      "description": "A three person team project: a small compute cluster in C with a scheduler, workers and a client. I built the worker's sandboxed job runner, checkpoints, executable cache and the scheduler's preemption planner.",
+      "reflection": "All scheduler state, including checkpoints, lives in memory, so if the scheduler dies the cluster forgets everything. Splitting the system three ways also taught me how much of distributed work is just agreeing on the message format early.",
+      "tradeoffs": "To catch fork bombs I first counted processes in /proc, but that missed processes the kernel still counts, for example on WSL. So I fork a small probe as the job's user with the same limit and see if it fails. It costs an extra fork per failed job, but it gives the kernel's answer instead of my guess.",
+      "tech_stack": [
+        "C",
+        "Linux",
+        "Networking",
+        "Distributed Systems"
+      ],
+      "link": "https://github.com/avikmjd2/tiny-slurm",
+      "status": "Completed"
+    },
+    {
+      "id": 15,
+      "title": "xv6 Kernel Extensions",
+      "description": "Features I added to MIT's xv6 RISC-V teaching kernel for my OS course: an MLFQ scheduler with benchmarks, copy-on-write fork, sigalarm upcalls and symbolic links.",
+      "reflection": "My MLFQ can be gamed: a process that sleeps just before its slice ends keeps a fresh slice and stays on top. I'd add allotment accounting, and take the process lock when the trap handler changes queue levels.",
+      "tradeoffs": "My MLFQ has no real queues. Each process stores its level and a global sequence number, and the scheduler scans the process table to pick the lowest level and oldest number. That's O(NPROC) per decision, but with 64 processes it is simple and can't corrupt a linked list across three cores.",
+      "tech_stack": [
+        "C",
+        "RISC-V",
+        "Operating Systems",
+        "QEMU"
+      ],
+      "link": "https://github.com/avikmjd2/xv6",
+      "status": "Completed"
+    },
+    {
       "id": 3,
       "title": "Planetary Orbit DNN",
       "description": "A from scratch Deep Neural Network built to predict planetary orbits, featuring real time visualization.",
@@ -15,6 +79,36 @@
       "link": "https://github.com/avikmjd2/spacesimNN",
       "status": "Completed",
       "image": ""
+    },
+    {
+      "id": 16,
+      "title": "Networking from Scratch",
+      "description": "An HTTP/1.1 client and a LAN multiplayer Mastermind game in C using only raw sockets and poll(), including my own reliable transport on top of UDP.",
+      "reflection": "Disconnects over UDP take about six seconds to notice, while TCP knows almost instantly. Adding sliding window ACKs and exponential backoff would be my next step, and it made me respect how much TCP quietly handles.",
+      "tradeoffs": "My reliable UDP acknowledges every chunk on its own and retransmits after a fixed 100 ms, up to 50 times. That is easy to reason about and easy to test with a simulated drop rate, but there's no backoff or congestion control, so on a busy network it would keep shouting at the same rate.",
+      "tech_stack": [
+        "C",
+        "Networking",
+        "UDP",
+        "HTTP"
+      ],
+      "link": "https://github.com/avikmjd2/mp2-osn",
+      "status": "Completed"
+    },
+    {
+      "id": 17,
+      "title": "c-shell: Unix Shell with Job Control",
+      "description": "An interactive shell in C with its own lexer and parser, pipelines, redirection, background and stopped jobs, and a ptrace based syscall profiler.",
+      "reflection": "My SIGCHLD handler does work that isn't safe inside a signal handler, and the copier makes the shell wait before handing the terminal to the job. Neither showed up in normal use, which is exactly what makes them dangerous. I'd move reaping out of the handler with a self pipe.",
+      "tradeoffs": "For output redirection I fork a small copier process that reads a pipe and writes to every target file. That made `cmd > a > b` trivial, since the copier just fans out, but it costs an extra process per redirect and complicated job control more than I expected.",
+      "tech_stack": [
+        "C",
+        "Linux",
+        "Operating Systems",
+        "ptrace"
+      ],
+      "link": "https://github.com/avikmjd2/c-shell",
+      "status": "Completed"
     },
     {
       "id": 4,
@@ -33,18 +127,19 @@
       "image": ""
     },
     {
-      "id": 5,
-      "title": "C Unplugged Music Player",
-      "description": "A CLI based audio player focusing on efficient data structures and terminal UI manipulation.",
-      "motivation": "This started as a course project to master Circular Linked Lists, but I pushed it further. I wanted to build a functional Command Line Interface (CLI) with rich text colors and a custom audio engine that could actually interface with local binary audio files rather than just simulating a playlist.",
-      "reflection": "While the Circular Linked List was perfect for 'infinite' looping of playlists, managing the raw audio buffers in C taught me how much we take modern high level audio APIs for granted. If I did it again, I'd implement a multi threaded approach to separate the UI rendering from the audio playback stream.",
-      "tradeoffs": "Chose pure C to keep the memory footprint near zero. I prioritized the 'CLI experience'—using ANSI escape codes for colors and custom formatting—over a standard GUI to keep the focus on the underlying data structures and file I/O.",
+      "id": 18,
+      "title": "Voices & Speaking Styles: Matched-Guise Survey",
+      "description": "A web survey I built with Rushil Sharma for a sociolinguistics study on how listeners judge Hindi versus Hindi-English code-mixed speech, with an admin panel that runs the statistics.",
+      "reflection": "Two speakers per gender is too few: a difference between two voices can pass for a gender effect. I'd also use mixed effects models instead of plain t-tests, and the app is already built to run the same study in Bangla.",
+      "tradeoffs": "Each listener hears every speaker in only one style, so nobody hears the same voice twice and catches the trick. The cost is that the style comparison has to happen across listeners instead of within one person, so we balance four clip combinations within each listener gender.",
       "tech_stack": [
-        "C"
+        "Next.js",
+        "TypeScript",
+        "Postgres",
+        "Statistics"
       ],
-      "link": "https://github.com/avikmjd2/C-Unplugged",
-      "status": "Completed",
-      "image": ""
+      "link": "",
+      "status": "Completed"
     },
     {
       "id": 9,
@@ -61,19 +156,33 @@
       "image": ""
     },
     {
-      "id": 10,
-      "title": "Bespoke Vanilla SPA Portfolio",
-      "description": "A high performance Single Page Application (SPA) built entirely with Vanilla JS, CSS, and HTML—zero external frameworks.",
-      "motivation": "To prove that frameworks like React are a preference, not a requirement. I built a custom routing and state management system to prove I can handle the browser DOM at its most fundamental level.",
-      "reflection": "The biggest challenge was the environment lifecycle—manually clearing JS and CSS states when the content div changed. It forced me to implement my own cleanup functions to prevent memory leaks.",
-      "tradeoffs": "I rejected all external modules to ensure 100% code ownership and a near zero initial load time. Every page is fetched dynamically from the server via the History API, balancing performance with a professional, minimalistic aesthetic.",
+      "id": 19,
+      "title": "RegExpert: Regex Engine",
+      "description": "A regex engine for my Automata Theory course that parses a pattern, builds a Thompson NFA, converts it to a DFA by subset construction and matches with no backtracking, plus a recursive descent parser for a small robot language.",
+      "motivation": "I wanted the theory from lectures to turn into something that actually runs.",
+      "reflection": "I'd add Hopcroft minimisation and build DFA states lazily while matching, so bad patterns don't explode up front, and write real tests instead of checking outputs by eye.",
+      "tradeoffs": "I convert the whole NFA to a DFA up front, so matching is one linear pass with no backtracking. The cost is that subset construction can blow up exponentially on some patterns before matching even starts, and I skipped minimisation in favour of simple and obviously correct.",
       "tech_stack": [
-        "Vanilla JS",
-        "CSS3",
-        "HTML5"
+        "Python",
+        "Automata Theory",
+        "Compilers"
       ],
-      "link": "https://avikmjd2.github.io/website/",
-      "status": "In Progress"
+      "link": "https://github.com/avikmjd2/regex",
+      "status": "Completed"
+    },
+    {
+      "id": 5,
+      "title": "C Unplugged Music Player",
+      "description": "A CLI based audio player focusing on efficient data structures and terminal UI manipulation.",
+      "motivation": "This started as a course project to master Circular Linked Lists, but I pushed it further. I wanted to build a functional Command Line Interface (CLI) with rich text colors and a custom audio engine that could actually interface with local binary audio files rather than just simulating a playlist.",
+      "reflection": "While the Circular Linked List was perfect for 'infinite' looping of playlists, managing the raw audio buffers in C taught me how much we take modern high level audio APIs for granted. If I did it again, I'd implement a multi threaded approach to separate the UI rendering from the audio playback stream.",
+      "tradeoffs": "Chose pure C to keep the memory footprint near zero. I prioritized the 'CLI experience'—using ANSI escape codes for colors and custom formatting—over a standard GUI to keep the focus on the underlying data structures and file I/O.",
+      "tech_stack": [
+        "C"
+      ],
+      "link": "https://github.com/avikmjd2/C-Unplugged",
+      "status": "Completed",
+      "image": ""
     },
     {
       "id": 11,
@@ -87,6 +196,21 @@
         "Upcoming"
       ],
       "link": "https://github.com/avikmjd2/fst",
+      "status": "In Progress"
+    },
+    {
+      "id": 10,
+      "title": "Bespoke Vanilla SPA Portfolio",
+      "description": "A high performance Single Page Application (SPA) built entirely with Vanilla JS, CSS, and HTML—zero external frameworks.",
+      "motivation": "To prove that frameworks like React are a preference, not a requirement. I built a custom routing and state management system to prove I can handle the browser DOM at its most fundamental level.",
+      "reflection": "The biggest challenge was the environment lifecycle—manually clearing JS and CSS states when the content div changed. It forced me to implement my own cleanup functions to prevent memory leaks.",
+      "tradeoffs": "I rejected all external modules to ensure 100% code ownership and a near zero initial load time. Every page is fetched dynamically from the server via the History API, balancing performance with a professional, minimalistic aesthetic.",
+      "tech_stack": [
+        "Vanilla JS",
+        "CSS3",
+        "HTML5"
+      ],
+      "link": "https://avikmjd2.github.io/website/",
       "status": "In Progress"
     }
   ]
