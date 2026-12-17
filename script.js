@@ -430,13 +430,21 @@ const navigateTo = (url, dir = 'ukn', { push = true } = {}) => {
 };
 
 document.addEventListener('click', (e) => {
+    // Let the browser handle new-tab/new-window clicks and already-handled events
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
 
-    const href = e.target.getAttribute('href');
-    if (e.target.tagName === 'A' && href && e.target.getAttribute('href').endsWith('.html')) {
-        e.preventDefault();
-        const url = e.target.getAttribute('href');
-        navigateTo(url);
-    }
+    // closest() so clicks on elements inside a link (e.g. the logo's dot) still count
+    const link = e.target.closest('a');
+    if (!link || link.target === '_blank' || link.hasAttribute('download')) return;
+
+    const href = link.getAttribute('href');
+    if (!href) return;
+
+    const dest = new URL(href, window.location.href);
+    if (dest.origin !== window.location.origin || !dest.pathname.endsWith('.html')) return;
+
+    e.preventDefault();
+    navigateTo(href);
 });
 
 window.onpopstate = () => {
