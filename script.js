@@ -657,6 +657,11 @@ const renderprojectCards = () => {
         // github icon -> let the browser open the repo (new tab), dont flip the card
         if (git) return;
 
+        if (window.getSetting('projectView') === 'panel') {
+            openProjectCard(card);
+            return;
+        }
+
         card.classList.toggle('is-flipped');
 
     };
@@ -664,6 +669,12 @@ const renderprojectCards = () => {
     list.addEventListener("click", handleProjectInteraction);
     list.addEventListener("keydown", handleProjectInteraction);
 }
+
+
+// panel mode: filled in by the project panel (next step). until then a card just flips
+const openProjectCard = (card) => {
+    card.classList.toggle('is-flipped');
+};
 
 
 let activeTags = new Set();

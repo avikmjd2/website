@@ -10,6 +10,7 @@ window.SITE_DEFAULTS = {
     theme: 'dark',          // 'dark' | 'light'
     autoscroll: false,      // scrolling past the bottom/top moves to the next/prev page
     terminalMode: false,    // boot screen + cinematic name scroll on the home page
+    projectView: 'flip',    // 'flip' | 'panel'  what clicking a project card does
 };
 
 // saved choice if there is one, otherwise the default (as a string, like localStorage)
@@ -26,4 +27,9 @@ if (window.getSetting('theme') === 'dark') {
 // terminal mode = boot screen + cinematic home scroll. styles.css only enables those under html.terminal-mode
 if (window.getSetting('terminalMode') === 'true') {
     document.documentElement.classList.add('terminal-mode');
+}
+
+// project cards: flip (the original) or open a detail panel. css for panel mode lives under html.project-view-panel
+if (window.getSetting('projectView') === 'panel') {
+    document.documentElement.classList.add('project-view-panel');
 }
