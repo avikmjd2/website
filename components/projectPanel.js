@@ -5,11 +5,12 @@
 let _overlay = null;    // the overlay while the panel is open
 let _lastCard = null;   // card that opened it, focus goes back there on close
 let _onKey = null;
+let _onClose = null;   // runs when the visitor closes it
 
 const githubIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>`;
 
 // "Tiny Slurm" -> "tiny-slurm", for the terminal style header
-const toSlug = (title) => title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+export const toSlug = (title) => title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 const buildPanelHTML = (project) =>
 {
@@ -70,11 +71,12 @@ const trapFocus = (e) =>
     }
 };
 
-export function openProjectPanel(project, card)
+export function openProjectPanel(project, card, onClose = null)
 {
-    if (_overlay) closeProjectPanel({ instant: true });
+    if (_overlay) closeProjectPanel(true);
 
     _lastCard = card || null;
+    _onClose = onClose;
 
     _overlay = document.createElement('div');
     _overlay.className = 'project-overlay';
@@ -90,12 +92,12 @@ export function openProjectPanel(project, card)
     _overlay.addEventListener('click', (e) =>
     {
         // click on the blurred background (not the panel) or on the X
-        if (e.target === _overlay || e.target.closest('.panel-close')) closeProjectPanel();
+        if (e.target === _overlay || e.target.closest('.panel-close')) closeProjectPanel(false, true);
     });
 
     _onKey = (e) =>
     {
-        if (e.key === 'Escape') closeProjectPanel();
+        if (e.key === 'Escape') closeProjectPanel(false, true);
         if (e.key === 'Tab') trapFocus(e);
     };
     document.addEventListener('keydown', _onKey);
@@ -109,9 +111,13 @@ export function openProjectPanel(project, card)
     });
 }
 
-export function closeProjectPanel({ instant = false } = {})
+// byUser = closed with X / Esc / background, not by Back or a page change
+export function closeProjectPanel(instant = false, byUser = false)
 {
     if (!_overlay) return;
+
+    const onClose = _onClose;
+    _onClose = null;
 
     const overlay = _overlay;
     _overlay = null;
@@ -123,6 +129,8 @@ export function closeProjectPanel({ instant = false } = {})
     if (_lastCard && document.contains(_lastCard)) _lastCard.focus({ preventScroll: true });
     _lastCard = null;
 
+    if (byUser && onClose) onClose();
+
     if (instant)
     {
         overlay.remove();
@@ -132,3 +140,5 @@ export function closeProjectPanel({ instant = false } = {})
     overlay.classList.remove('is-open');
     setTimeout(() => overlay.remove(), 300);
 }
+
+export const isProjectPanelOpen = () => _overlay !== null;

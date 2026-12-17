@@ -8,7 +8,7 @@ import { Boot } from "./components/boot.js";
 import achievements from './achievement.json' with {type: 'json'}
 import { Achievement } from "./components/achievementCard.js";
 import { initHorizontalScroll, destroyHorizontalScroll } from "./components/horizontalScroll.js";
-import { openProjectPanel } from "./components/projectPanel.js";
+import { openProjectPanel, closeProjectPanel, isProjectPanelOpen, toSlug } from "./components/projectPanel.js";
 
 
 const boot = new Boot();
@@ -349,6 +349,9 @@ const navigateTo = (url, dir = 'ukn', { push = true } = {}) => {
 
     destroyHorizontalScroll();
 
+    closeProjectPanel(true);
+    _panelInHistory = false;
+
 
     const contentDiv = document.getElementById('content');
     
@@ -469,7 +472,13 @@ window.onpopstate = () => {
 
     // Same page (e.g. Back after applying a project filter): re-sync, don't reload
     if (page === _renderedPage) {
-        if (page === 'projects.html') syncFiltersFromURL();
+        if (page === 'projects.html') {
+            // rerender cards only if the filter changed, not just ?p
+            const shownTags = Array.from(document.querySelectorAll('.filter-checkbox:checked')).map(cb => cb.value);
+            if (getTagsFromURL().sort().join(',') !== shownTags.sort().join(',')) syncFiltersFromURL();
+
+            syncPanelFromURL();
+        }
         return;
     }
 
@@ -570,6 +579,7 @@ const renderSiteWiseComp = (currSite) => {
             setUpTagFilter();
             setUpFilter();
             renderprojectCards();
+            syncPanelFromURL(true);   // shared link eg projects.html?p=tiny-slurm
         } else {
             console.error("FAILED: #project-list not found in HTML structure!");
         }
@@ -672,10 +682,61 @@ const renderprojectCards = () => {
 }
 
 
+//project panel
+// opening a project adds ?p=slug to the url, so Back closes it and the link can be shared
+// _panelInHistory -> we pushed that entry, so closing = going back one step
+let _panelInHistory = false;
+
+const getProjectSlugFromURL = () => new URLSearchParams(window.location.search).get('p');
+
+const showProjectPanel = (project, card) => {
+    openProjectPanel(project, card, onPanelClosedByUser);
+};
+
 // panel mode: open the detail panel for the clicked card
 const openProjectCard = (card) => {
     const project = projectData.projects.find(p => String(p.id) === card.dataset.projectId);
-    if (project) openProjectPanel(project, card);
+    if (!project) return;
+
+    const url = new URL(window.location);
+    url.searchParams.set('p', toSlug(project.title));
+    window.history.pushState({ path: url.pathname + url.search }, '', url);
+    _panelInHistory = true;
+
+    showProjectPanel(project, card);
+};
+
+// closed by the visitor -> remove ?p from the url
+const onPanelClosedByUser = () => {
+    if (_panelInHistory) {
+        _panelInHistory = false;
+        window.history.back();
+        return;
+    }
+
+    // came from a shared link, nothing to go back to
+    const url = new URL(window.location);
+    url.searchParams.delete('p');
+    window.history.replaceState({ path: url.pathname + url.search }, '', url);
+};
+
+// open/close the panel to match ?p (shared link, Back, Forward)
+const syncPanelFromURL = (fromLoad = false) => {
+    if (window.getSetting('projectView') !== 'panel') return;
+
+    const slug = getProjectSlugFromURL();
+    const project = slug ? projectData.projects.find(p => toSlug(p.title) === slug) : null;
+
+    if (!project) {
+        if (isProjectPanelOpen()) closeProjectPanel();
+        _panelInHistory = false;
+        return;
+    }
+
+    if (isProjectPanelOpen()) closeProjectPanel(true);
+    const card = document.querySelector(`#project-list .project-card[data-project-id="${project.id}"]`);
+    _panelInHistory = !fromLoad;     // Forward = an entry we pushed before
+    showProjectPanel(project, card);
 };
 
 
