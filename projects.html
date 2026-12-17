@@ -164,30 +164,6 @@
                             <p><a href="https://github.com/avikmjd2/C-Unplugged" target="_blank" rel="noopener noreferrer">View source</a></p>
                         </div>
                         <div class="project-card" style="padding: 2rem; border: 1px solid var(--cardBorder); background: var(--cardBg); border-radius: 24px;">
-                            <h3>PID Controlled Line Follower</h3>
-                            <p><strong>What it does:</strong> An autonomous robotics project utilizing a 6 sensor IR array and PID control logic for high speed path tracking.</p>
-                            <p><strong>Why I built it:</strong> I wanted to see math manifest in the physical world. Using a 6 sensor array made the data input much noisier than a standard 2 sensor setup, forcing me to dive deep into control theory to keep the robot on the track.</p>
-                            <p><strong>Tradeoffs:</strong> Chose an ESP32 for its high clock speed compared to a standard Arduino, which was necessary to process the 6 sensor array data at a frequency high enough to maintain smooth movement at high speeds. The 'surreal' feeling of the first successful lap made the hardware frustrations worth it.</p>
-                            <p><strong>Looking back:</strong> The manual tuning of Kp, Ki, and Kd constants was an exhausting process of trial and error. In a future version, I would implement an auto tuning algorithm or a Kalman filter to smooth out the jittery IR sensor readings before they hit the PID controller.</p>
-                            <div class="tech-stack" style="margin-top:1rem; display:flex; gap:0.5rem; flex-wrap:wrap;">
-                                <span class="tech-tag" style="background:var(--tagBg); padding:0.25rem 0.75rem; border-radius:12px; font-size:0.8rem;">ESP32</span>
-                                <span class="tech-tag" style="background:var(--tagBg); padding:0.25rem 0.75rem; border-radius:12px; font-size:0.8rem;">C++</span>
-                                <span class="tech-tag" style="background:var(--tagBg); padding:0.25rem 0.75rem; border-radius:12px; font-size:0.8rem;">PID Control</span>
-                                <span class="tech-tag" style="background:var(--tagBg); padding:0.25rem 0.75rem; border-radius:12px; font-size:0.8rem;">IR Sensors</span>
-                            </div>
-                        </div>
-                        <div class="project-card" style="padding: 2rem; border: 1px solid var(--cardBorder); background: var(--cardBg); border-radius: 24px;">
-                            <h3>Physics Based Flappy Clone</h3>
-                            <p><strong>What it does:</strong> A recreation of the classic mobile game, focusing on object oriented design and C# scripting in Unity.</p>
-                            <p><strong>Why I built it:</strong> After working so much in 'from scratch' C, I wanted to explore the other side of the spectrum—working within a heavy duty engine. This was an exercise in understanding the Unity lifecycle and C# event based programming.</p>
-                            <p><strong>Tradeoffs:</strong> I chose Unity over a custom engine to focus purely on the game mechanics and C# implementation. The tradeoff was losing the granular control I love in C, but gaining a massive productivity boost in asset management and physics calculations.</p>
-                            <p><strong>Looking back:</strong> Coming from low level C, Unity's pre defined physics felt 'too easy,' but the real challenge shifted toward software architecture—where to place the graphics logic vs. the custom C# scripts to keep the project modular and performant.</p>
-                            <div class="tech-stack" style="margin-top:1rem; display:flex; gap:0.5rem; flex-wrap:wrap;">
-                                <span class="tech-tag" style="background:var(--tagBg); padding:0.25rem 0.75rem; border-radius:12px; font-size:0.8rem;">Unity</span>
-                                <span class="tech-tag" style="background:var(--tagBg); padding:0.25rem 0.75rem; border-radius:12px; font-size:0.8rem;">C#</span>
-                            </div>
-                        </div>
-                        <div class="project-card" style="padding: 2rem; border: 1px solid var(--cardBorder); background: var(--cardBg); border-radius: 24px;">
                             <h3>Twixt Strategy Engine</h3>
                             <p><strong>What it does:</strong> A low level C implementation of the Twixt board game featuring custom graph based move validation and intersection geometry.</p>
                             <p><strong>Why I built it:</strong> I wanted to build a game where the challenge wasn't just the 'graphics,' but the underlying discrete mathematics. Twixt is a game of connectivity, and I built this to master manual graph construction and pathfinding in a memory constrained environment without the help of high level libraries.</p>
@@ -222,19 +198,6 @@
                                 <span class="tech-tag" style="background:var(--tagBg); padding:0.25rem 0.75rem; border-radius:12px; font-size:0.8rem;">Upcoming</span>
                             </div>
                             <p><a href="https://github.com/avikmjd2/fst" target="_blank" rel="noopener noreferrer">View source</a></p>
-                        </div>
-                        <div class="project-card" style="padding: 2rem; border: 1px solid var(--cardBorder); background: var(--cardBg); border-radius: 24px;">
-                            <h3>High Throughput Mass Order System</h3>
-                            <p><strong>What it does:</strong> A full stack application optimized for handling high concurrency order processing and inventory management originally built for HackIIIT.</p>
-                            <p><strong>Why I built it:</strong> Most apps fail when traffic spikes. I built this to explore how to handle 'Mass' events—where hundreds of state changing requests hit the server simultaneously. It was a study in preventing race conditions and ensuring data integrity under pressure.</p>
-                            <p><strong>Tradeoffs:</strong> Used FastAPI specifically for its asynchronous nature, allowing the server to handle concurrent I/O bound tasks without blocking. Next.js was chosen for the frontend to provide an optimistic UI, giving users immediate feedback while the backend processed the heavy order logic.</p>
-                            <p><strong>Looking back:</strong> I realized that the database is almost always the bottleneck. If I were to iterate on this, I would implement a Redis based locking mechanism or a message queue to buffer the 'Mass' incoming writes, ensuring the system never chokes during peak load.</p>
-                            <div class="tech-stack" style="margin-top:1rem; display:flex; gap:0.5rem; flex-wrap:wrap;">
-                                <span class="tech-tag" style="background:var(--tagBg); padding:0.25rem 0.75rem; border-radius:12px; font-size:0.8rem;">Next.js</span>
-                                <span class="tech-tag" style="background:var(--tagBg); padding:0.25rem 0.75rem; border-radius:12px; font-size:0.8rem;">FastAPI</span>
-                                <span class="tech-tag" style="background:var(--tagBg); padding:0.25rem 0.75rem; border-radius:12px; font-size:0.8rem;">AsyncIO</span>
-                            </div>
-                            <p><a href="https://github.com/avikmjd2/hack-iiit" target="_blank" rel="noopener noreferrer">View source</a></p>
                         </div>
                     </div>
                     <!-- /sync:projects -->

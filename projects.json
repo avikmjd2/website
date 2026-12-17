@@ -47,38 +47,6 @@
       "image": ""
     },
     {
-      "id": 7,
-      "title": "PID Controlled Line Follower",
-      "description": "An autonomous robotics project utilizing a 6 sensor IR array and PID control logic for high speed path tracking.",
-      "motivation": "I wanted to see math manifest in the physical world. Using a 6 sensor array made the data input much noisier than a standard 2 sensor setup, forcing me to dive deep into control theory to keep the robot on the track.",
-      "reflection": "The manual tuning of Kp, Ki, and Kd constants was an exhausting process of trial and error. In a future version, I would implement an auto tuning algorithm or a Kalman filter to smooth out the jittery IR sensor readings before they hit the PID controller.",
-      "tradeoffs": "Chose an ESP32 for its high clock speed compared to a standard Arduino, which was necessary to process the 6 sensor array data at a frequency high enough to maintain smooth movement at high speeds. The 'surreal' feeling of the first successful lap made the hardware frustrations worth it.",
-      "tech_stack": [
-        "ESP32",
-        "C++",
-        "PID Control",
-        "IR Sensors"
-      ],
-      "link": "",
-      "status": "Completed",
-      "image": ""
-    },
-    {
-      "id": 8,
-      "title": "Physics Based Flappy Clone",
-      "description": "A recreation of the classic mobile game, focusing on object oriented design and C# scripting in Unity.",
-      "motivation": "After working so much in 'from scratch' C, I wanted to explore the other side of the spectrum—working within a heavy duty engine. This was an exercise in understanding the Unity lifecycle and C# event based programming.",
-      "reflection": "Coming from low level C, Unity's pre defined physics felt 'too easy,' but the real challenge shifted toward software architecture—where to place the graphics logic vs. the custom C# scripts to keep the project modular and performant.",
-      "tradeoffs": "I chose Unity over a custom engine to focus purely on the game mechanics and C# implementation. The tradeoff was losing the granular control I love in C, but gaining a massive productivity boost in asset management and physics calculations.",
-      "tech_stack": [
-        "Unity",
-        "C#"
-      ],
-      "link": "",
-      "status": "Completed",
-      "image": ""
-    },
-    {
       "id": 9,
       "title": "Twixt Strategy Engine",
       "description": "A low level C implementation of the Twixt board game featuring custom graph based move validation and intersection geometry.",
@@ -120,22 +88,6 @@
       ],
       "link": "https://github.com/avikmjd2/fst",
       "status": "In Progress"
-    },
-    {
-      "id": 2,
-      "title": "High Throughput Mass Order System",
-      "description": "A full stack application optimized for handling high concurrency order processing and inventory management originally built for HackIIIT.",
-      "motivation": "Most apps fail when traffic spikes. I built this to explore how to handle 'Mass' events—where hundreds of state changing requests hit the server simultaneously. It was a study in preventing race conditions and ensuring data integrity under pressure.",
-      "reflection": "I realized that the database is almost always the bottleneck. If I were to iterate on this, I would implement a Redis based locking mechanism or a message queue to buffer the 'Mass' incoming writes, ensuring the system never chokes during peak load.",
-      "tradeoffs": "Used FastAPI specifically for its asynchronous nature, allowing the server to handle concurrent I/O bound tasks without blocking. Next.js was chosen for the frontend to provide an optimistic UI, giving users immediate feedback while the backend processed the heavy order logic.",
-      "tech_stack": [
-        "Next.js",
-        "FastAPI",
-        "AsyncIO"
-      ],
-      "link": "https://github.com/avikmjd2/hack-iiit",
-      "status": "Completed",
-      "image": ""
     }
   ]
 }
