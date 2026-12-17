@@ -3847,3 +3847,50 @@ html.project-view-panel #project-list {
         border-top: 3px solid var(--accent);
     }
 }
+
+/* tighter cards in panel mode: the back is gone, so the front doesnt need flip card breathing room */
+html.project-view-panel .project-card {
+    margin-bottom: 0;       /* grid gap already spaces the rows */
+}
+
+html.project-view-panel .card-front {
+    padding: 2rem 2rem 1.5rem;
+}
+
+html.project-view-panel .card-front .section-title {
+    margin-bottom: 0.75rem;
+}
+
+html.project-view-panel .card-front p {
+    margin-bottom: 1.25rem;
+    line-height: 1.7;
+}
+
+html.project-view-panel .card-front .card-tags {
+    margin-bottom: 1rem;
+}
+
+/* github icon was the default link blue */
+.card-front .github {
+    color: var(--cardTextMuted);
+    transition: color 0.2s ease;
+}
+
+.card-front .github:hover,
+.card-front .github:focus-visible {
+    color: var(--accent);
+}
+
+@media (max-width: 768px) {
+    html.project-view-panel .card-front {
+        padding: 1.5rem 1.4rem 1.25rem;
+    }
+}
+
+html.project-view-panel .card-front .wrapper {
+    align-items: center;    /* github icon and "View details" on one line */
+}
+
+html.project-view-panel .card-front .wrapper .flip-hint {
+    margin-top: 0;
+}
