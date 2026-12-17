@@ -861,7 +861,13 @@ const setUpContactForm = () => {
             //extra part now for myself NOT A PART OF PROJECT PLEASE IGNORE
             const submitBtn = form.querySelector('button[type="submit"]');
             const originalText = submitBtn.innerText;
+            const status = document.getElementById('form-status');
+            const showSendError = () => {
+                if (status) status.innerText = "Couldn't send your message. Please try again in a moment.";
+            };
+
             submitBtn.innerText = "Submitting...";
+            submitBtn.disabled = true; // prevent double submits while the request is in flight
             const formData = new FormData(form);
 
             formData.append("access_key", "d42a90f4-59ba-45ad-8130-767e1d95a88c");
@@ -873,21 +879,24 @@ const setUpContactForm = () => {
                 body: formData
             }).then(async (response) => {
 
-                let json = await response.json();
+                const json = await response.json().catch(() => ({}));
 
-                if (response.status === 200) {
+                if (response.ok && json.success !== false) {
                     form.classList.add('hidden');
                     successState.classList.remove('hidden');
                     form.reset();
                 }
                 else {
                     console.error("ERROR: ", json.message);
+                    showSendError();
                 }
 
             }).catch(error => {
                 console.error("Error:", error);
+                showSendError();
             }).finally(() => {
                 submitBtn.innerText = originalText;
+                submitBtn.disabled = false;
             });
             //extra part ends
 
