@@ -3894,3 +3894,45 @@ html.project-view-panel .card-front .wrapper {
 html.project-view-panel .card-front .wrapper .flip-hint {
     margin-top: 0;
 }
+
+/* featured cards use their width: description on the left (readable line length),
+   tags + links stacked on the right. phones / filtered view keep the normal stacked card */
+@media (min-width: 880px) {
+    html.project-view-panel #project-list:not(.is-filtered) .project-card.featured .card-front {
+        display: grid;
+        grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
+        grid-template-rows: auto 1fr auto;
+        grid-template-areas:
+            "title title"
+            "desc  tags"
+            "desc  foot";
+        column-gap: 2.5rem;
+    }
+
+    html.project-view-panel #project-list:not(.is-filtered) .project-card.featured .section-title {
+        grid-area: title;
+    }
+
+    html.project-view-panel #project-list:not(.is-filtered) .project-card.featured .card-front p {
+        grid-area: desc;
+        margin-bottom: 0;
+    }
+
+    html.project-view-panel #project-list:not(.is-filtered) .project-card.featured .card-tags,
+    html.project-view-panel #project-list:not(.is-filtered) .project-card.featured .wrapper {
+        padding-left: 2rem;
+        border-left: 1px solid var(--cardBorder);
+    }
+
+    html.project-view-panel #project-list:not(.is-filtered) .project-card.featured .card-tags {
+        grid-area: tags;
+        align-content: flex-start;
+        margin-bottom: 0;
+        padding-top: 0.35rem;
+    }
+
+    html.project-view-panel #project-list:not(.is-filtered) .project-card.featured .wrapper {
+        grid-area: foot;
+        padding-top: 1rem;
+    }
+}
