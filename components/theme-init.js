@@ -10,7 +10,7 @@ window.SITE_DEFAULTS = {
     theme: 'dark',          // 'dark' | 'light'
     autoscroll: false,      // scrolling past the bottom/top moves to the next/prev page
     terminalMode: false,    // boot screen + cinematic name scroll on the home page
-    projectView: 'flip',    // 'flip' | 'panel'  what clicking a project card does
+    projectView: 'panel',   // 'flip' | 'panel'  what clicking a project card does
 };
 
 // saved choice if there is one, otherwise the default (as a string, like localStorage)

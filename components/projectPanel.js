@@ -1,0 +1,134 @@
+// project detail panel (projectView: 'panel')
+// clicking a card opens a centered panel over a blurred page with everything about the project.
+// closes on the X, Esc, or a click on the blurred background
+
+let _overlay = null;    // the overlay while the panel is open
+let _lastCard = null;   // card that opened it, focus goes back there on close
+let _onKey = null;
+
+const githubIcon = `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>`;
+
+// "Tiny Slurm" -> "tiny-slurm", for the terminal style header
+const toSlug = (title) => title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+const buildPanelHTML = (project) =>
+{
+    const tagsHTML = (project.tech_stack || []).map(tech => `<span class="tag">${tech}</span>`).join('');
+
+    // same rule as the card: only the sections this project has
+    const sectionsHTML = [
+        ["Why I Built It", project.motivation],
+        ["Tradeoffs", project.tradeoffs],
+        ["Looking Back", project.reflection],
+    ]
+        .filter(([, text]) => text)
+        .map(([heading, text]) => `
+            <section class="panel-section">
+                <h3 class="back-subtitle">${heading}</h3>
+                <p>${text}</p>
+            </section>`)
+        .join('');
+
+    const linkHTML = project.link ? `
+            <a class="panel-link" href="${project.link}" target="_blank" rel="noopener noreferrer">
+                ${githubIcon} View source
+            </a>` : '';
+
+    return `
+        <div class="project-panel" role="dialog" aria-modal="true" aria-labelledby="project-panel-title" tabindex="-1">
+            <button class="panel-close" type="button" aria-label="Close project details">&times;</button>
+            <p class="panel-path">~/avik$ cat ./projects/${toSlug(project.title)}.md</p>
+            <h2 id="project-panel-title" class="panel-title">${project.title}</h2>
+            <div class="panel-meta">
+                ${project.status ? `<span class="panel-status">${project.status}</span>` : ''}
+                ${tagsHTML}
+            </div>
+            <p class="panel-desc">${project.description}</p>
+            ${sectionsHTML}
+            ${linkHTML}
+        </div>`;
+};
+
+// keep Tab inside the panel while it is open
+const trapFocus = (e) =>
+{
+    const focusables = _overlay.querySelectorAll('button, a[href]');
+    if (focusables.length === 0) return;
+
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+
+    if (e.shiftKey && document.activeElement === first)
+    {
+        e.preventDefault();
+        last.focus();
+    }
+    else if (!e.shiftKey && document.activeElement === last)
+    {
+        e.preventDefault();
+        first.focus();
+    }
+};
+
+export function openProjectPanel(project, card)
+{
+    if (_overlay) closeProjectPanel({ instant: true });
+
+    _lastCard = card || null;
+
+    _overlay = document.createElement('div');
+    _overlay.className = 'project-overlay';
+    _overlay.innerHTML = buildPanelHTML(project);
+    document.body.appendChild(_overlay);
+
+    // background stays still while the panel is open
+    document.documentElement.classList.add('panel-open');
+
+    // wheel inside the panel shouldnt reach the autoscroll (page change) listener on window
+    _overlay.addEventListener('wheel', (e) => e.stopPropagation(), { passive: true });
+
+    _overlay.addEventListener('click', (e) =>
+    {
+        // click on the blurred background (not the panel) or on the X
+        if (e.target === _overlay || e.target.closest('.panel-close')) closeProjectPanel();
+    });
+
+    _onKey = (e) =>
+    {
+        if (e.key === 'Escape') closeProjectPanel();
+        if (e.key === 'Tab') trapFocus(e);
+    };
+    document.addEventListener('keydown', _onKey);
+
+    // next frame so the css transition actually runs
+    requestAnimationFrame(() =>
+    {
+        if (!_overlay) return;
+        _overlay.classList.add('is-open');
+        _overlay.querySelector('.project-panel').focus({ preventScroll: true });
+    });
+}
+
+export function closeProjectPanel({ instant = false } = {})
+{
+    if (!_overlay) return;
+
+    const overlay = _overlay;
+    _overlay = null;
+
+    document.removeEventListener('keydown', _onKey);
+    _onKey = null;
+    document.documentElement.classList.remove('panel-open');
+
+    if (_lastCard && document.contains(_lastCard)) _lastCard.focus({ preventScroll: true });
+    _lastCard = null;
+
+    if (instant)
+    {
+        overlay.remove();
+        return;
+    }
+
+    overlay.classList.remove('is-open');
+    setTimeout(() => overlay.remove(), 300);
+}

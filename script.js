@@ -8,6 +8,7 @@ import { Boot } from "./components/boot.js";
 import achievements from './achievement.json' with {type: 'json'}
 import { Achievement } from "./components/achievementCard.js";
 import { initHorizontalScroll, destroyHorizontalScroll } from "./components/horizontalScroll.js";
+import { openProjectPanel } from "./components/projectPanel.js";
 
 
 const boot = new Boot();
@@ -611,7 +612,7 @@ const renderprojectCards = () => {
     }
     else {
         projectData.projects.forEach((project, index) => {
-            const myProject = new ProjectCard(project.title, project.description, project.image, project.link, project.tech_stack, project.motivation, project.tradeoffs, project.reflection);
+            const myProject = new ProjectCard(project.title, project.description, project.image, project.link, project.tech_stack, project.motivation, project.tradeoffs, project.reflection, project.id);
             myProject.render('project-list', index);
 
         })
@@ -671,9 +672,10 @@ const renderprojectCards = () => {
 }
 
 
-// panel mode: filled in by the project panel (next step). until then a card just flips
+// panel mode: open the detail panel for the clicked card
 const openProjectCard = (card) => {
-    card.classList.toggle('is-flipped');
+    const project = projectData.projects.find(p => String(p.id) === card.dataset.projectId);
+    if (project) openProjectPanel(project, card);
 };
 
 
@@ -799,7 +801,7 @@ const filterAndRenderProjects = (selectedTags) => {
     });
 
     filtered.forEach((project, index) => {
-        const card = new ProjectCard(project.title, project.description, project.image, project.link, project.tech_stack, project.motivation, project.tradeoffs, project.reflection);
+        const card = new ProjectCard(project.title, project.description, project.image, project.link, project.tech_stack, project.motivation, project.tradeoffs, project.reflection, project.id);
         card.render('project-list', index);
     });
 
