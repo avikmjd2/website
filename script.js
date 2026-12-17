@@ -718,8 +718,9 @@ function setUpFilter() {
         }
         filterAndRenderProjects(selectedTags);
 
-        if (selectedTags.length > 0)
-            window.history.pushState({}, '', url);
+        // Always sync the URL, including clearing ?tags when nothing is selected
+        if (url.href !== window.location.href)
+            window.history.pushState({ path: url.pathname + url.search }, '', url);
 
 
         document.getElementById('page').classList.remove('hidden');
