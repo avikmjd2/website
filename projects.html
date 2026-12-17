@@ -216,7 +216,7 @@
                         </div>
                         <div class="project-card" style="padding: 2rem; border: 1px solid var(--cardBorder); background: var(--cardBg); border-radius: 24px;">
                             <h3>High Throughput Mass Order System</h3>
-                            <p><strong>What it does:</strong> A full stack application optimized for handling high concurrency order processing and inventory management originally build for HackIIIT.</p>
+                            <p><strong>What it does:</strong> A full stack application optimized for handling high concurrency order processing and inventory management originally built for HackIIIT.</p>
                             <p><strong>Why I built it:</strong> Most apps fail when traffic spikes. I built this to explore how to handle 'Mass' events—where hundreds of state changing requests hit the server simultaneously. It was a study in preventing race conditions and ensuring data integrity under pressure.</p>
                             <p><strong>Tradeoffs:</strong> Used FastAPI specifically for its asynchronous nature, allowing the server to handle concurrent I/O bound tasks without blocking. Next.js was chosen for the frontend to provide an optimistic UI, giving users immediate feedback while the backend processed the heavy order logic.</p>
                             <p><strong>Looking back:</strong> I realized that the database is almost always the bottleneck. If I were to iterate on this, I would implement a Redis based locking mechanism or a message queue to buffer the 'Mass' incoming writes, ensuring the system never chokes during peak load.</p>
