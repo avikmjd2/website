@@ -71,6 +71,24 @@ const trapFocus = (e) =>
     }
 };
 
+// transform that puts the panel exactly over the card (for growing out of it / back into it)
+const cardTransform = (panel, card) =>
+{
+    const from = card.getBoundingClientRect();
+    const to = panel.getBoundingClientRect();
+
+    const dx = (from.left + from.width / 2) - (to.left + to.width / 2);
+    const dy = (from.top + from.height / 2) - (to.top + to.height / 2);
+
+    return `translate(${dx}px, ${dy}px) scale(${from.width / to.width}, ${from.height / to.height})`;
+};
+
+// grow only on bigger screens (phone gets the bottom sheet) and if the visitor is ok with motion
+const canGrow = (card) =>
+    card && document.contains(card) &&
+    !window.matchMedia('(max-width: 768px)').matches &&
+    !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 export function openProjectPanel(project, card, onClose = null)
 {
     if (_overlay) closeProjectPanel(true);
@@ -106,6 +124,20 @@ export function openProjectPanel(project, card, onClose = null)
     requestAnimationFrame(() =>
     {
         if (!_overlay) return;
+        const panel = _overlay.querySelector('.project-panel');
+
+        if (canGrow(card))
+        {
+            // start sitting on top of the card, then let the transition take it to the middle
+            _overlay.classList.add('grow');
+            panel.style.transition = 'none';
+            panel.style.transform = 'none';
+            panel.style.transform = cardTransform(panel, card);
+            panel.offsetWidth;      // apply that start position before animating
+            panel.style.transition = '';
+            panel.style.transform = '';
+        }
+
         _overlay.classList.add('is-open');
         _overlay.querySelector('.project-panel').focus({ preventScroll: true });
     });
@@ -126,7 +158,8 @@ export function closeProjectPanel(instant = false, byUser = false)
     _onKey = null;
     document.documentElement.classList.remove('panel-open');
 
-    if (_lastCard && document.contains(_lastCard)) _lastCard.focus({ preventScroll: true });
+    const card = _lastCard;
+    if (card && document.contains(card)) card.focus({ preventScroll: true });
     _lastCard = null;
 
     if (byUser && onClose) onClose();
@@ -137,8 +170,15 @@ export function closeProjectPanel(instant = false, byUser = false)
         return;
     }
 
+    // shrink back into the card if it is still there, otherwise just fade
+    if (overlay.classList.contains('grow') && canGrow(card))
+    {
+        const panel = overlay.querySelector('.project-panel');
+        panel.style.transform = cardTransform(panel, card);
+    }
+
     overlay.classList.remove('is-open');
-    setTimeout(() => overlay.remove(), 300);
+    setTimeout(() => overlay.remove(), 450);
 }
 
 export const isProjectPanelOpen = () => _overlay !== null;

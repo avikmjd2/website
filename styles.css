@@ -3767,3 +3767,23 @@ body:not(.dark-mode) .project-overlay {
         transition: none;
     }
 }
+
+/* grow out of the clicked card (desktop). content fades in once the panel is big enough to read */
+.project-overlay.grow .project-panel {
+    transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.project-overlay.grow .project-panel > * {
+    opacity: 0;
+    transition: opacity 0.15s ease;
+}
+
+.project-overlay.grow.is-open .project-panel > * {
+    opacity: 1;
+    transition: opacity 0.25s ease 0.2s;
+}
+
+/* closing: fade slower so the shrink back into the card is actually seen */
+.project-overlay.grow:not(.is-open) {
+    transition: opacity 0.42s ease-in;
+}
