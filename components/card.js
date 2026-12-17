@@ -1,8 +1,9 @@
 export class ProjectCard
 {
-    constructor(title, description, image, link, tech_stack,motivation, tradeoffs, reflection, id)
+    constructor(title, description, image, link, tech_stack,motivation, tradeoffs, reflection, id, featured)
     {
         this.id = id;
+        this.featured = featured || false;   // "featured": true in projects.json -> wide card
         this.title = title;
         this.description = description;
         this.link = link;
@@ -18,6 +19,7 @@ export class ProjectCard
     {
         const card = document.createElement('div');
         card.className = 'project-card';
+        if (this.featured) card.classList.add('featured');
         card.setAttribute('tabindex', '0');
         card.setAttribute('role', 'button');
         card.setAttribute('aria-expanded', 'false');

@@ -621,8 +621,9 @@ const renderprojectCards = () => {
         filterAndRenderProjects(activeTags);
     }
     else {
+        document.getElementById('project-list').classList.remove('is-filtered');
         projectData.projects.forEach((project, index) => {
-            const myProject = new ProjectCard(project.title, project.description, project.image, project.link, project.tech_stack, project.motivation, project.tradeoffs, project.reflection, project.id);
+            const myProject = new ProjectCard(project.title, project.description, project.image, project.link, project.tech_stack, project.motivation, project.tradeoffs, project.reflection, project.id, project.featured);
             myProject.render('project-list', index);
 
         })
@@ -853,6 +854,9 @@ const filterAndRenderProjects = (selectedTags) => {
     const container = document.getElementById('project-list');
     container.innerHTML = '';
 
+    // while filtering every card is the same size (featured ones dont stay wide)
+    container.classList.toggle('is-filtered', selectedTags.length > 0);
+
 
 
     const filtered = projectData.projects.filter(project => {
@@ -862,7 +866,7 @@ const filterAndRenderProjects = (selectedTags) => {
     });
 
     filtered.forEach((project, index) => {
-        const card = new ProjectCard(project.title, project.description, project.image, project.link, project.tech_stack, project.motivation, project.tradeoffs, project.reflection, project.id);
+        const card = new ProjectCard(project.title, project.description, project.image, project.link, project.tech_stack, project.motivation, project.tradeoffs, project.reflection, project.id, project.featured);
         card.render('project-list', index);
     });
 

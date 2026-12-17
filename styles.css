@@ -3822,3 +3822,24 @@ html.project-view-panel .card-front p {
     line-clamp: var(--descLines);
     overflow: hidden;
 }
+
+/* featured projects ("featured": true in projects.json): two columns wide, a bit more text.
+   only where the grid has 2+ columns, and not while a filter is on */
+html.project-view-panel #project-list {
+    grid-auto-flow: dense;
+}
+
+@media (min-width: 880px) {
+    html.project-view-panel #project-list:not(.is-filtered) .project-card.featured {
+        --descLines: 6;
+        grid-column: span 2;
+    }
+
+    html.project-view-panel #project-list:not(.is-filtered) .project-card.featured .section-title {
+        font-size: 1.5rem;
+    }
+
+    html.project-view-panel #project-list:not(.is-filtered) .project-card.featured .card-front {
+        border-top: 3px solid var(--accent);
+    }
+}
