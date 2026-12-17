@@ -3,7 +3,7 @@ export class Boot {
         this.timers = [];
         this._hasRun = false;
         this.lines = [
-            { d: 0, h: `<span class="ts">[  0.000]</span> <span class="p">Linux 6.1.0-avik — booting</span>` },
+            { d: 0, h: `<span class="ts">[  0.000]</span> <span class="p">Linux 6.1.0-avik: booting</span>` },
             { d: 250, h: `<span class="ts">[  0.250]</span> <span class="wt">Calibrating delay loop... 3200.00 BogoMIPS</span>` },
             { d: 500, h: `<span class="ts">[  0.501]</span> <span class="wt">insmod </span><span class="cy">caffeine-booster.ko</span><span class="wt"> ............ </span><span class="g">[  OK  ]</span>` },
             { d: 750, h: `<span class="ts">[  0.752]</span> <span class="wt">insmod </span><span class="cy">iiith-proxy-auth.ko</span><span class="wt"> ........... </span><span class="r">[ FAIL ]</span>` },
