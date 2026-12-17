@@ -268,9 +268,20 @@ const setupScrollNavigation = () => {
 // history change, like a filter, apart from a real page change)
 let _renderedPage = null;
 
+// footer has 2026 hardcoded as the no-JS fallback, keep it current
+const updateFooterYear = () => {
+    const yearEl = document.getElementById('footer-year');
+    if (!yearEl) return;
+
+    const year = String(new Date().getFullYear());
+    yearEl.textContent = year;
+    yearEl.setAttribute('datetime', year);
+};
+
 const init = () => {
     const currpage = getCurrentPageFile();
     _renderedPage = currpage;
+    updateFooterYear();
     setupNavInteractions();
     setupScrollNavigation();
     loadData();
