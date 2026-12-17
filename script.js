@@ -29,7 +29,7 @@ let _scrollNav = {
 
 let _typeWriterInstance = null;
 let _timelineDestroy = null;
-let _autoScroll = localStorage.getItem('autoscroll') === 'true';
+let _autoScroll = window.getSetting('autoscroll') === 'true'; // default lives in theme-init.js
 
 const getCurrentPageFile = () => {
     const path = window.location.pathname;
@@ -86,12 +86,8 @@ const setupNavInteractions = () => {
     const themeToggle = document.getElementById('theme-toggle');
     if (!themeToggle) return;
 
-    if (!localStorage.getItem('theme')) {
-        // const mode = document.body.classList.contains('dark-mode') ? 'dark' : 'light';
-        localStorage.setItem('theme', "dark");
-    }
-
-    const isDark = localStorage.getItem('theme') === 'dark';
+    // default theme comes from SITE_DEFAULTS (theme-init.js), only saved once the user toggles it
+    const isDark = window.getSetting('theme') === 'dark';
     document.body.classList.toggle('dark-mode', isDark);
     themeToggle.checked = isDark;
 
