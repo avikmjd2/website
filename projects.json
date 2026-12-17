@@ -192,8 +192,7 @@
       "reflection": "The real challenge was the 'Two level morphology'—mapping the lexical level to the surface level. While Python made the data handling seamless, I learned that the FST's strength lies in its interpretability, whereas the neural fallback is essential for the 'noise' of natural language.",
       "tradeoffs": "Chose Python to leverage its rich NLP ecosystem and to easily integrate the neural experiment. While C would be faster for raw state transitions, Python allowed for faster iteration on the complex linguistic rules and easier evaluation against standard datasets like UniMorph.",
       "tech_stack": [
-        "Python",
-        "Upcoming"
+        "Python"
       ],
       "link": "https://github.com/avikmjd2/fst",
       "status": "In Progress"
@@ -210,7 +209,7 @@
         "CSS3",
         "HTML5"
       ],
-      "link": "https://avikmjd2.github.io/website/",
+      "link": "https://github.com/avikmjd2/website",
       "status": "In Progress"
     }
   ]
