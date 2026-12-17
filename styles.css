@@ -3787,3 +3787,38 @@ body:not(.dark-mode) .project-overlay {
 .project-overlay.grow:not(.is-open) {
     transition: opacity 0.42s ease-in;
 }
+
+
+/* ── Project cards in panel mode ── */
+/* no flip, so no fixed height: a card is as tall as its content and cards in a row line up (grid stretch).
+   long descriptions get cut with "…" after --descLines lines, the panel shows the full text */
+
+html.project-view-panel .project-card {
+    --descLines: 4;
+    min-height: 0;
+}
+
+html.project-view-panel .card-inner {
+    display: flex;
+    flex: 1;
+    height: auto;
+}
+
+html.project-view-panel .card-front {
+    position: relative;
+    flex: 1;
+    height: auto;
+    overflow: visible;
+}
+
+html.project-view-panel .card-back {
+    display: none;
+}
+
+html.project-view-panel .card-front p {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: var(--descLines);
+    line-clamp: var(--descLines);
+    overflow: hidden;
+}
