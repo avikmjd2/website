@@ -3791,11 +3791,16 @@ body:not(.dark-mode) .project-overlay {
 
 /* ── Project cards in panel mode ── */
 /* no flip, so no fixed height: a card is as tall as its content and cards in a row line up (grid stretch).
-   long descriptions get cut with "…" after --descLines lines, the panel shows the full text */
+   very long descriptions get cut with "…" after --descLines lines, the panel shows the full text */
 
 html.project-view-panel .project-card {
-    --descLines: 4;
+    --descLines: 6;
     min-height: 0;
+}
+
+/* featured cards carry the longer write up, on phones too */
+html.project-view-panel .project-card.featured {
+    --descLines: 10;
 }
 
 html.project-view-panel .card-inner {
@@ -3823,7 +3828,7 @@ html.project-view-panel .card-front p {
     overflow: hidden;
 }
 
-/* featured projects ("featured": true in projects.json): two columns wide, a bit more text.
+/* featured projects ("featured": true in projects.json): two columns wide.
    only where the grid has 2+ columns, and not while a filter is on */
 html.project-view-panel #project-list {
     grid-auto-flow: dense;
@@ -3831,7 +3836,6 @@ html.project-view-panel #project-list {
 
 @media (min-width: 880px) {
     html.project-view-panel #project-list:not(.is-filtered) .project-card.featured {
-        --descLines: 6;
         grid-column: span 2;
     }
 
