@@ -3,14 +3,13 @@
     {
       "id": 12,
       "title": "cogforge",
-      "description": "A deep learning library I wrote from scratch on NumPy, going from a small autograd engine up to GPT style and encoder-decoder transformers, with an optional CuPy GPU backend.",
+      "description": "A deep learning library I wrote from scratch on NumPy, from an autograd engine up to working GPT style transformers.",
       "motivation": "I didn't want my understanding of transformers to stop at calling model.fit(). Every op in cogforge has a backward pass I derived and wrote by hand, from broadcasting in matmul to LayerNorm, attention and RoPE.",
       "reflection": "Every intermediate tensor allocates a full gradient buffer, which roughly doubles memory. If I rebuilt it I'd allocate gradients lazily, put proper gradient check tests in the repo, and replace the global flags with context managers on a shared Module class.",
       "tradeoffs": "I wrote a closed form backward for every op instead of composing small primitives. That makes LayerNorm and the fused cross entropy faster and lighter on memory, but every new layer means more calculus I can get wrong. NumPy and CuPy swap through one global module, so model code runs on GPU unchanged, as long as you pick the device before building the model.",
       "tech_stack": [
         "Python",
         "NumPy",
-        "CuPy",
         "Autograd",
         "Transformers"
       ],
@@ -19,15 +18,13 @@
     },
     {
       "id": 13,
-      "title": "When Does the Similarity Measure Matter?",
-      "description": "A Computational Linguistics research project with Rushil Sharma comparing twelve similarity measures on English and Hindi word embeddings against human ratings, and testing why cosine sometimes loses.",
+      "title": "Similarity Measures Research",
+      "description": "Research with Rushil Sharma: 12 similarity measures on English and Hindi word embeddings, and why cosine sometimes loses.",
       "motivation": "Everyone compares word vectors with cosine and almost nobody checks if it is the right choice. I wanted to test that instead of assuming it.",
       "reflection": "My favourite result is the rotation test: cosine doesn't change, but the rank advantage disappears, so it lives on a handful of coordinates. With only two Hindi models we couldn't separate language from model, which is the first thing I'd fix with more time.",
       "tradeoffs": "We fixed one comparison, vector Spearman against cosine, before looking at results instead of picking whichever measure won. That keeps the gaps honest, and a split half check agreed almost exactly. We used only pretrained models, which made the project finishable but left the training question untested.",
       "tech_stack": [
         "Python",
-        "NumPy",
-        "SciPy",
         "NLP",
         "Statistics"
       ],
@@ -36,15 +33,14 @@
     },
     {
       "id": 14,
-      "title": "Tiny Slurm: Distributed Compute Cluster",
-      "description": "A three person team project: a small compute cluster in C with a scheduler, workers and a client. I built the worker's sandboxed job runner, checkpoints, executable cache and the scheduler's preemption planner.",
+      "title": "Tiny Slurm",
+      "description": "A 3 person team build of a mini compute cluster in C. I wrote the worker's sandboxed job runner, cache and preemption planner.",
       "reflection": "All scheduler state, including checkpoints, lives in memory, so if the scheduler dies the cluster forgets everything. Splitting the system three ways also taught me how much of distributed work is just agreeing on the message format early.",
       "tradeoffs": "To catch fork bombs I first counted processes in /proc, but that missed processes the kernel still counts, for example on WSL. So I fork a small probe as the job's user with the same limit and see if it fails. It costs an extra fork per failed job, but it gives the kernel's answer instead of my guess.",
       "tech_stack": [
         "C",
         "Linux",
-        "Networking",
-        "Distributed Systems"
+        "Networking"
       ],
       "link": "https://github.com/avikmjd2/tiny-slurm",
       "status": "Completed"
@@ -52,14 +48,13 @@
     {
       "id": 15,
       "title": "xv6 Kernel Extensions",
-      "description": "Features I added to MIT's xv6 RISC-V teaching kernel for my OS course: an MLFQ scheduler with benchmarks, copy-on-write fork, sigalarm upcalls and symbolic links.",
+      "description": "OS course work on MIT's xv6 RISC-V kernel: an MLFQ scheduler, copy-on-write fork, alarms and symbolic links.",
       "reflection": "My MLFQ can be gamed: a process that sleeps just before its slice ends keeps a fresh slice and stays on top. I'd add allotment accounting, and take the process lock when the trap handler changes queue levels.",
       "tradeoffs": "My MLFQ has no real queues. Each process stores its level and a global sequence number, and the scheduler scans the process table to pick the lowest level and oldest number. That's O(NPROC) per decision, but with 64 processes it is simple and can't corrupt a linked list across three cores.",
       "tech_stack": [
         "C",
         "RISC-V",
-        "Operating Systems",
-        "QEMU"
+        "Operating Systems"
       ],
       "link": "https://github.com/avikmjd2/xv6",
       "status": "Completed"
@@ -83,28 +78,26 @@
     {
       "id": 16,
       "title": "Networking from Scratch",
-      "description": "An HTTP/1.1 client and a LAN multiplayer Mastermind game in C using only raw sockets and poll(), including my own reliable transport on top of UDP.",
+      "description": "An HTTP/1.1 client and a LAN Mastermind game in C on raw sockets, with my own reliable transport over UDP.",
       "reflection": "Disconnects over UDP take about six seconds to notice, while TCP knows almost instantly. Adding sliding window ACKs and exponential backoff would be my next step, and it made me respect how much TCP quietly handles.",
       "tradeoffs": "My reliable UDP acknowledges every chunk on its own and retransmits after a fixed 100 ms, up to 50 times. That is easy to reason about and easy to test with a simulated drop rate, but there's no backoff or congestion control, so on a busy network it would keep shouting at the same rate.",
       "tech_stack": [
         "C",
         "Networking",
-        "UDP",
-        "HTTP"
+        "UDP"
       ],
       "link": "https://github.com/avikmjd2/mp2-osn",
       "status": "Completed"
     },
     {
       "id": 17,
-      "title": "c-shell: Unix Shell with Job Control",
-      "description": "An interactive shell in C with its own lexer and parser, pipelines, redirection, background and stopped jobs, and a ptrace based syscall profiler.",
+      "title": "c-shell",
+      "description": "A Unix shell in C with its own parser, pipelines, redirection, job control and a ptrace syscall profiler.",
       "reflection": "My SIGCHLD handler does work that isn't safe inside a signal handler, and the copier makes the shell wait before handing the terminal to the job. Neither showed up in normal use, which is exactly what makes them dangerous. I'd move reaping out of the handler with a self pipe.",
       "tradeoffs": "For output redirection I fork a small copier process that reads a pipe and writes to every target file. That made `cmd > a > b` trivial, since the copier just fans out, but it costs an extra process per redirect and complicated job control more than I expected.",
       "tech_stack": [
         "C",
         "Linux",
-        "Operating Systems",
         "ptrace"
       ],
       "link": "https://github.com/avikmjd2/c-shell",
@@ -128,15 +121,14 @@
     },
     {
       "id": 18,
-      "title": "Voices & Speaking Styles: Matched-Guise Survey",
-      "description": "A web survey I built with Rushil Sharma for a sociolinguistics study on how listeners judge Hindi versus Hindi-English code-mixed speech, with an admin panel that runs the statistics.",
+      "title": "Matched-Guise Survey",
+      "description": "A survey app built with Rushil Sharma to study how listeners judge Hindi vs Hindi-English code-mixed speech.",
       "reflection": "Two speakers per gender is too few: a difference between two voices can pass for a gender effect. I'd also use mixed effects models instead of plain t-tests, and the app is already built to run the same study in Bangla.",
       "tradeoffs": "Each listener hears every speaker in only one style, so nobody hears the same voice twice and catches the trick. The cost is that the style comparison has to happen across listeners instead of within one person, so we balance four clip combinations within each listener gender.",
       "tech_stack": [
         "Next.js",
         "TypeScript",
-        "Postgres",
-        "Statistics"
+        "Postgres"
       ],
       "link": "",
       "status": "Completed"
@@ -157,15 +149,14 @@
     },
     {
       "id": 19,
-      "title": "RegExpert: Regex Engine",
-      "description": "A regex engine for my Automata Theory course that parses a pattern, builds a Thompson NFA, converts it to a DFA by subset construction and matches with no backtracking, plus a recursive descent parser for a small robot language.",
+      "title": "RegExpert",
+      "description": "A regex engine for my Automata course: Thompson NFA to DFA by subset construction, matching with no backtracking.",
       "motivation": "I wanted the theory from lectures to turn into something that actually runs.",
       "reflection": "I'd add Hopcroft minimisation and build DFA states lazily while matching, so bad patterns don't explode up front, and write real tests instead of checking outputs by eye.",
       "tradeoffs": "I convert the whole NFA to a DFA up front, so matching is one linear pass with no backtracking. The cost is that subset construction can blow up exponentially on some patterns before matching even starts, and I skipped minimisation in favour of simple and obviously correct.",
       "tech_stack": [
         "Python",
-        "Automata Theory",
-        "Compilers"
+        "Automata Theory"
       ],
       "link": "https://github.com/avikmjd2/regex",
       "status": "Completed"
