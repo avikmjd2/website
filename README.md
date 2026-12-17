@@ -116,3 +116,40 @@ My approach to `prefers-reduced-motion` is layered across four scoped `@media (p
 
 *   **WCAG Dark Theme Contrast:**  
     ![Dark Contrast Placeholder](/screenshots/contrast/dark.png)
+
+
+## 7. Updating Content
+
+All site content lives in three data files:
+
+| File | Shown on |
+|---|---|
+| `projects.json` | Projects page (cards + filter tags) |
+| `milestone.json` | About page timeline |
+| `achievement.json` | Home page achievement cards |
+
+The JS renders these for normal visitors. Crawlers, AI bots and link previews (LinkedIn, WhatsApp, etc.) don't run JS, so they read the `<noscript>` fallbacks instead. Those fallbacks are **generated from the same data files**, so both always show the same info.
+
+### Workflow
+
+1. Edit the JSON file(s).
+2. Regenerate the fallbacks (from the repo root):
+   ```bash
+   node tools/syncNoscript.mjs
+   ```
+3. Commit the JSON **and** the updated HTML files together.
+
+**Requires:** Node.js 20.10 or newer (no `npm install` needed, no dependencies).
+
+### What the script does
+
+*   Rewrites only the content between the markers below, everything else in the HTML is untouched:
+    ```html
+    <!-- sync:projects -->     ...  <!-- /sync:projects -->      (projects.html)
+    <!-- sync:milestones -->   ...  <!-- /sync:milestones -->    (about.html)
+    <!-- sync:achievements --> ...  <!-- /sync:achievements -->  (index.html)
+    ```
+*   **Don't edit inside the markers by hand**, the next run will overwrite it. Don't delete the markers either.
+*   Prints `✓ file: updated` for changed pages and `already up to date` for the rest. Safe to run any number of times.
+*   If a marker is missing it prints an error and exits with code 1.
+*   Missing fields (e.g. a project without a `link` or `motivation`) are skipped, not filled with placeholders.
