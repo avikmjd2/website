@@ -296,8 +296,13 @@ const setupScrollNavigation = () => {
 };
 
 
+// Page currently rendered inside #content (lets popstate tell a same-page
+// history change, like a filter, apart from a real page change)
+let _renderedPage = null;
+
 const init = () => {
     const currpage = getCurrentPageFile();
+    _renderedPage = currpage;
     setupNavInteractions();
     setupScrollNavigation();
     loadData();
@@ -308,7 +313,13 @@ const init = () => {
 document.addEventListener('DOMContentLoaded', init);
 
 
-const navigateTo = (url, dir = 'ukn') => {
+// push: false when called from popstate, since the browser has already
+// moved through history and pushing again would break Back/Forward
+const navigateTo = (url, dir = 'ukn', { push = true } = {}) => {
+    const target = new URL(url, window.location.href);
+    const pagePath = target.pathname;
+    const pageKey = pagePath.substring(pagePath.lastIndexOf('/') + 1) || 'index.html';
+
     cleanupScrollNavigation();
 
     if (_typeWriterInstance) {
@@ -353,7 +364,8 @@ const navigateTo = (url, dir = 'ukn') => {
     
             document.title = title;
             document.getElementById('content').innerHTML = contentHTML;
-            window.history.pushState({ path: url }, '', url);
+            if (push)
+                window.history.pushState({ path: pagePath + target.search }, '', pagePath + target.search);
             init();
             if (dir == "up") {
                 setTimeout(() => {
@@ -377,14 +389,14 @@ const navigateTo = (url, dir = 'ukn') => {
     }
 
 
-    if(pageCache.has(url))
+    if(pageCache.has(pageKey))
     {
-        const cachedData = pageCache.get(url);
+        const cachedData = pageCache.get(pageKey);
         changeContent(cachedData.title, cachedData.content);
     }
     else
     {
-        fetch(url)
+        fetch(pagePath)
             .then(response => response.text())
             .then(html => {
     
@@ -396,7 +408,7 @@ const navigateTo = (url, dir = 'ukn') => {
                     return;
                 }
 
-                pageCache.set(url, {
+                pageCache.set(pageKey, {
                         title: doc.title,
                         content: contentEl.innerHTML
                 });
@@ -428,7 +440,15 @@ document.addEventListener('click', (e) => {
 });
 
 window.onpopstate = () => {
-    navigateTo(window.location.pathname);
+    const page = getCurrentPageFile();
+
+    // Same page (e.g. Back after applying a project filter): re-sync, don't reload
+    if (page === _renderedPage) {
+        if (page === 'projects.html') syncFiltersFromURL();
+        return;
+    }
+
+    navigateTo(window.location.href, 'ukn', { push: false });
 };
 
 
@@ -729,6 +749,14 @@ function setUpFilter() {
 
 
 }
+
+const syncFiltersFromURL = () => {
+    const tags = getTagsFromURL();
+    document.querySelectorAll('.filter-checkbox').forEach(cb => {
+        cb.checked = tags.includes(cb.value);
+    });
+    filterAndRenderProjects(tags);
+};
 
 const filterAndRenderProjects = (selectedTags) => {
     const container = document.getElementById('project-list');
