@@ -7,9 +7,10 @@ export class ProjectCard
         this.link = link;
         this.image = image;
         this.tech_stack = tech_stack || []
-        this.motivation = motivation || "Motivation details coming soon...";
-        this.tradeoffs = tradeoffs || "Architecture and tradeoffs...";
-        this.reflection = reflection || "Looking back on this project...";
+        // all optional: a missing one just isn't shown on the back of the card
+        this.motivation = motivation || "";
+        this.tradeoffs = tradeoffs || "";
+        this.reflection = reflection || "";
     }
 
     createHTML()
@@ -35,6 +36,19 @@ export class ProjectCard
                         ${githubIcon}
                     </a>
                 </div>` : '';
+
+        // back of the card: only the sections this project actually has
+        const backSectionsHTML = [
+            ["Why I Built It", this.motivation],
+            ["Tradeoffs", this.tradeoffs],
+            ["Looking Back", this.reflection],
+        ]
+            .filter(([, text]) => text)
+            .map(([heading, text]) => `
+                    <h3 class="back-subtitle">${heading}</h3>
+                    <p>${text}</p>`)
+            .join('');
+
         card.innerHTML = `
 
         <div class="card-inner">
@@ -51,15 +65,8 @@ export class ProjectCard
             
             </div>
             <div class="card-back">
-                    <h3 class="back-subtitle">Why I Built It</h3>
-                    <p>${this.motivation}</p>
-                    
-                    <h3 class="back-subtitle">Tradeoffs</h3>
-                    <p>${this.tradeoffs}</p>
-                    
-                    <h3 class="back-subtitle">Looking Back</h3>
-                    <p>${this.reflection}</p>
-                    
+                    ${backSectionsHTML}
+
                     <div class="flip-hint">↻ Tap to close</div>
                     </div>
         </div>
