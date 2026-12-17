@@ -27,6 +27,14 @@ export class ProjectCard
         //     card.classList.toggle('is-flipped');
         // })
         const tagsHTML = this.tech_stack.map(tech => `<span class="tag"> ${tech} </span>`).join('');
+
+        // no repo link (eg hardware projects) -> no github icon at all
+        const linkHTML = this.link ? `
+                <div class="link-text">
+                    <a class="github" href="${this.link}" aria-label="View source on GitHub (opens in new tab)" target="_blank" rel="noopener noreferrer">
+                        ${githubIcon}
+                    </a>
+                </div>` : '';
         card.innerHTML = `
 
         <div class="card-inner">
@@ -37,11 +45,7 @@ export class ProjectCard
             ${tagsHTML}
             </div>
             <div class="wrapper">
-                <div class="link-text">
-                    <a class="github" href="${this.link}" aria-label="View source on GitHub" target="_blank" rel="noopener">
-                        ${githubIcon}
-                    </a>
-                </div>
+                ${linkHTML}
                 <div class="flip-hint">↻ Tap to flip</div>
             </div>
             

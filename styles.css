@@ -2104,6 +2104,11 @@ input:checked+.slider:before {
 
 }
 
+/* keeps the hint on the right even when there is no github icon */
+.wrapper .flip-hint {
+    margin-left: auto;
+}
+
 .github:hover {
     color: var(--accentHover)
 }

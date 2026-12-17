@@ -184,38 +184,6 @@ const cleanupScrollNavigation = () => {
     _scrollNav.cooldown = false;
 };
 
-function showToast(text) {
-
-    const toast = document.getElementById('scroll-toast');
-    if (!toast.classList.contains('toast-hidden')) return;
-
-    const originalContent = toast.innerHTML;
-
-
-    toast.classList.remove('toast-hidden');
-    toast.innerHTML = `<span> ${text} </span>`;
-    toast.classList.add("success");
-
-    setTimeout(() => {
-        toast.classList.add('toast-hidden');
-        setTimeout(() => {
-            toast.classList.remove('success');
-            toast.innerHTML = originalContent;
-        }, 500)
-    }, 2000);
-
-}
-
-async function copyToClipboard(text) {
-    try {
-        await navigator.clipboard.writeText(text);
-        showToast("Link Copied");
-    }
-    catch (err) {
-        console.error(err);
-    }
-}
-
 const setupScrollNavigation = () => {
     cleanupScrollNavigation();
 
@@ -638,17 +606,10 @@ const renderprojectCards = () => {
 
         if (!card && !git) return;
 
-        if (git) {
-            // alert("DONE");
-            e.preventDefault();
-            const link = git.getAttribute('href');
-            copyToClipboard(link);
+        // github icon -> let the browser open the repo (new tab), dont flip the card
+        if (git) return;
 
-        }
-        else {
-            card.classList.toggle('is-flipped');
-
-        }
+        card.classList.toggle('is-flipped');
 
     };
 
