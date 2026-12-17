@@ -142,7 +142,7 @@
                         </div>
                         <div class="project-card" style="padding: 2rem; border: 1px solid var(--cardBorder); background: var(--cardBg); border-radius: 24px;">
                             <h3>Similarity Measures Research</h3>
-                            <p><strong>What it does:</strong> Research with Rushil Sharma: 12 similarity measures on English and Hindi word embeddings, and why cosine sometimes loses.</p>
+                            <p><strong>What it does:</strong> Research comparing 12 similarity measures on English and Hindi word embeddings, and why cosine sometimes loses.</p>
                             <p><strong>Why I built it:</strong> Everyone compares word vectors with cosine and almost nobody checks if it is the right choice. I wanted to test that instead of assuming it.</p>
                             <p><strong>Tradeoffs:</strong> We fixed one comparison, vector Spearman against cosine, before looking at results instead of picking whichever measure won. That keeps the gaps honest, and a split half check agreed almost exactly. We used only pretrained models, which made the project finishable but left the training question untested.</p>
                             <p><strong>Looking back:</strong> My favourite result is the rotation test: cosine doesn't change, but the rank advantage disappears, so it lives on a handful of coordinates. With only two Hindi models we couldn't separate language from model, which is the first thing I'd fix with more time.</p>
@@ -229,7 +229,7 @@
                         </div>
                         <div class="project-card" style="padding: 2rem; border: 1px solid var(--cardBorder); background: var(--cardBg); border-radius: 24px;">
                             <h3>Matched-Guise Survey</h3>
-                            <p><strong>What it does:</strong> A survey app built with Rushil Sharma to study how listeners judge Hindi vs Hindi-English code-mixed speech.</p>
+                            <p><strong>What it does:</strong> A survey app for a study on how listeners judge Hindi vs Hindi-English code-mixed speech.</p>
                             <p><strong>Tradeoffs:</strong> Each listener hears every speaker in only one style, so nobody hears the same voice twice and catches the trick. The cost is that the style comparison has to happen across listeners instead of within one person, so we balance four clip combinations within each listener gender.</p>
                             <p><strong>Looking back:</strong> Two speakers per gender is too few: a difference between two voices can pass for a gender effect. I'd also use mixed effects models instead of plain t-tests, and the app is already built to run the same study in Bangla.</p>
                             <div class="tech-stack" style="margin-top:1rem; display:flex; gap:0.5rem; flex-wrap:wrap;">
