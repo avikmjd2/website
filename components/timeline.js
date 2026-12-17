@@ -170,13 +170,15 @@ export function initTimeLine(milestones) {
     }, 300);
 
     const progressBar = document.getElementById('scroll-progress');
+    // named (not anonymous) so the cleanup below can remove it
+    const _onProgressScroll = () => {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+        progressBar.style.width = pct + '%';
+    };
     if (progressBar) {
-        window.addEventListener('scroll', () => {
-            const scrollTop = window.scrollY;
-            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-            const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
-            progressBar.style.width = pct + '%';
-        }, { passive: true });
+        window.addEventListener('scroll', _onProgressScroll, { passive: true });
     }
 
     const mouseGlow = document.getElementById('mouse-glow');
@@ -189,6 +191,7 @@ export function initTimeLine(milestones) {
     return () => {
         window.removeEventListener('scroll', onScroll);
         window.removeEventListener('resize', _onResize);
+        if (progressBar) window.removeEventListener('scroll', _onProgressScroll);
         if (mouseGlow) window.removeEventListener('mousemove', _onMouseMove);
         msObserver.disconnect();
         cardObserver.disconnect();
