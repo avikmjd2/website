@@ -1715,7 +1715,7 @@ html:not(.terminal-mode) .scroll-spacer {
     z-index: 2;
     max-width: 700px;
     margin: 0 auto;
-    padding: 2rem 2rem 4rem;
+    padding: 3.5rem 2rem 4rem;   /* page opens here now, same top gap as the projects header */
 }
 
 .statement-inner {
@@ -1729,11 +1729,13 @@ html:not(.terminal-mode) .scroll-spacer {
     transform: translateY(0);
 }
 
+/* page title, same size as "Projects" */
 .statement-heading {
     font-family: 'Outfit', sans-serif;
-    font-size: 1.8rem;
+    font-size: clamp(2.4rem, 5vw, 3.5rem);
+    line-height: 1.1;
     font-weight: 800;
-    margin: 0 0 1.5rem;
+    margin: 0 0 2rem;
     letter-spacing: -0.02em;
     text-align: center;
     background: linear-gradient(90deg, var(--textMain), var(--accent));
@@ -2992,9 +2994,6 @@ html:not(.terminal-mode) .scroll-spacer {
     }
 
     /* — Statement — */
-    .statement-heading {
-        font-size: 1.3rem;
-    }
 
     .statement-body p {
         font-size: 0.9rem;
