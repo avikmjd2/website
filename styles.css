@@ -4525,3 +4525,123 @@ html.project-view-panel .project-card:hover .flip-hint {
         margin: 0 auto 1.5rem;
     }
 }
+
+/* ── About: philosophy, quick facts, toolkit ── */
+/* same editorial look as the highlights strip: no boxes, hairline rules, small caps labels */
+.footer-grid {
+    grid-template-columns: 1.35fr 1fr;
+    column-gap: 4rem;
+    row-gap: 4rem;
+    align-items: start;
+}
+
+.footer-card,
+.footer-card:hover {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    backdrop-filter: none;
+    box-shadow: none;
+}
+
+.footer-card.show:hover {
+    transform: none;
+}
+
+/* philosophy: one pull quote across the full width */
+.philosophy {
+    grid-column: 1 / -1;
+    max-width: 46rem;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.philosophy h2 {
+    margin: 0 0 1.25rem;
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--textMutedCard);
+}
+
+.philosophy blockquote {
+    margin: 0 0 1.25rem;
+    padding: 0;
+    border: 0;
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(1.4rem, 2.6vw, 1.9rem);
+    font-style: normal;
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+    color: var(--textMain);
+}
+
+.philosophy p {
+    max-width: 34rem;
+    margin: 0 auto;
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--textMuted);
+}
+
+/* quick facts + toolkit: heading over a hairline, then label / value rows */
+.facts h2,
+.skills h2 {
+    margin: 0;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--cardBorder);
+    font-size: 1.3rem;
+}
+
+.fact-list {
+    gap: 0;
+}
+
+.fact,
+.skill-group {
+    display: grid;
+    grid-template-columns: 7rem 1fr;
+    gap: 1rem;
+    align-items: baseline;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid var(--cardBorder);
+}
+
+.fact-key,
+.skill-key {
+    min-width: 0;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--textMutedCard);
+}
+
+.fact-val,
+.skill-list {
+    font-size: 0.95rem;
+    font-weight: 500;
+    line-height: 1.55;
+    color: var(--textMain);
+}
+
+@media (max-width: 800px) {
+    .footer-grid {
+        grid-template-columns: 1fr;
+        row-gap: 3rem;
+    }
+
+    .fact,
+    .skill-group {
+        grid-template-columns: 6rem 1fr;
+    }
+
+    .fact-val,
+    .skill-list {
+        font-size: 0.92rem;
+    }
+}

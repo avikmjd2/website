@@ -83,7 +83,7 @@ export function initTimeLine(milestones) {
             }
         });
 
-        pts.push({ x: w / 2, y: h - 60 });
+        // line stops at the last milestone, the quick facts below have no boxes to hide it behind
 
         if (pts.length < 2) return 0;
 

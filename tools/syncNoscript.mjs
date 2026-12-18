@@ -174,7 +174,7 @@ const buildCodeforcesBadge = () =>
 //about quick facts row
 const buildCodeforcesFact = () =>
 [
-    `<div class="fact"><span class="fact-icon">📈</span><span class="fact-key">Codeforces</span>`,
+    `<div class="fact"><span class="fact-key">Codeforces</span>`,
     `${TAB}<a class="fact-val cf-fact" data-cf-tier="${cfTier}" ${cfLink}>`,
     `${TAB}${TAB}<span class="cf-rank" data-cf="rank">${titleCase(codeforces.rank)}</span><span class="cf-num" data-cf="rating">${codeforces.rating}</span>`,
     `${TAB}${TAB}<span class="cf-peak">peak <span data-cf="maxRating">${codeforces.maxRating}</span></span>`,
