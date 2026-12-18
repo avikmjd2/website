@@ -3,7 +3,7 @@
         {
             "year": "2020",
             "title": "Eureka Junior",
-            "description": "8th grade. Pitched a way to extract hydrogen from plastic waste. Came 4th. The ranking didn't matter, what got me was that an idea in your head could become something you stand up and explain. Had not felt that rush before.",
+            "description": "8th grade. Pitched a way to extract hydrogen from plastic waste and came 4th. The rank didn't matter. Explaining my own idea to a room did. I hadn't felt that rush before.",
             "tags": [
                 "Science",
                 "Startups"
@@ -15,43 +15,27 @@
             "title": "First Code",
             "description": "Java in 9th grade, just for boards. But writing something and watching a machine actually do it. Spent way more time on it than I was supposed to.",
             "tags": [
-                "Java",
-                "First Code"
+                "Java"
             ],
             "side": "right"
         },
         {
-            "year": "2023",
-            "title": "Class 10",
-            "description": "98.2%. That wasn't the hard part. The hard part was figuring out what came next. Liked physics and maths, hated chemistry, liked computers most.",
-            "tags": [
-                "Boards",
-                "98.2%"
-            ],
+            "year": "2023-25",
+            "title": "School",
+            "description": "98.2% in 10th. 96.5% in 12th, with 100 in Physics and 99 in Maths. Cleared JEE Advanced and the IISER Aptitude Test, AIR 40 in NEST and AIR 2 in IACS, then picked IIIT Hyderabad for CS anyway.",
+            "tags": [],
             "side": "left"
         },
         {
             "year": "2025",
-            "title": "The 12th",
-            "description": "96.5% in boards, with 100 in Physics and 99 in Maths. Gave JEE Mains, Advanced, BITSAT, NEST, IACS and the IISER Aptitude Test. AIR 40 in NEST, AIR 2 in IACS. Took IIIT Hyderabad for CS anyway.",
-            "tags": [
-                "96.5%",
-                "NEST AIR 40",
-                "IACS AIR 2",
-                "IIIT-H"
-            ],
-            "side": "right"
-        },
-        {
-            "year": "2025",
-            "title": "Inside the hood",
-            "description": "First sem at IIIT-H. Music player in C, a sandboxed online compiler, a neural network I pointed at orbital mechanics just to see what happened. I don't like using things I don't understand.",
+            "title": "Under the hood",
+            "description": "First sem at IIIT-H. A music player in C, a sandboxed online compiler, and a neural network I pointed at orbital mechanics just to see what happened.",
             "tags": [
                 "C",
                 "Systems",
                 "Neural Networks"
             ],
-            "side": "left"
+            "side": "right"
         },
         {
             "year": "2025",
@@ -59,20 +43,20 @@
             "description": "Started Codeforces. It's less about building and more about figuring out the problem before you write anything. Now an Expert.",
             "tags": [
                 "Codeforces",
-                "Expert"
+                "Algorithms"
             ],
-            "side": "right"
+            "side": "left"
         },
         {
             "year": "2026",
             "title": "Cognitive Science Lab",
-            "description": "Joined Prof. Raju S. Bapi's lab as an undergraduate researcher, studying how the brain encodes and decodes language and building a brain imaging dataset for Indian speakers.",
+            "description": "Where Bengali led me: Prof. Raju S. Bapi's lab, studying how the brain encodes and decodes language and building a brain imaging dataset for Indian speakers.",
             "tags": [
                 "Research",
                 "Neuroscience",
                 "NLP"
             ],
-            "side": "left"
+            "side": "right"
         },
         {
             "year": "2026",
@@ -83,34 +67,23 @@
                 "Python",
                 "PyVista"
             ],
-            "side": "right"
-        },
-        {
-            "year": "2026",
-            "title": "cogforge",
-            "description": "A side project that got out of hand: a deep learning framework on NumPy, from autograd up to GPT style transformers. Published it on PyPI.",
-            "tags": [
-                "Python",
-                "Autograd",
-                "PyPI"
-            ],
             "side": "left"
         },
         {
             "year": "2026",
-            "title": "Into the kernel",
-            "description": "Second year, Operating Systems. Wrote a Unix shell with job control, went inside xv6 for scheduling, copy-on-write fork and alarms, and built a mini compute cluster with two friends.",
+            "title": "Going deeper",
+            "description": "Second year. cogforge, a deep learning framework from scratch that is now on PyPI, plus a Unix shell, scheduler code inside xv6 and a mini compute cluster with two friends. The details are on the Projects page.",
             "tags": [
+                "Python",
                 "C",
-                "xv6",
-                "Systems"
+                "xv6"
             ],
             "side": "right"
         },
         {
             "year": "2026",
             "title": "Quantum",
-            "description": "Learning quantum computing with the Quantum Club's research team, from simulation to Shor's and Grover's. The math is hard and I'm slow at it. But the idea that computation is something the universe already does is too interesting to let go.",
+            "description": "With the Quantum Club's research team, from simulation to Shor's and Grover's. The math is slow going, but the idea that the universe already computes is too good to drop.",
             "tags": [
                 "Quantum",
                 "Physics"
