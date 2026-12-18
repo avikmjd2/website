@@ -4257,37 +4257,36 @@ body.dark-mode [data-cf-tier="legendary-grandmaster"] { --cfColor: #ff6b6b; }
 
 
 /* ── Projects page: header, tags, cards ── */
-/* same idea as the home highlights: solid colours, hairlines, gold only for small accents */
+/* header follows the other pages: centred terminal prompt, then the title in the same
+   cream to gold as "Who I Am" on the about page. tags and cards stay quiet */
 
 .projects-head {
     display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    gap: 2rem;
-    margin: 2.5rem 2rem 0.5rem;
-    padding-bottom: 1.5rem;
-    border-bottom: 1px solid var(--cardBorder);
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin: 2.5rem 2rem 1.5rem;
 }
 
-.projects-prompt {
-    margin: 0 0 1rem;
-    font-family: 'Consolas', 'Courier New', monospace;
-    font-size: 0.95rem;
-    color: var(--accent);
+.projects-head .terminal-prompt {
+    margin-top: 1rem;
 }
 
 .projects-heading {
     margin: 0;
     font-family: 'Outfit', sans-serif;
-    font-size: clamp(2.2rem, 4vw, 3rem);
-    font-weight: 700;
-    letter-spacing: -0.025em;
-    line-height: 1.05;
-    color: var(--textMain);
+    font-size: clamp(2.4rem, 5vw, 3.5rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    background: linear-gradient(90deg, var(--textMain), var(--accent));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
 }
 
 .projects-sub {
-    margin: 0.6rem 0 0;
+    margin: 0.75rem 0 1.5rem;
     font-size: 1.05rem;
     color: var(--textMuted);
 }
@@ -4368,10 +4367,7 @@ html.project-view-panel .project-card:hover .flip-hint {
 
 @media (max-width: 600px) {
     .projects-head {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 1.25rem;
-        margin: 1.5rem 1.25rem 0;
+        margin: 1.5rem 1.25rem 0.5rem;
     }
 }
 
