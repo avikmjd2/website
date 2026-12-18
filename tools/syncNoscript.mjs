@@ -155,23 +155,20 @@ const refreshCodeforces = async () =>
 const codeforces = await refreshCodeforces();
 
 const titleCase = (text) => text.replace(/\b\w/g, c => c.toUpperCase());
-const CF_ICON = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="2" y="10" width="5" height="11" rx="1"/><rect x="9.5" y="3" width="5" height="18" rx="1"/><rect x="17" y="7" width="5" height="14" rx="1"/></svg>';
+const cfTier = codeforces.rank.replace(/ /g, '-');
+const cfLink = `href="https://codeforces.com/profile/${codeforces.handle}" target="_blank" rel="noopener noreferrer"`;
 
 // spans with data-cf get swapped with live numbers by components/codeforces.js
-const cfNumbers = () =>
-[
-    `<span class="cf-rank" data-cf="rank">${titleCase(codeforces.rank)}</span>`,
-    `<span class="cf-num" data-cf="rating">${codeforces.rating}</span>`,
-    `<span class="cf-peak">peak <span data-cf="maxRating">${codeforces.maxRating}</span></span>`,
-];
 
-//home hero badge
+//home hero: big rating | "Expert on Codeforces" + peak
 const buildCodeforcesBadge = () =>
 [
-    `<a class="cf-badge" data-cf-tier="${codeforces.rank.replace(/ /g, '-')}" href="https://codeforces.com/profile/${codeforces.handle}" target="_blank" rel="noopener noreferrer" aria-label="Codeforces profile">`,
-    `${TAB}<span class="cf-icon">${CF_ICON}</span>`,
-    `${TAB}<span class="cf-site">Codeforces</span>`,
-    ...indent(cfNumbers()),
+    `<a class="cf-badge" data-cf-tier="${cfTier}" ${cfLink}>`,
+    `${TAB}<span class="cf-num" data-cf="rating">${codeforces.rating}</span>`,
+    `${TAB}<span class="cf-meta">`,
+    `${TAB}${TAB}<span class="cf-title"><span class="cf-rank" data-cf="rank">${titleCase(codeforces.rank)}</span> on Codeforces</span>`,
+    `${TAB}${TAB}<span class="cf-peak">peak <span data-cf="maxRating">${codeforces.maxRating}</span></span>`,
+    `${TAB}</span>`,
     `</a>`
 ];
 
@@ -179,8 +176,9 @@ const buildCodeforcesBadge = () =>
 const buildCodeforcesFact = () =>
 [
     `<div class="fact"><span class="fact-icon">📈</span><span class="fact-key">Codeforces</span>`,
-    `${TAB}<a class="fact-val cf-fact" data-cf-tier="${codeforces.rank.replace(/ /g, '-')}" href="https://codeforces.com/profile/${codeforces.handle}" target="_blank" rel="noopener noreferrer">`,
-    ...indent(indent(cfNumbers())),
+    `${TAB}<a class="fact-val cf-fact" data-cf-tier="${cfTier}" ${cfLink}>`,
+    `${TAB}${TAB}<span class="cf-rank" data-cf="rank">${titleCase(codeforces.rank)}</span><span class="cf-num" data-cf="rating">${codeforces.rating}</span>`,
+    `${TAB}${TAB}<span class="cf-peak">peak <span data-cf="maxRating">${codeforces.maxRating}</span></span>`,
     `${TAB}</a>`,
     `</div>`
 ];
