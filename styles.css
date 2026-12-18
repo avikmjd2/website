@@ -4155,7 +4155,7 @@ body.dark-mode [data-cf-tier="legendary-grandmaster"] { --cfColor: #ff6b6b; }
     width: 22rem;
     display: flex;
     flex-direction: column;
-    gap: 0.9rem;
+    gap: 0.75rem;
     padding: 0.25rem 3rem 0.5rem;
     border-left: 1px solid var(--cardBorder);
 }
@@ -4176,17 +4176,13 @@ body.dark-mode [data-cf-tier="legendary-grandmaster"] { --cfColor: #ff6b6b; }
     display: flex;
     justify-content: space-between;
     gap: 1rem;
-    margin-bottom: 0.6rem;
+    margin-bottom: 0.15rem;
     font-size: 0.78rem;
     font-weight: 600;
     letter-spacing: 0.06em;
     text-transform: uppercase;
     font-variant-numeric: tabular-nums;
-    color: var(--textMuted);
-}
-
-.highlightKind {
-    color: var(--accent);
+    color: var(--textMutedCard);
 }
 
 .highlightTitle {
@@ -4196,13 +4192,14 @@ body.dark-mode [data-cf-tier="legendary-grandmaster"] { --cfColor: #ff6b6b; }
     line-height: 1.3;
     letter-spacing: -0.015em;
     color: var(--textTitleStrong);
+    min-height: 2.6em;
 }
 
 .highlightDesc {
     margin: 0;
     font-size: 1rem;
-    line-height: 1.7;
-    color: var(--textMutedCard);
+    line-height: 1.6;
+    color: var(--textMuted);
 }
 
 .highlightLink {
@@ -4243,6 +4240,10 @@ body.dark-mode [data-cf-tier="legendary-grandmaster"] { --cfColor: #ff6b6b; }
         padding: 1.75rem 0;
         border-left: none;
         border-bottom: 1px solid var(--cardBorder);
+    }
+
+    .highlightTitle {
+        min-height: 0;
     }
 
     .highlightCard:last-child {
