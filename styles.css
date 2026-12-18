@@ -4121,7 +4121,7 @@ body.dark-mode [data-cf-tier="legendary-grandmaster"] { --cfColor: #ff6b6b; }
     gap: 3rem;
 }
 
-.highlightsHead {
+.highlightHead {
     display: flex;
     align-items: baseline;
     gap: 1.25rem;
@@ -4130,7 +4130,7 @@ body.dark-mode [data-cf-tier="legendary-grandmaster"] { --cfColor: #ff6b6b; }
     border-bottom: 1px solid var(--cardBorder);
 }
 
-.highlightsHeading {
+.highlightHeading {
     margin: 0;
     font-family: 'Outfit', sans-serif;
     font-size: 1.75rem;
@@ -4139,7 +4139,7 @@ body.dark-mode [data-cf-tier="legendary-grandmaster"] { --cfColor: #ff6b6b; }
     color: var(--textMain);
 }
 
-.highlightsSub {
+.highlightSub {
     margin: 0;
     font-size: 1rem;
     color: var(--textMuted);
@@ -4150,7 +4150,7 @@ body.dark-mode [data-cf-tier="legendary-grandmaster"] { --cfColor: #ff6b6b; }
     gap: 0;
 }
 
-.achievementCard {
+.highlightCard {
     flex-shrink: 0;
     width: 22rem;
     display: flex;
@@ -4160,7 +4160,7 @@ body.dark-mode [data-cf-tier="legendary-grandmaster"] { --cfColor: #ff6b6b; }
     border-left: 1px solid var(--cardBorder);
 }
 
-.achievementCard:first-child {
+.highlightCard:first-child {
     padding-left: 0;
     border-left: none;
 }
@@ -4172,7 +4172,7 @@ body.dark-mode [data-cf-tier="legendary-grandmaster"] { --cfColor: #ff6b6b; }
     flex: 0 0 calc(10vw - 3rem);
 }
 
-.achievementMeta {
+.highlightMeta {
     display: flex;
     justify-content: space-between;
     gap: 1rem;
@@ -4185,11 +4185,11 @@ body.dark-mode [data-cf-tier="legendary-grandmaster"] { --cfColor: #ff6b6b; }
     color: var(--textMuted);
 }
 
-.achievementKind {
+.highlightKind {
     color: var(--accent);
 }
 
-.achievementTitle {
+.highlightTitle {
     margin: 0;
     font-size: 1.3rem;
     font-weight: 600;
@@ -4198,14 +4198,14 @@ body.dark-mode [data-cf-tier="legendary-grandmaster"] { --cfColor: #ff6b6b; }
     color: var(--textTitleStrong);
 }
 
-.achievementDesc {
+.highlightDesc {
     margin: 0;
     font-size: 1rem;
     line-height: 1.7;
     color: var(--textMutedCard);
 }
 
-.achievementLink {
+.highlightLink {
     margin-top: auto;
     font-size: 0.9rem;
     font-weight: 600;
@@ -4213,7 +4213,7 @@ body.dark-mode [data-cf-tier="legendary-grandmaster"] { --cfColor: #ff6b6b; }
     text-decoration: none;
 }
 
-.achievementLink:hover {
+.highlightLink:hover {
     text-decoration: underline;
     text-underline-offset: 4px;
 }
@@ -4225,7 +4225,7 @@ body.dark-mode [data-cf-tier="legendary-grandmaster"] { --cfColor: #ff6b6b; }
         padding: 4rem 0 2rem;
     }
 
-    .highlightsHead {
+    .highlightHead {
         flex-direction: column;
         gap: 0.35rem;
         margin: 0 6vw;
@@ -4237,15 +4237,15 @@ body.dark-mode [data-cf-tier="legendary-grandmaster"] { --cfColor: #ff6b6b; }
         padding: 0 6vw;
     }
 
-    .achievementCard,
-    .achievementCard:first-child {
+    .highlightCard,
+    .highlightCard:first-child {
         width: auto;
         padding: 1.75rem 0;
         border-left: none;
         border-bottom: 1px solid var(--cardBorder);
     }
 
-    .achievementCard:last-child {
+    .highlightCard:last-child {
         border-bottom: none;
     }
 
