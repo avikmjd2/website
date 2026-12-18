@@ -54,6 +54,8 @@ export function initTimeLine(milestones) {
     const footerCards = document.querySelectorAll('[data-reveal]');
 
     let pathLen = 0;
+    let pathTop = 0;
+    let pathBottom = 0;
 
     function buildPath() {
         const w = wrap.offsetWidth;
@@ -87,6 +89,10 @@ export function initTimeLine(milestones) {
 
         if (pts.length < 2) return 0;
 
+        // where the line starts and ends, so the scroll can follow the line itself
+        pathTop = pts[0].y;
+        pathBottom = pts[pts.length - 1].y;
+
         let d = `M ${pts[0].x} ${pts[0].y}`;
         for (let i = 1; i < pts.length; i++) {
             const prev = pts[i - 1];
@@ -113,11 +119,13 @@ export function initTimeLine(milestones) {
         if (!scrollTicking) {
             window.requestAnimationFrame(() => {
                 const rect = wrap.getBoundingClientRect();
-                const total = rect.height - window.innerHeight;
+                const total = pathBottom - pathTop;
                 
                 if (total > 0) {
-                    const scrolled = -rect.top;
-                    const pct = Math.max(0, Math.min(1, scrolled / total));
+                    // progress = how far down the line the middle of the screen is, not the whole page
+                    // (the line only covers the milestones now, so whole page progress fell behind)
+                    const screenY = -rect.top + window.innerHeight * 0.6;
+                    const pct = Math.max(0, Math.min(1, (screenY - pathTop) / total));
                     
                     if (pathLen > 0) {
                         fillPath.setAttribute('stroke-dashoffset', pathLen * (1 - pct));
