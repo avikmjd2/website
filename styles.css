@@ -4254,3 +4254,123 @@ body.dark-mode [data-cf-tier="legendary-grandmaster"] { --cfColor: #ff6b6b; }
         content: none;
     }
 }
+
+
+/* ── Projects page: header, tags, cards ── */
+/* same idea as the home highlights: solid colours, hairlines, gold only for small accents */
+
+.projects-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 2rem;
+    margin: 2.5rem 2rem 0.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--cardBorder);
+}
+
+.projects-prompt {
+    margin: 0 0 1rem;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 0.95rem;
+    color: var(--accent);
+}
+
+.projects-heading {
+    margin: 0;
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(2.2rem, 4vw, 3rem);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.05;
+    color: var(--textMain);
+}
+
+.projects-sub {
+    margin: 0.6rem 0 0;
+    font-size: 1.05rem;
+    color: var(--textMuted);
+}
+
+/* filter: a plain outlined button, no glow, no caps */
+.projects-head #tag-button {
+    padding: 0.55rem 1.2rem;
+    border-radius: 10px;
+    border: 1px solid color-mix(in srgb, var(--textMuted) 35%, transparent);
+    background: transparent;
+    box-shadow: none;
+    color: var(--textMain);
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-transform: none;
+    letter-spacing: 0;
+    transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.projects-head #tag-button:hover,
+.projects-head #tag-button:focus-visible {
+    background: color-mix(in srgb, var(--textMuted) 10%, transparent);
+    border-color: color-mix(in srgb, var(--textMuted) 60%, transparent);
+    color: var(--textMain);
+    box-shadow: none;
+    transform: none;
+}
+
+/* tech tags: quiet outlined labels instead of gold pills (cards + detail panel) */
+.project-card .tag,
+.project-panel .tag {
+    padding: 0.2rem 0.6rem;
+    border-radius: 6px;
+    border: 1px solid color-mix(in srgb, var(--cardTextMuted) 30%, transparent);
+    background: transparent;
+    color: var(--cardTextMuted);
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+/* panel mode cards: no gold bar, no lift or glow, the border just gets brighter */
+html.project-view-panel .card-front {
+    border-radius: 16px;
+    box-shadow: none;
+    transition: border-color 0.2s ease;
+}
+
+html.project-view-panel .project-card:hover .card-inner {
+    transform: none;
+}
+
+html.project-view-panel .project-card:hover .card-front {
+    box-shadow: none;
+    border-color: var(--cardBorderHover);
+}
+
+html.project-view-panel .project-card:focus-visible {
+    outline: none;
+}
+
+html.project-view-panel .project-card:focus-visible .card-front {
+    border-color: var(--accent);
+}
+
+@media (min-width: 880px) {
+    html.project-view-panel #project-list:not(.is-filtered) .project-card.featured .card-front {
+        border-top: 1px solid var(--cardBorder);
+    }
+
+    html.project-view-panel #project-list:not(.is-filtered) .project-card.featured:hover .card-front {
+        border-color: var(--cardBorderHover);
+    }
+}
+
+html.project-view-panel .project-card:hover .flip-hint {
+    color: var(--cardText);
+}
+
+@media (max-width: 600px) {
+    .projects-head {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.25rem;
+        margin: 1.5rem 1.25rem 0;
+    }
+}
