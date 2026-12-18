@@ -1011,24 +1011,9 @@ function renderAchievementCards() {
     const container = document.getElementById('cards');
     if (!container) return;
 
-    const titleCard = document.createElement('div');
-    titleCard.className = 'card card-title';
-    titleCard.innerHTML = `
-    <p class="hl-prompt" aria-hidden="true">~/avik$ ls highlights/</p>
-    <div class="title-inner">
-        <h2 class="card-heading">Highlights</h2>
-        <p class="card-desc">Research, ranks and roles so far.</p>
-        <div class="hl-cue" aria-hidden="true">
-            <span class="hl-count">${String(achievements.achievements.length).padStart(2, "0")}</span>
-            <span class="hl-rule"></span>
-        </div>
-    </div>
-`;
-    container.appendChild(titleCard);
-
-
+    // section heading is plain html in index.html, the track only holds the highlights
     achievements.achievements.forEach((achieve) => {
-        const newAchieve = new Achievement(achieve.title, achieve.desc, achieve.year, achieve.link);
+        const newAchieve = new Achievement(achieve.title, achieve.desc, achieve.year, achieve.link, achieve.kind);
         newAchieve.render("cards");
 
     })

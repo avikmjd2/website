@@ -49,7 +49,7 @@ export function initHorizontalScroll() {
 
         const progress = Math.max(0, Math.min(1, -rect.top / total));
 
-        const maxShift = track.scrollWidth - window.innerWidth;
+        const maxShift = Math.max(0, track.scrollWidth - window.innerWidth);
         track.style.transform = `translateX(${-progress * maxShift}px)`;
     };
 

@@ -4152,124 +4152,146 @@ body.dark-mode [data-cf-tier="legendary-grandmaster"] { --cfColor: #ff6b6b; }
 }
 
 
-/* ── Highlights opener (first item of the home scroller) ── */
-/* no box, no pill, no gradient: just type on the page, like a section opener in a magazine.
-   prompt on top (same as the other ~/avik$ lines), heading + cue at the bottom */
+/* ── Highlights (home, horizontal strip) ── */
+/* small heading + hairline above the strip, items are columns split by hairlines.
+   no boxes, no hover tricks: the content does the work */
 
-.card.card-title {
-    justify-content: space-between;
-    background: none;
-    border-color: transparent;
-    box-shadow: none;
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    padding-left: 0.5rem;
+.innerzone {
+    flex-direction: column;
+    justify-content: center;
+    align-items: stretch;
+    gap: 3rem;
 }
 
-.card.card-title:hover {
-    background: none;
-    border-color: transparent;
-    box-shadow: none;
-    transform: none;
+.hl-head {
+    display: flex;
+    align-items: baseline;
+    gap: 1.25rem;
+    margin: 0 10vw;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--cardBorder);
 }
 
-.card.card-title::after {
-    display: none;
-}
-
-.hl-prompt {
-    font-family: 'Consolas', 'Courier New', monospace;
-    font-size: 0.95rem;
-    color: var(--accent);
+.hl-heading {
     margin: 0;
-}
-
-.card-title .title-inner {
-    gap: 1rem;
-}
-
-.card-title .card-heading {
     font-family: 'Outfit', sans-serif;
-    font-size: clamp(2.4rem, 4vw, 3.6rem);
-    font-weight: 800;
-    letter-spacing: -0.035em;
-    line-height: 1;
-    background: none;
+    font-size: 1.75rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
     color: var(--textMain);
 }
 
-.card-title .card-desc {
-    font-size: 1.05rem;
-    max-width: 18rem;
-}
-
-/* "05 ────────●" the dot runs along the line to say "this goes sideways" */
-.hl-cue {
-    display: flex;
-    align-items: center;
-    gap: 0.9rem;
-    margin-top: 1.5rem;
-}
-
-.hl-count {
-    font-family: 'Consolas', 'Courier New', monospace;
-    font-size: 0.85rem;
+.hl-sub {
+    margin: 0;
+    font-size: 1rem;
     color: var(--textMuted);
 }
 
-.hl-rule {
-    position: relative;
-    flex: 1;
-    height: 1px;
-    background: var(--cardBorderHover);
+#cards {
+    align-items: stretch;
+    gap: 0;
 }
 
-.hl-rule::after {
-    content: '';
-    position: absolute;
-    top: -2px;
-    left: 0;
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    background: var(--accent);
-    animation: hlRun 2.8s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+.hl-item {
+    flex-shrink: 0;
+    width: 22rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    padding: 0.25rem 3rem 0.5rem;
+    border-left: 1px solid var(--cardBorder);
 }
 
-@keyframes hlRun {
-    0% {
-        left: 0;
-        opacity: 0;
-    }
-
-    15% {
-        opacity: 1;
-    }
-
-    85% {
-        opacity: 1;
-    }
-
-    100% {
-        left: calc(100% - 5px);
-        opacity: 0;
-    }
+.hl-item:first-child {
+    padding-left: 0;
+    border-left: none;
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .hl-rule::after {
-        animation: none;
-        left: calc(100% - 5px);
-    }
+/* flex tracks ignore their right padding when they overflow, so end the strip with a spacer:
+   the last column then stops right under the end of the heading line (10vw from the edge) */
+#cards::after {
+    content: "";
+    flex: 0 0 calc(10vw - 3rem);
 }
 
+.hl-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.6rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-variant-numeric: tabular-nums;
+    color: var(--textMuted);
+}
+
+.hl-kind {
+    color: var(--accent);
+}
+
+.hl-title {
+    margin: 0;
+    font-size: 1.3rem;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+    color: var(--textTitleStrong);
+}
+
+.hl-desc {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--textMutedCard);
+}
+
+.hl-link {
+    margin-top: auto;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--accent);
+    text-decoration: none;
+}
+
+.hl-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+/* phones: the strip stacks, so the hairlines go between rows instead of columns */
 @media (max-width: 768px) {
-    .card.card-title {
-        min-height: 0;
-        gap: 1.25rem;
+    .innerzone {
+        gap: 0.5rem;
+        padding: 4rem 0 2rem;
     }
 
-    .hl-cue {
-        display: none;
+    .hl-head {
+        flex-direction: column;
+        gap: 0.35rem;
+        margin: 0 6vw;
+    }
+
+    #cards {
+        align-items: stretch;
+        gap: 0;
+        padding: 0 6vw;
+    }
+
+    .hl-item,
+    .hl-item:first-child {
+        width: auto;
+        padding: 1.75rem 0;
+        border-left: none;
+        border-bottom: 1px solid var(--cardBorder);
+    }
+
+    .hl-item:last-child {
+        border-bottom: none;
+    }
+
+    #cards::after {
+        content: none;
     }
 }

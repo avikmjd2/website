@@ -2,30 +2,35 @@
   "achievements": [
     {
       "year": "Since 2026",
+      "kind": "Research",
       "title": "Undergraduate Researcher, Cognitive Science Lab",
       "desc": "Working with Prof. Raju S. Bapi on how the brain encodes and decodes language, and building a brain imaging language dataset for Indian English and multilingual Indian speakers.",
       "link": null
     },
     {
       "year": "Summer 2026",
+      "kind": "Research",
       "title": "Visiting Research Student, HBCSE-TIFR",
       "desc": "Built an interactive electromagnetic induction simulation in Python and PyVista with Prof. Anwesh Mazumdar, to help students see Faraday's Law.",
       "link": null
     },
     {
       "year": "2026",
+      "kind": "Award",
       "title": "Won Pixelate (ERC)",
       "desc": "Came first in the Electronics and Robotics Club's Pixelate, where teams animated LED pixel screens. I recreated the Star Wars opening crawl.",
       "link": null
     },
     {
       "year": "Since 2025",
+      "kind": "Role",
       "title": "Head of Tech Team, SACC",
       "desc": "Leading the team that builds and runs the Yearbook Portal and the council's official website.",
       "link": null
     },
     {
       "year": "2025",
+      "kind": "Rank",
       "title": "AIR 2 IACS, AIR 40 NEST",
       "desc": "Also cleared JEE Advanced and the IISER Aptitude Test, then picked IIIT Hyderabad's CS + Computational Linguistics dual degree.",
       "link": null

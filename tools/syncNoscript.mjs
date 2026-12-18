@@ -104,23 +104,22 @@ const buildMilestones = () =>
 }
 
 
-//home page achievement cards
+//home page highlights, same markup as components/achievementCard.js
 const achievementCard = (achieve) =>
 {
     const lines = [];
-    lines.push(`<div class="card" style="margin-bottom: 2rem;">`);
-    lines.push(`${TAB}<div class="card-top">`);
-    lines.push(`${TAB}${TAB}<h3 class="card-title">${escapeHTML(achieve.title)}</h3>`);
-    lines.push(`${TAB}${TAB}<p class="card-desc">${escapeHTML(achieve.desc)}</p>`);
+    lines.push(`<article class="hl-item">`);
+    lines.push(`${TAB}<div class="hl-meta">`);
+    lines.push(`${TAB}${TAB}<span class="hl-year">${escapeHTML(achieve.year)}</span>`);
+    if (achieve.kind) lines.push(`${TAB}${TAB}<span class="hl-kind">${escapeHTML(achieve.kind)}</span>`);
+    lines.push(`${TAB}</div>`);
+    lines.push(`${TAB}<h3 class="hl-title">${escapeHTML(achieve.title)}</h3>`);
+    lines.push(`${TAB}<p class="hl-desc">${escapeHTML(achieve.desc)}</p>`);
 
     if (achieve.link)
-        lines.push(`${TAB}${TAB}<a href="${escapeHTML(achieve.link)}">LINK</a>`);
+        lines.push(`${TAB}<a class="hl-link" href="${escapeHTML(achieve.link)}" target="_blank" rel="noopener noreferrer">Read more</a>`);
 
-    lines.push(`${TAB}${TAB}<div class="card-meta">`);
-    lines.push(`${TAB}${TAB}${TAB}<span class="card-year">${escapeHTML(achieve.year)}</span>`);
-    lines.push(`${TAB}${TAB}</div>`);
-    lines.push(`${TAB}</div>`);
-    lines.push(`</div>`);
+    lines.push(`</article>`);
     return lines;
 }
 

@@ -1,23 +1,27 @@
 export class Achievement
 {
-    constructor(title,desc,year,link)
+    constructor(title,desc,year,link,kind)
     {
         this.title = title;
         this.desc = desc;
         this.year = year;
         this.link = link || "";
+        this.kind = kind || "";
     }
 
     createHTML() 
     {
-        const newCard = document.createElement('div');
-        newCard.classList.add("card");
-        newCard.setAttribute("tabindex", "0");
+        // one column of the highlights strip: dateline, title, description
+        const newCard = document.createElement('article');
+        newCard.classList.add("hl-item");
         newCard.innerHTML = `
-        <div class="achievementTitle"> ${this.title} </div>
-        <p class="achievementDesc">${this.desc}</p>
-        ${this.link!==""?`<a href="${this.link}">LINK</a>`:""}
-        <div class="acheivement-year">${this.year}</div>
+        <div class="hl-meta">
+            <span class="hl-year">${this.year}</span>
+            ${this.kind!==""?`<span class="hl-kind">${this.kind}</span>`:""}
+        </div>
+        <h3 class="hl-title">${this.title}</h3>
+        <p class="hl-desc">${this.desc}</p>
+        ${this.link!==""?`<a class="hl-link" href="${this.link}" target="_blank" rel="noopener noreferrer">Read more</a>`:""}
         `
         
         return(newCard);
