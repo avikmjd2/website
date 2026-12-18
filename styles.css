@@ -4457,3 +4457,71 @@ html.project-view-panel .project-card:hover .flip-hint {
     border-color: color-mix(in srgb, var(--cardTextMuted) 60%, transparent);
     color: var(--cardText);
 }
+
+/* ── About: who i am card ── */
+/* plain hairline card like the project cards, photo floats top right and the text wraps round it */
+.statement-body {
+    display: flow-root;
+    padding: 2.25rem 2.5rem;
+    border: 1px solid var(--cardBorder);
+    border-radius: 16px;
+    background: var(--cardBg);
+    overflow: visible;
+}
+
+/* no spinning gold border */
+.statement-body::before,
+.statement-body::after {
+    content: none;
+}
+
+.statement-text {
+    color: var(--textMuted);
+}
+
+#pfp-image {
+    float: right;
+    width: 150px;
+    height: 150px;
+    max-width: none;
+    margin: 0.25rem 0 1rem 2rem;
+    shape-outside: circle(50%);
+    shape-margin: 0.75rem;
+    border: 1px solid var(--cardBorder);
+    box-shadow: none;
+    transition: none;
+}
+
+#pfp-image:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+/* the prompt no longer sits on the road line, so it does not need a box behind it */
+.statement .terminal-prompt {
+    background: none;
+    white-space: nowrap;
+    font-size: clamp(0.7rem, 3.4vw, 1.1rem);
+}
+
+@media (max-width: 900px) {
+    .statement-body {
+        display: flow-root;
+        text-align: left;
+    }
+}
+
+/* phones: photo on top, text full width under it */
+@media (max-width: 600px) {
+    .statement-body {
+        padding: 1.5rem 1.25rem;
+    }
+
+    #pfp-image {
+        float: none;
+        display: block;
+        width: 120px;
+        height: 120px;
+        margin: 0 auto 1.5rem;
+    }
+}
