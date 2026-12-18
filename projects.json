@@ -3,7 +3,7 @@
     {
       "id": 12,
       "title": "cogforge",
-      "description": "A deep learning library I built from scratch on NumPy. It has its own autograd engine with a hand derived backward pass for every op, LayerNorm and BatchNorm, multi-head attention with RoPE, and Adam, enough to build GPT style and encoder-decoder transformers. One switch moves everything onto the GPU through CuPy.",
+      "description": "A deep learning library I built from scratch on NumPy. It has its own autograd engine with a hand derived backward pass for every op, LayerNorm and BatchNorm, multi-head attention with RoPE, and Adam, enough to build GPT style and encoder-decoder transformers. One switch moves everything onto the GPU through CuPy, and it's on PyPI as cogforge-engine.",
       "motivation": "I didn't want my understanding of transformers to stop at calling model.fit(). Every op in cogforge has a backward pass I derived and wrote by hand, from broadcasting in matmul to LayerNorm, attention and RoPE.",
       "reflection": "Every intermediate tensor allocates a full gradient buffer, which roughly doubles memory. If I rebuilt it I'd allocate gradients lazily, put proper gradient check tests in the repo, and replace the global flags with context managers on a shared Module class.",
       "tradeoffs": "I wrote a closed form backward for every op instead of composing small primitives. That makes LayerNorm and the fused cross entropy faster and lighter on memory, but every new layer means more calculus I can get wrong. NumPy and CuPy swap through one global module, so model code runs on GPU unchanged, as long as you pick the device before building the model.",
@@ -55,7 +55,7 @@
     {
       "id": 15,
       "title": "xv6 Kernel Extensions",
-      "description": "Four features I added to MIT's xv6 teaching kernel for my OS course: an MLFQ scheduler benchmarked against round robin and FIFO, copy-on-write fork, timer alarms and symbolic links.",
+      "description": "Four features I added to MIT's xv6 teaching kernel for my OS course: an MLFQ scheduler (13 ticks average turnaround vs 14 for round robin and 25 for FIFO on a mixed workload), copy-on-write fork, timer alarms and symbolic links.",
       "reflection": "My MLFQ can be gamed: a process that sleeps just before its slice ends keeps a fresh slice and stays on top. I'd add allotment accounting, and take the process lock when the trap handler changes queue levels.",
       "tradeoffs": "My MLFQ has no real queues. Each process stores its level and a global sequence number, and the scheduler scans the process table to pick the lowest level and oldest number. That's O(NPROC) per decision, but with 64 processes it is simple and can't corrupt a linked list across three cores.",
       "tech_stack": [
@@ -64,6 +64,19 @@
         "Operating Systems"
       ],
       "link": "https://github.com/avikmjd2/xv6",
+      "status": "Completed"
+    },
+    {
+      "id": 20,
+      "title": "Hybrid Semantic Search",
+      "description": "A desktop search bar in C++ that mixes typo tolerant keyword search over an arena based trie with transformer embeddings run through OpenVINO, so files match by meaning as well as by name.",
+      "tradeoffs": "I store the trie in three flat arrays (nodes, edges and path strings) instead of pointer nodes, so a lookup walks contiguous memory and the whole index saves to disk in one write. Fuzzy matching is a recursive edit distance search with a mistake budget, memoised on node and position so typos don't blow up the search.",
+      "tech_stack": [
+        "C++",
+        "OpenVINO",
+        "NLP"
+      ],
+      "link": "https://github.com/avikmjd2/Semantic-Search-Bar",
       "status": "Completed"
     },
     {

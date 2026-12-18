@@ -4,64 +4,125 @@
             "year": "2020",
             "title": "Eureka Junior",
             "description": "8th grade. Pitched a way to extract hydrogen from plastic waste. Came 4th. The ranking didn't matter, what got me was that an idea in your head could become something you stand up and explain. Had not felt that rush before.",
-            "tags": ["Science", "Startups"],
+            "tags": [
+                "Science",
+                "Startups"
+            ],
             "side": "left"
         },
         {
             "year": "2021",
             "title": "First Code",
             "description": "Java in 9th grade, just for boards. But writing something and watching a machine actually do it. Spent way more time on it than I was supposed to.",
-            "tags": ["Java", "First Code"],
+            "tags": [
+                "Java",
+                "First Code"
+            ],
             "side": "right"
         },
         {
             "year": "2023",
             "title": "Class 10",
-            "description": "98.2%. Wasn't the hard part. The hard part was figuring out what to do next. Liked physics, maths, hated chemistry. Liked Computers.",
-            "tags": ["Boards", "98.2%"],
+            "description": "98.2%. That wasn't the hard part. The hard part was figuring out what came next. Liked physics and maths, hated chemistry, liked computers most.",
+            "tags": [
+                "Boards",
+                "98.2%"
+            ],
             "side": "left"
         },
         {
             "year": "2025",
             "title": "The 12th",
-            "description": "96.8% in boards. Gave JEE Mains, Advanced, BITSAT, NEST, IACS. AIR 40 in NEST, AIR 2 in IACS. Took IIIT Hyderabad for CS anyway.",
-            "tags": ["96.8%", "NEST AIR 40", "IACS AIR 2", "IIIT-H"],
+            "description": "96.5% in boards, with 100 in Physics and 99 in Maths. Gave JEE Mains, Advanced, BITSAT, NEST, IACS and the IISER Aptitude Test. AIR 40 in NEST, AIR 2 in IACS. Took IIIT Hyderabad for CS anyway.",
+            "tags": [
+                "96.5%",
+                "NEST AIR 40",
+                "IACS AIR 2",
+                "IIIT-H"
+            ],
             "side": "right"
         },
         {
             "year": "2025",
             "title": "Inside the hood",
             "description": "First sem at IIIT-H. Music player in C, a sandboxed online compiler, a neural network I pointed at orbital mechanics just to see what happened. I don't like using things I don't understand.",
-            "tags": ["C", "Systems", "Neural Networks"],
+            "tags": [
+                "C",
+                "Systems",
+                "Neural Networks"
+            ],
             "side": "left"
         },
         {
             "year": "2025",
             "title": "Competitive Programming",
-            "description": "Started Codeforces. It's less about building and more about figuring out the problem before you write anything. Rated 1300.",
-            "tags": ["Codeforces", "1300"],
+            "description": "Started Codeforces. It's less about building and more about figuring out the problem before you write anything. Now an Expert.",
+            "tags": [
+                "Codeforces",
+                "Expert"
+            ],
             "side": "right"
         },
         {
-            "year": "2025",
-            "title": "Durga Netra",
-            "description": "Building Durga Netra AI, anomaly detection for campus security cameras as part of Startup AID.",
-            "tags": ["Startup", "AI", "Startup AID"],
+            "year": "2026",
+            "title": "Cognitive Science Lab",
+            "description": "Joined Prof. Raju S. Bapi's lab as an undergraduate researcher, studying how the brain encodes and decodes language and building a brain imaging dataset for Indian speakers.",
+            "tags": [
+                "Research",
+                "Neuroscience",
+                "NLP"
+            ],
             "side": "left"
+        },
+        {
+            "year": "2026",
+            "title": "HBCSE-TIFR",
+            "description": "A summer in Mumbai as a visiting research student. Built an electromagnetic induction simulation in Python and PyVista so students can watch Faraday's Law happen.",
+            "tags": [
+                "Physics",
+                "Python",
+                "PyVista"
+            ],
+            "side": "right"
+        },
+        {
+            "year": "2026",
+            "title": "cogforge",
+            "description": "A side project that got out of hand: a deep learning framework on NumPy, from autograd up to GPT style transformers. Published it on PyPI.",
+            "tags": [
+                "Python",
+                "Autograd",
+                "PyPI"
+            ],
+            "side": "left"
+        },
+        {
+            "year": "2026",
+            "title": "Into the kernel",
+            "description": "Second year, Operating Systems. Wrote a Unix shell with job control, went inside xv6 for scheduling, copy-on-write fork and alarms, and built a mini compute cluster with two friends.",
+            "tags": [
+                "C",
+                "xv6",
+                "Systems"
+            ],
+            "side": "right"
         },
         {
             "year": "Now",
             "title": "Quantum",
-            "description": "Learning quantum computing. The math is hard and I'm slow at it. But the idea that computation is something the universe already does is too interesting to let go.",
-            "tags": ["Quantum", "Physics"],
-            "side": "right"
+            "description": "Learning quantum computing with the Quantum Club's research team, from simulation to Shor's and Grover's. The math is hard and I'm slow at it. But the idea that computation is something the universe already does is too interesting to let go.",
+            "tags": [
+                "Quantum",
+                "Physics"
+            ],
+            "side": "left"
         },
         {
             "year": "Now",
             "title": "What's Next",
             "description": "Not sure yet. More building, more breaking things, probably. Somewhere between systems and language there's something interesting. Still looking.",
             "tags": [],
-            "side": "left",
+            "side": "right",
             "current": true
         }
     ]

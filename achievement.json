@@ -1,27 +1,33 @@
 {
   "achievements": [
     {
-      "year": "2026",
-      "title": "Won Pixelate (ERC) Competition",
-      "desc": "Came first in the Electronics and Robotics Club's Pixelate competition, where we had to animate in LED pixel screens. I animated the star wars intro video",
+      "year": "Since 2026",
+      "title": "Undergraduate Researcher, Cognitive Science Lab",
+      "desc": "Working with Prof. Raju S. Bapi on how the brain encodes and decodes language, and building a brain imaging language dataset for Indian English and multilingual Indian speakers.",
+      "link": null
+    },
+    {
+      "year": "Summer 2026",
+      "title": "Visiting Research Student, HBCSE-TIFR",
+      "desc": "Built an interactive electromagnetic induction simulation in Python and PyVista with Prof. Anwesh Mazumdar, to help students see Faraday's Law.",
       "link": null
     },
     {
       "year": "2026",
-      "title": "Won the Worst UI Hackathon conducted by OSDG",
-      "desc": "Won the Open Source Developers Group event by creatively engineering an intentionally frustrating and unconventional user experience. (Though lost it to IMS)",
+      "title": "Won Pixelate (ERC)",
+      "desc": "Came first in the Electronics and Robotics Club's Pixelate, where teams animated LED pixel screens. I recreated the Star Wars opening crawl.",
       "link": null
     },
     {
-      "year": "2025/6",
-      "title": "Various Clubs",
-      "desc": "Part of Student Alumni Connect Council (SACC), The Gaming Club (TGC), The Quantum Club (ISAQC) of college",
+      "year": "Since 2025",
+      "title": "Head of Tech Team, SACC",
+      "desc": "Leading the team that builds and runs the Yearbook Portal and the council's official website.",
       "link": null
     },
     {
       "year": "2025",
-      "title": "Admitted to IIIT Hyderabad",
-      "desc": "Began my UG1 journey pursuing a Dual Degree in B.Tech Computer Science and MS by Research in Computational Linguistics.",
+      "title": "AIR 2 IACS, AIR 40 NEST",
+      "desc": "Also cleared JEE Advanced and the IISER Aptitude Test, then picked IIIT Hyderabad's CS + Computational Linguistics dual degree.",
       "link": null
     }
   ]
