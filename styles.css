@@ -4374,3 +4374,75 @@ html.project-view-panel .project-card:hover .flip-hint {
         margin: 1.5rem 1.25rem 0;
     }
 }
+
+/* detail panel: same quiet treatment. sections split by hairlines, labels are plain text */
+.project-panel {
+    border-radius: 16px;
+    border-top: 1px solid var(--cardBorder);
+}
+
+.panel-close:hover,
+.panel-close:focus-visible {
+    color: var(--cardText);
+    border-color: var(--cardBorderHover);
+}
+
+/* status keeps one small gold dot, the rest is an outline like the tags */
+.panel-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.2rem 0.65rem;
+    border-radius: 6px;
+    border: 1px solid color-mix(in srgb, var(--cardTextMuted) 30%, transparent);
+    background: transparent;
+    color: var(--cardText);
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.panel-status::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+}
+
+.panel-section {
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--cardBorder);
+}
+
+.panel-section .back-subtitle {
+    display: block;
+    margin: 0 0 0.6rem;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    background: none;
+    color: var(--cardTextMuted);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+}
+
+.panel-section p {
+    padding-left: 0;
+    border-left: none;
+}
+
+.panel-link {
+    padding: 0.55rem 1.1rem;
+    border-radius: 10px;
+    border: 1px solid color-mix(in srgb, var(--cardTextMuted) 35%, transparent);
+    color: var(--cardText);
+    font-weight: 500;
+}
+
+.panel-link:hover,
+.panel-link:focus-visible {
+    background: color-mix(in srgb, var(--cardTextMuted) 10%, transparent);
+    border-color: color-mix(in srgb, var(--cardTextMuted) 60%, transparent);
+    color: var(--cardText);
+}
