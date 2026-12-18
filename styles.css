@@ -2551,40 +2551,6 @@ html:not(.terminal-mode) .scroll-spacer {
     }
 }
 
-.achievementTitle {
-    font-size: 1.5rem;
-    font-weight: 700;
-    color: var(--textTitleStrong);
-    letter-spacing: -0.03em;
-    line-height: 1.2;
-    margin-bottom: 0.5rem;
-}
-
-.achievementDesc {
-    font-size: 1.05rem;
-    color: var(--textMutedCard);
-    line-height: 1.8;
-    margin: 0;
-    flex: 1;
-}
-
-.achievement-year {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 1px;
-    color: var(--textPill);
-    padding: 8px 16px;
-    background: var(--pillBg);
-    border: 1px solid var(--pillBorder);
-    border-radius: 30px;
-    margin-top: auto;
-    align-self: flex-start;
-    backdrop-filter: blur(10px);
-}
-
 .card a {
     font-size: var(--textSm);
     color: var(--accent);
@@ -2931,14 +2897,6 @@ html:not(.terminal-mode) .scroll-spacer {
     .card-tag {
         font-size: 0.5rem;
         letter-spacing: 3px;
-    }
-
-    .achievementTitle {
-        font-size: 1.2rem;
-    }
-
-    .achievementDesc {
-        font-size: 0.9rem;
     }
 
     /* — Page Title — */
@@ -4163,7 +4121,7 @@ body.dark-mode [data-cf-tier="legendary-grandmaster"] { --cfColor: #ff6b6b; }
     gap: 3rem;
 }
 
-.hl-head {
+.highlightsHead {
     display: flex;
     align-items: baseline;
     gap: 1.25rem;
@@ -4172,7 +4130,7 @@ body.dark-mode [data-cf-tier="legendary-grandmaster"] { --cfColor: #ff6b6b; }
     border-bottom: 1px solid var(--cardBorder);
 }
 
-.hl-heading {
+.highlightsHeading {
     margin: 0;
     font-family: 'Outfit', sans-serif;
     font-size: 1.75rem;
@@ -4181,7 +4139,7 @@ body.dark-mode [data-cf-tier="legendary-grandmaster"] { --cfColor: #ff6b6b; }
     color: var(--textMain);
 }
 
-.hl-sub {
+.highlightsSub {
     margin: 0;
     font-size: 1rem;
     color: var(--textMuted);
@@ -4192,7 +4150,7 @@ body.dark-mode [data-cf-tier="legendary-grandmaster"] { --cfColor: #ff6b6b; }
     gap: 0;
 }
 
-.hl-item {
+.achievementCard {
     flex-shrink: 0;
     width: 22rem;
     display: flex;
@@ -4202,7 +4160,7 @@ body.dark-mode [data-cf-tier="legendary-grandmaster"] { --cfColor: #ff6b6b; }
     border-left: 1px solid var(--cardBorder);
 }
 
-.hl-item:first-child {
+.achievementCard:first-child {
     padding-left: 0;
     border-left: none;
 }
@@ -4214,7 +4172,7 @@ body.dark-mode [data-cf-tier="legendary-grandmaster"] { --cfColor: #ff6b6b; }
     flex: 0 0 calc(10vw - 3rem);
 }
 
-.hl-meta {
+.achievementMeta {
     display: flex;
     justify-content: space-between;
     gap: 1rem;
@@ -4227,11 +4185,11 @@ body.dark-mode [data-cf-tier="legendary-grandmaster"] { --cfColor: #ff6b6b; }
     color: var(--textMuted);
 }
 
-.hl-kind {
+.achievementKind {
     color: var(--accent);
 }
 
-.hl-title {
+.achievementTitle {
     margin: 0;
     font-size: 1.3rem;
     font-weight: 600;
@@ -4240,14 +4198,14 @@ body.dark-mode [data-cf-tier="legendary-grandmaster"] { --cfColor: #ff6b6b; }
     color: var(--textTitleStrong);
 }
 
-.hl-desc {
+.achievementDesc {
     margin: 0;
     font-size: 1rem;
     line-height: 1.7;
     color: var(--textMutedCard);
 }
 
-.hl-link {
+.achievementLink {
     margin-top: auto;
     font-size: 0.9rem;
     font-weight: 600;
@@ -4255,7 +4213,7 @@ body.dark-mode [data-cf-tier="legendary-grandmaster"] { --cfColor: #ff6b6b; }
     text-decoration: none;
 }
 
-.hl-link:hover {
+.achievementLink:hover {
     text-decoration: underline;
     text-underline-offset: 4px;
 }
@@ -4267,7 +4225,7 @@ body.dark-mode [data-cf-tier="legendary-grandmaster"] { --cfColor: #ff6b6b; }
         padding: 4rem 0 2rem;
     }
 
-    .hl-head {
+    .highlightsHead {
         flex-direction: column;
         gap: 0.35rem;
         margin: 0 6vw;
@@ -4279,15 +4237,15 @@ body.dark-mode [data-cf-tier="legendary-grandmaster"] { --cfColor: #ff6b6b; }
         padding: 0 6vw;
     }
 
-    .hl-item,
-    .hl-item:first-child {
+    .achievementCard,
+    .achievementCard:first-child {
         width: auto;
         padding: 1.75rem 0;
         border-left: none;
         border-bottom: 1px solid var(--cardBorder);
     }
 
-    .hl-item:last-child {
+    .achievementCard:last-child {
         border-bottom: none;
     }
 

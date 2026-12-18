@@ -108,16 +108,16 @@ const buildMilestones = () =>
 const achievementCard = (achieve) =>
 {
     const lines = [];
-    lines.push(`<article class="hl-item">`);
-    lines.push(`${TAB}<div class="hl-meta">`);
-    lines.push(`${TAB}${TAB}<span class="hl-year">${escapeHTML(achieve.year)}</span>`);
-    if (achieve.kind) lines.push(`${TAB}${TAB}<span class="hl-kind">${escapeHTML(achieve.kind)}</span>`);
+    lines.push(`<article class="achievementCard">`);
+    lines.push(`${TAB}<div class="achievementMeta">`);
+    lines.push(`${TAB}${TAB}<span class="achievementYear">${escapeHTML(achieve.year)}</span>`);
+    if (achieve.kind) lines.push(`${TAB}${TAB}<span class="achievementKind">${escapeHTML(achieve.kind)}</span>`);
     lines.push(`${TAB}</div>`);
-    lines.push(`${TAB}<h3 class="hl-title">${escapeHTML(achieve.title)}</h3>`);
-    lines.push(`${TAB}<p class="hl-desc">${escapeHTML(achieve.desc)}</p>`);
+    lines.push(`${TAB}<h3 class="achievementTitle">${escapeHTML(achieve.title)}</h3>`);
+    lines.push(`${TAB}<p class="achievementDesc">${escapeHTML(achieve.desc)}</p>`);
 
     if (achieve.link)
-        lines.push(`${TAB}<a class="hl-link" href="${escapeHTML(achieve.link)}" target="_blank" rel="noopener noreferrer">Read more</a>`);
+        lines.push(`${TAB}<a class="achievementLink" href="${escapeHTML(achieve.link)}" target="_blank" rel="noopener noreferrer">Read more</a>`);
 
     lines.push(`</article>`);
     return lines;
