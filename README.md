@@ -133,12 +133,15 @@ The JS renders these for normal visitors. Crawlers, AI bots and link previews (L
 
 ### Workflow
 
-1. Edit the JSON file(s).
-2. Regenerate the fallbacks (from the repo root):
+1. Edit the JSON file(s), or the Quick facts rows in `about.html` (`llms.txt` reads them from there).
+2. Regenerate everything crawlers read (from the repo root):
    ```bash
    node tools/syncNoscript.mjs
    ```
-3. Commit the JSON **and** the updated HTML files together.
+   Run it again every so often (after a contest, say) so the saved Codeforces rating crawlers see stays current.
+3. Commit the changed JSON **and** everything the script rewrote together: the HTML pages, `codeforces.json`, `llms.txt` and `sitemap.xml` (`git status` shows which), then push.
+
+Nothing runs on GitHub by itself: if you skip step 2, visitors with JS see the new content but crawlers keep the old copy until the next run.
 
 **Requires:** Node.js 20.10 or newer (no `npm install` needed, no dependencies).
 
