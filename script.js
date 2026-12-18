@@ -1016,8 +1016,8 @@ function renderAchievementCards() {
     titleCard.innerHTML = `
     <div class="title-inner">
         <span class="card-tag">Portfolio</span>
-        <h2 class="card-heading">Recent<br>Achievements</h2>
-        <p class="card-desc">A few things I've built, won, and learned along the way.</p>
+        <h2 class="card-heading">Highlights</h2>
+        <p class="card-desc">Research, ranks and roles so far.</p>
         <div class="scroll-hint">
             <span></span><span></span><span></span>
             <p>scroll</p>
