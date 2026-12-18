@@ -207,6 +207,8 @@ const person = (withEmail) =>
         ],
         knowsAbout: ['Operating systems', 'Systems programming', 'Deep learning', 'Computational linguistics', 'Natural language processing', 'Cognitive science', 'Competitive programming', 'Quantum computing'],
         knowsLanguage: ['Bengali', 'Hindi', 'English'],
+        // current + peak rating straight from the codeforces api (refreshed on every run)
+        award: [`Codeforces ${titleCase(codeforces.rank)}, rating ${codeforces.rating} (peak ${codeforces.maxRating})`],
         homeLocation: { '@type': 'Place', name: 'Mumbai, India' },
         workLocation: { '@type': 'Place', name: 'Hyderabad, India' },
         sameAs: [
