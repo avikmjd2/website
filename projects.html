@@ -18,6 +18,262 @@
     <meta property="og:image" content="https://avikmjd2.github.io/website/images/pfp.jpg">
     <meta property="og:image:alt" content="Avik Majumder">
     <meta name="twitter:card" content="summary">
+
+    <!-- sync:jsonld -->
+    <!-- generated from the json files by tools/syncNoscript.mjs, dont edit by hand -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "url": "https://avikmjd2.github.io/website/projects.html",
+        "name": "Projects by Avik Majumder",
+        "mainEntity": {
+            "@type": "ItemList",
+            "itemListElement": [
+                {
+                    "@type": "ListItem",
+                    "position": 1,
+                    "item": {
+                        "@type": "SoftwareSourceCode",
+                        "name": "cogforge",
+                        "description": "A deep learning library I built from scratch on NumPy. It has its own autograd engine with a hand derived backward pass for every op, LayerNorm and BatchNorm, multi-head attention with RoPE, and Adam, enough to build GPT style and encoder-decoder transformers. One switch moves everything onto the GPU through CuPy, and it's on PyPI as cogforge-engine.",
+                        "keywords": "Python, NumPy, CuPy, Autograd, Transformers",
+                        "author": {
+                            "@type": "Person",
+                            "@id": "https://avikmjd2.github.io/website/#avik",
+                            "name": "Avik Majumder"
+                        },
+                        "codeRepository": "https://github.com/avikmjd2/cogforge"
+                    }
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 2,
+                    "item": {
+                        "@type": "SoftwareSourceCode",
+                        "name": "Similarity Measures Research",
+                        "description": "Research on whether cosine is really the right way to compare word embeddings. I tested 12 similarity measures on 9 English and 2 Hindi embedding models against human ratings, with bootstrap intervals and Holm corrected tests. Rank based Spearman beat cosine in 4 of 6 English model families, and a rotation test showed why: the gain sits on a few dominant dimensions.",
+                        "keywords": "Python, NumPy, SciPy, NLP, Statistics",
+                        "author": {
+                            "@type": "Person",
+                            "@id": "https://avikmjd2.github.io/website/#avik",
+                            "name": "Avik Majumder"
+                        },
+                        "codeRepository": "https://github.com/avikmjd2/cl2"
+                    }
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 3,
+                    "item": {
+                        "@type": "SoftwareSourceCode",
+                        "name": "Tiny Slurm",
+                        "description": "A mini compute cluster in C, built by a team of three: clients submit jobs, a scheduler places and preempts them, and workers run them across machines. I built the worker side: a sandboxed runner with resource limits, a privilege drop and fork bomb detection, job checkpoints, an executable cache keyed by my own SHA-256, and the scheduler's preemption planner.",
+                        "keywords": "C, Linux, Networking, Distributed Systems",
+                        "author": {
+                            "@type": "Person",
+                            "@id": "https://avikmjd2.github.io/website/#avik",
+                            "name": "Avik Majumder"
+                        },
+                        "codeRepository": "https://github.com/avikmjd2/tiny-slurm"
+                    }
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 4,
+                    "item": {
+                        "@type": "SoftwareSourceCode",
+                        "name": "xv6 Kernel Extensions",
+                        "description": "Four features I added to MIT's xv6 teaching kernel for my OS course: an MLFQ scheduler (13 ticks average turnaround vs 14 for round robin and 25 for FIFO on a mixed workload), copy-on-write fork, timer alarms and symbolic links.",
+                        "keywords": "C, RISC-V, Operating Systems",
+                        "author": {
+                            "@type": "Person",
+                            "@id": "https://avikmjd2.github.io/website/#avik",
+                            "name": "Avik Majumder"
+                        },
+                        "codeRepository": "https://github.com/avikmjd2/xv6"
+                    }
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 5,
+                    "item": {
+                        "@type": "SoftwareSourceCode",
+                        "name": "Hybrid Semantic Search",
+                        "description": "A desktop search bar in C++ that mixes typo tolerant keyword search over an arena based trie with transformer embeddings run through OpenVINO, so files match by meaning as well as by name.",
+                        "keywords": "C++, OpenVINO, NLP",
+                        "author": {
+                            "@type": "Person",
+                            "@id": "https://avikmjd2.github.io/website/#avik",
+                            "name": "Avik Majumder"
+                        },
+                        "codeRepository": "https://github.com/avikmjd2/Semantic-Search-Bar"
+                    }
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 6,
+                    "item": {
+                        "@type": "SoftwareSourceCode",
+                        "name": "Planetary Orbit Neural Net",
+                        "description": "A gravity simulation in C++ and Raylib that records orbits, then trains a small neural network I wrote by hand to predict where the planet moves next, drawn against the real physics.",
+                        "keywords": "C++, Raylib, Neural Networks",
+                        "author": {
+                            "@type": "Person",
+                            "@id": "https://avikmjd2.github.io/website/#avik",
+                            "name": "Avik Majumder"
+                        },
+                        "codeRepository": "https://github.com/avikmjd2/spacesimNN"
+                    }
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 7,
+                    "item": {
+                        "@type": "SoftwareSourceCode",
+                        "name": "Networking from Scratch",
+                        "description": "Two projects in C on raw sockets: an HTTP/1.1 client, and a LAN multiplayer Mastermind game running on my own reliable transport over UDP, with ACKs and retransmission.",
+                        "keywords": "C, Networking, UDP",
+                        "author": {
+                            "@type": "Person",
+                            "@id": "https://avikmjd2.github.io/website/#avik",
+                            "name": "Avik Majumder"
+                        },
+                        "codeRepository": "https://github.com/avikmjd2/mp2-osn"
+                    }
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 8,
+                    "item": {
+                        "@type": "SoftwareSourceCode",
+                        "name": "c-shell",
+                        "description": "A Unix shell in C with a hand written lexer and parser, pipelines, redirection, background and stopped jobs with Ctrl+Z, and a strace style syscall profiler built on ptrace.",
+                        "keywords": "C, Linux, ptrace",
+                        "author": {
+                            "@type": "Person",
+                            "@id": "https://avikmjd2.github.io/website/#avik",
+                            "name": "Avik Majumder"
+                        },
+                        "codeRepository": "https://github.com/avikmjd2/c-shell"
+                    }
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 9,
+                    "item": {
+                        "@type": "SoftwareSourceCode",
+                        "name": "Online Compiler",
+                        "description": "A browser IDE for C and C++. Code goes over GraphQL to a FastAPI service, waits in a Redis queue, and runs on a worker pool as an unprivileged user with time and memory limits, inside a VM.",
+                        "keywords": "Next.js, FastAPI, GraphQL, Redis",
+                        "author": {
+                            "@type": "Person",
+                            "@id": "https://avikmjd2.github.io/website/#avik",
+                            "name": "Avik Majumder"
+                        },
+                        "codeRepository": "https://github.com/avikmjd2/online-compiler-v1"
+                    }
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 10,
+                    "item": {
+                        "@type": "CreativeWork",
+                        "name": "Matched-Guise Survey",
+                        "description": "A web app for a sociolinguistics study on how listeners judge Hindi vs Hindi-English code-mixed speech. It plays balanced sets of voice clips, collects ratings and runs the statistics.",
+                        "keywords": "Next.js, TypeScript, Postgres",
+                        "author": {
+                            "@type": "Person",
+                            "@id": "https://avikmjd2.github.io/website/#avik",
+                            "name": "Avik Majumder"
+                        }
+                    }
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 11,
+                    "item": {
+                        "@type": "SoftwareSourceCode",
+                        "name": "Twixt Strategy Engine",
+                        "description": "The Twixt board game in pure C for the terminal: a 24x24 colour board with keyboard controls, bridge crossing checks, a path search to detect the winner, and save and resume.",
+                        "keywords": "C",
+                        "author": {
+                            "@type": "Person",
+                            "@id": "https://avikmjd2.github.io/website/#avik",
+                            "name": "Avik Majumder"
+                        },
+                        "codeRepository": "https://github.com/avikmjd2/TwIXT"
+                    }
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 12,
+                    "item": {
+                        "@type": "SoftwareSourceCode",
+                        "name": "RegExpert",
+                        "description": "A regex engine for my Automata course: it parses the pattern, builds a Thompson NFA, turns it into a DFA by subset construction and matches in one pass with no backtracking.",
+                        "keywords": "Python, Automata Theory",
+                        "author": {
+                            "@type": "Person",
+                            "@id": "https://avikmjd2.github.io/website/#avik",
+                            "name": "Avik Majumder"
+                        },
+                        "codeRepository": "https://github.com/avikmjd2/regex"
+                    }
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 13,
+                    "item": {
+                        "@type": "SoftwareSourceCode",
+                        "name": "C Unplugged Music Player",
+                        "description": "A terminal music player in C with playback controls, a song library, playlists kept in a circular linked list and saved to disk, a coloured prompt and a command log.",
+                        "keywords": "C",
+                        "author": {
+                            "@type": "Person",
+                            "@id": "https://avikmjd2.github.io/website/#avik",
+                            "name": "Avik Majumder"
+                        },
+                        "codeRepository": "https://github.com/avikmjd2/C-Unplugged"
+                    }
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 14,
+                    "item": {
+                        "@type": "SoftwareSourceCode",
+                        "name": "Morphological Analyser (FST & Neural Hybrid)",
+                        "description": "A morphological analyser for English, Hindi and Bengali. Finite state transducers handle known words and a character level Transformer covers the rest, lifting English accuracy from 25% to 74%.",
+                        "keywords": "Python, Pynini, PyTorch, FastAPI",
+                        "author": {
+                            "@type": "Person",
+                            "@id": "https://avikmjd2.github.io/website/#avik",
+                            "name": "Avik Majumder"
+                        },
+                        "codeRepository": "https://github.com/avikmjd2/fst"
+                    }
+                },
+                {
+                    "@type": "ListItem",
+                    "position": 15,
+                    "item": {
+                        "@type": "SoftwareSourceCode",
+                        "name": "Bespoke Vanilla SPA Portfolio",
+                        "description": "This site: a single page app in vanilla JS, CSS and HTML with no frameworks, my own History API router, and a script that keeps a no-JS copy in sync for crawlers.",
+                        "keywords": "Vanilla JS, CSS3, HTML5",
+                        "author": {
+                            "@type": "Person",
+                            "@id": "https://avikmjd2.github.io/website/#avik",
+                            "name": "Avik Majumder"
+                        },
+                        "codeRepository": "https://github.com/avikmjd2/website"
+                    }
+                }
+            ]
+        }
+    }
+    </script>
+    <!-- /sync:jsonld -->
     
     <!-- Preload Critical JSON Data -->
     <!-- <link rel="preload" href="projects.json" as="fetch" crossorigin="anonymous">

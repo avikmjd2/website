@@ -183,12 +183,92 @@ const buildCodeforcesFact = () =>
 ];
 
 
+// structured data (schema.org json-ld) for search engines and AI crawlers.
+// same facts as the pages, built from the json files so it cant drift from them
+const SITE = 'https://avikmjd2.github.io/website/';
+const PERSON_ID = SITE + '#avik';
+
+const person = (withEmail) =>
+{
+    const p = {
+        '@type': 'Person',
+        '@id': PERSON_ID,
+        name: 'Avik Majumder',
+        url: SITE,
+        image: SITE + 'images/pfp.jpg',
+        jobTitle: 'Undergraduate Researcher',
+        description: 'B.Tech CS + MS by Research in Computational Linguistics at IIIT Hyderabad. Builds systems and deep learning tools from scratch, and researches how the brain encodes language.',
+        affiliation: [
+            { '@type': 'CollegeOrUniversity', name: 'International Institute of Information Technology, Hyderabad', alternateName: 'IIIT Hyderabad', url: 'https://www.iiit.ac.in/' },
+            { '@type': 'Organization', name: 'Cognitive Science Lab, IIIT Hyderabad' }
+        ],
+        knowsAbout: ['Operating systems', 'Systems programming', 'Deep learning', 'Computational linguistics', 'Natural language processing', 'Cognitive science', 'Competitive programming', 'Quantum computing'],
+        knowsLanguage: ['Bengali', 'Hindi', 'English'],
+        homeLocation: { '@type': 'Place', name: 'Mumbai, India' },
+        workLocation: { '@type': 'Place', name: 'Hyderabad, India' },
+        sameAs: [
+            'https://github.com/avikmjd2',
+            'https://in.linkedin.com/in/avik-majumder-b2a235383',
+            `https://codeforces.com/profile/${codeforces.handle}`
+        ]
+    };
+    // the about page already had the email in its json-ld, the other pages dont add it
+    if (withEmail) p.email = 'avik.majumder@research.iiit.ac.in';
+    return p;
+}
+
+const jsonLD = (data) =>
+{
+    // "</" inside a script tag would end it early
+    const json = JSON.stringify({ '@context': 'https://schema.org', ...data }, null, 4).replace(/<\//g, '<\\/');
+    return [`<script type="application/ld+json">`, ...json.split('\n'), `</script>`];
+}
+
+const buildHomeLD = () => jsonLD({
+    '@graph': [
+        { '@type': 'WebSite', name: 'Avik Majumder', url: SITE, author: { '@id': PERSON_ID } },
+        person(false)
+    ]
+});
+
+const buildAboutLD = () => jsonLD({
+    '@type': 'ProfilePage',
+    url: SITE + 'about.html',
+    mainEntity: person(true)
+});
+
+//projects page: every project as a list item, with its repo when there is one
+const buildProjectsLD = () => jsonLD({
+    '@type': 'CollectionPage',
+    url: SITE + 'projects.html',
+    name: 'Projects by Avik Majumder',
+    mainEntity: {
+        '@type': 'ItemList',
+        itemListElement: projectData.projects.map((project, i) =>
+        {
+            const item = {
+                '@type': project.link ? 'SoftwareSourceCode' : 'CreativeWork',
+                name: project.title,
+                description: project.description,
+                keywords: (project.tech_stack || []).join(', '),
+                author: { '@type': 'Person', '@id': PERSON_ID, name: 'Avik Majumder' }
+            };
+            if (project.link) item.codeRepository = project.link;
+            return { '@type': 'ListItem', position: i + 1, item };
+        })
+    }
+});
+
+
 const SECTIONS = [
     { file: 'index.html', name: 'achievements', build: buildAchievements },
     { file: 'index.html', name: 'codeforces', build: buildCodeforcesBadge },
     { file: 'about.html', name: 'codeforces', build: buildCodeforcesFact },
     { file: 'about.html', name: 'milestones', build: buildMilestones },
     { file: 'projects.html', name: 'projects', build: buildProjects },
+    { file: 'index.html', name: 'jsonld', build: buildHomeLD },
+    { file: 'about.html', name: 'jsonld', build: buildAboutLD },
+    { file: 'projects.html', name: 'jsonld', build: buildProjectsLD },
 ];
 
 
