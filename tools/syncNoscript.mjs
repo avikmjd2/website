@@ -1,5 +1,8 @@
-// Keeps the <noscript> fallbacks in the html pages in sync with the json data files.
+// Keeps the plain html copy of the content in the html pages in sync with the json data files.
 // Crawlers / AI bots / link previews dont run JS, so this is the content they actually read.
+// The copy sits in <div class="static-copy"> (not <noscript>, which a lot of crawlers skip);
+// the inline css in each page hides it once JS is on, and the render functions clear it.
+// (file is still called syncNoscript.mjs, it started out writing <noscript> blocks)
 // Also refreshes codeforces.json from the codeforces api (skipped if offline) and writes
 // the codeforces badge / fact with those numbers, so the static html is never far behind.
 //

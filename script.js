@@ -624,6 +624,7 @@ const renderprojectCards = () => {
     }
     else {
         document.getElementById('project-list').classList.remove('is-filtered');
+        document.getElementById('project-list').innerHTML = '';     // static copy for crawlers, or the old filtered cards
         projectData.projects.forEach((project, index) => {
             const myProject = new ProjectCard(project.title, project.description, project.image, project.link, project.tech_stack, project.motivation, project.tradeoffs, project.reflection, project.id, project.featured);
             myProject.render('project-list', index);
@@ -1021,6 +1022,7 @@ function renderAchievementCards() {
     if (!container) return;
 
     // section heading is plain html in index.html, the track only holds the highlights
+    container.innerHTML = '';     // drop the static copy that was there for crawlers
     achievements.achievements.forEach((achieve) => {
         const newAchieve = new Achievement(achieve.title, achieve.desc, achieve.year, achieve.link, achieve.kind);
         newAchieve.render("cards");

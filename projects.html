@@ -299,6 +299,11 @@
     <style>
         body { background-color: #0d0d1a; color: #f0ece4; margin: 0; }
         .main-nav { display: flex; justify-content: space-between; }
+
+        /* plain html copy of the json content, for crawlers and no-JS visitors. JS draws the real thing */
+        html.js-enabled .static-copy {
+            display: none;
+        }
     </style>
 
     <link rel="stylesheet" href="styles.css" media="print" onload="this.media='all'">
@@ -394,7 +399,7 @@
                 </button>
             </div>
             <div id="project-list">
-                <noscript>
+                <div class="static-copy">
                     <!-- sync:projects -->
                     <!-- generated from the json files by tools/syncNoscript.mjs, dont edit by hand -->
                     <div style="display: grid; gap: 2rem; width: 100%;">
@@ -589,7 +594,7 @@
                         </div>
                     </div>
                     <!-- /sync:projects -->
-                </noscript>
+                </div>
             </div>
 
             <div id="page-bottom-reached" style="height: 1px;"></div>

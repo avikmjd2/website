@@ -118,6 +118,11 @@
             display: flex;
             justify-content: space-between;
         }
+
+        /* plain html copy of the json content, for crawlers and no-JS visitors. JS draws the real thing */
+        html.js-enabled .static-copy {
+            display: none;
+        }
     </style>
 
     <link rel="stylesheet" href="styles.css" media="print" onload="this.media='all'">
@@ -252,7 +257,7 @@
                 <section class="timeline-section">
                     <h2 class="timeline-heading" data-reveal>My Journey</h2>
                     <div class="milestones" id="milestones">
-                        <noscript>
+                        <div class="static-copy">
                             <!-- sync:milestones -->
                             <!-- generated from the json files by tools/syncNoscript.mjs, dont edit by hand -->
                             <ul style="list-style-type: none; padding: 0;">
@@ -288,7 +293,7 @@
                                 </li>
                             </ul>
                             <!-- /sync:milestones -->
-                        </noscript>
+                        </div>
                         <!-- Data is injected from JavaScript -->
                     </div>
                 </section>

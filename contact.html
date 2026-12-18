@@ -53,6 +53,11 @@
             display: flex;
             justify-content: space-between;
         }
+
+        /* plain html copy of the json content, for crawlers and no-JS visitors. JS draws the real thing */
+        html.js-enabled .static-copy {
+            display: none;
+        }
     </style>
 
     <link rel="stylesheet" href="styles.css" media="print" onload="this.media='all'">
@@ -125,10 +130,10 @@
         <main>
         <div class="page">
             <div id="type-contact" class="typewriter-container"> </div>
-            <noscript>
+            <div class="static-copy">
                 <h1 style="text-align: center; font-size: var(--textTitle); color: var(--accent); margin-bottom: 2rem;">
                     Let's Connect.</h1>
-            </noscript>
+            </div>
 
             <div class="contactme">
 
