@@ -9,6 +9,7 @@ import achievements from './achievement.json' with {type: 'json'}
 import { Achievement } from "./components/achievementCard.js";
 import { initHorizontalScroll, destroyHorizontalScroll } from "./components/horizontalScroll.js";
 import { openProjectPanel, closeProjectPanel, isProjectPanelOpen, toSlug } from "./components/projectPanel.js";
+import { initCodeforces } from "./components/codeforces.js";
 
 
 const boot = new Boot();
@@ -318,6 +319,7 @@ const init = () => {
     const currpage = getCurrentPageFile();
     _renderedPage = currpage;
     updateFooterYear();
+    initCodeforces();   // hero badge (home) + quick facts (about), returns early on other pages
     setupNavInteractions();
     setupScrollNavigation();
     loadData();

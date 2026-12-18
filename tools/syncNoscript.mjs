@@ -1,5 +1,7 @@
 // Keeps the <noscript> fallbacks in the html pages in sync with the json data files.
 // Crawlers / AI bots / link previews dont run JS, so this is the content they actually read.
+// Also refreshes codeforces.json from the codeforces api (skipped if offline) and writes
+// the codeforces badge / fact with those numbers, so the static html is never far behind.
 //
 // usage (from the repo root):  node tools/syncNoscript.mjs
 //
@@ -12,6 +14,7 @@ import fs from 'fs';
 import projectData from '../projects.json' with { type: 'json' };
 import milestoneData from '../milestone.json' with { type: 'json' };
 import achievements from '../achievement.json' with { type: 'json' };
+import savedCodeforces from '../codeforces.json' with { type: 'json' };
 
 
 const TAB = '    ';
@@ -124,8 +127,69 @@ const achievementCard = (achieve) =>
 const buildAchievements = () => achievements.achievements.flatMap(achievementCard);
 
 
+//codeforces: fresh numbers from the api if we can get them, otherwise whatever codeforces.json has
+const refreshCodeforces = async () =>
+{
+    try
+    {
+        const res = await fetch(`https://codeforces.com/api/user.info?handles=${savedCodeforces.handle}`, { signal: AbortSignal.timeout(5000) });
+        const json = await res.json();
+        const user = json.status === 'OK' ? json.result[0] : null;
+        if (!user || user.rating === undefined) return savedCodeforces;
+
+        const fresh = { handle: user.handle, rating: user.rating, maxRating: user.maxRating, rank: user.rank, maxRank: user.maxRank };
+        if (JSON.stringify(fresh) !== JSON.stringify(savedCodeforces))
+        {
+            fs.writeFileSync(new URL('../codeforces.json', import.meta.url), JSON.stringify(fresh, null, 2) + '\n', 'utf8');
+            console.log(`✓ codeforces.json: ${savedCodeforces.rating} -> ${fresh.rating}`);
+        }
+        return fresh;
+    }
+    catch (e)
+    {
+        console.log('  codeforces: api not reachable, using codeforces.json');
+        return savedCodeforces;
+    }
+}
+
+const codeforces = await refreshCodeforces();
+
+const titleCase = (text) => text.replace(/\b\w/g, c => c.toUpperCase());
+const CF_ICON = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="2" y="10" width="5" height="11" rx="1"/><rect x="9.5" y="3" width="5" height="18" rx="1"/><rect x="17" y="7" width="5" height="14" rx="1"/></svg>';
+
+// spans with data-cf get swapped with live numbers by components/codeforces.js
+const cfNumbers = () =>
+[
+    `<span class="cf-rank" data-cf="rank">${titleCase(codeforces.rank)}</span>`,
+    `<span class="cf-num" data-cf="rating">${codeforces.rating}</span>`,
+    `<span class="cf-peak">peak <span data-cf="maxRating">${codeforces.maxRating}</span></span>`,
+];
+
+//home hero badge
+const buildCodeforcesBadge = () =>
+[
+    `<a class="cf-badge" data-cf-tier="${codeforces.rank.replace(/ /g, '-')}" href="https://codeforces.com/profile/${codeforces.handle}" target="_blank" rel="noopener noreferrer" aria-label="Codeforces profile">`,
+    `${TAB}<span class="cf-icon">${CF_ICON}</span>`,
+    `${TAB}<span class="cf-site">Codeforces</span>`,
+    ...indent(cfNumbers()),
+    `</a>`
+];
+
+//about quick facts row
+const buildCodeforcesFact = () =>
+[
+    `<div class="fact"><span class="fact-icon">📈</span><span class="fact-key">Codeforces</span>`,
+    `${TAB}<a class="fact-val cf-fact" data-cf-tier="${codeforces.rank.replace(/ /g, '-')}" href="https://codeforces.com/profile/${codeforces.handle}" target="_blank" rel="noopener noreferrer">`,
+    ...indent(indent(cfNumbers())),
+    `${TAB}</a>`,
+    `</div>`
+];
+
+
 const SECTIONS = [
     { file: 'index.html', name: 'achievements', build: buildAchievements },
+    { file: 'index.html', name: 'codeforces', build: buildCodeforcesBadge },
+    { file: 'about.html', name: 'codeforces', build: buildCodeforcesFact },
     { file: 'about.html', name: 'milestones', build: buildMilestones },
     { file: 'projects.html', name: 'projects', build: buildProjects },
 ];

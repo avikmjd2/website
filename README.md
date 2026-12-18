@@ -120,13 +120,14 @@ My approach to `prefers-reduced-motion` is layered across four scoped `@media (p
 
 ## 7. Updating Content
 
-All site content lives in three data files:
+All site content lives in these data files:
 
 | File | Shown on |
 |---|---|
 | `projects.json` | Projects page (cards + filter tags) |
 | `milestone.json` | About page timeline |
 | `achievement.json` | Home page achievement cards |
+| `codeforces.json` | Codeforces badge (home hero) and Quick Facts row (about) |
 
 The JS renders these for normal visitors. Crawlers, AI bots and link previews (LinkedIn, WhatsApp, etc.) don't run JS, so they read the `<noscript>` fallbacks instead. Those fallbacks are **generated from the same data files**, so both always show the same info.
 
@@ -148,7 +149,9 @@ The JS renders these for normal visitors. Crawlers, AI bots and link previews (L
     <!-- sync:projects -->     ...  <!-- /sync:projects -->      (projects.html)
     <!-- sync:milestones -->   ...  <!-- /sync:milestones -->    (about.html)
     <!-- sync:achievements --> ...  <!-- /sync:achievements -->  (index.html)
+    <!-- sync:codeforces -->   ...  <!-- /sync:codeforces -->    (index.html, about.html)
     ```
+*   Fetches your current rating from the Codeforces API and updates `codeforces.json` if it changed. Offline, it just uses the saved file. Visitors also get the live rating in the browser (cached for 6 hours), so the saved numbers are only the starting point and the no-JS version.
 *   **Don't edit inside the markers by hand**, the next run will overwrite it. Don't delete the markers either.
 *   Prints `✓ file: updated` for changed pages and `already up to date` for the rest. Safe to run any number of times.
 *   If a marker is missing it prints an error and exits with code 1.

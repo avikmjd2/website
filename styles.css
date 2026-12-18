@@ -4013,3 +4013,141 @@ html:not(.terminal-mode) .hero-text-group .hero-title {
         font-size: 1rem;
     }
 }
+
+
+/* ── Codeforces badge (home hero) + quick facts row (about) ── */
+/* colour follows the codeforces title (data-cf-tier, set by components/codeforces.js).
+   same colours codeforces uses, a bit lighter on the dark theme so they stay readable */
+
+[data-cf-tier] {
+    --cfColor: #808080;
+}
+
+[data-cf-tier="pupil"] { --cfColor: #008000; }
+[data-cf-tier="specialist"] { --cfColor: #03a89e; }
+[data-cf-tier="expert"] { --cfColor: #1f3fd6; }
+[data-cf-tier="candidate-master"] { --cfColor: #aa00aa; }
+[data-cf-tier="master"],
+[data-cf-tier="international-master"] { --cfColor: #d97800; }
+[data-cf-tier="grandmaster"],
+[data-cf-tier="international-grandmaster"],
+[data-cf-tier="legendary-grandmaster"] { --cfColor: #e00000; }
+
+body.dark-mode [data-cf-tier] { --cfColor: #a0a0a0; }
+body.dark-mode [data-cf-tier="pupil"] { --cfColor: #5bc95b; }
+body.dark-mode [data-cf-tier="specialist"] { --cfColor: #3fd6cc; }
+body.dark-mode [data-cf-tier="expert"] { --cfColor: #7d97ff; }
+body.dark-mode [data-cf-tier="candidate-master"] { --cfColor: #d77de8; }
+body.dark-mode [data-cf-tier="master"],
+body.dark-mode [data-cf-tier="international-master"] { --cfColor: #ffad4d; }
+body.dark-mode [data-cf-tier="grandmaster"],
+body.dark-mode [data-cf-tier="international-grandmaster"],
+body.dark-mode [data-cf-tier="legendary-grandmaster"] { --cfColor: #ff6b6b; }
+
+.cf-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin-top: 1.25rem;
+    padding: 0.45rem 1rem;
+    border-radius: 30px;
+    border: 1px solid color-mix(in srgb, var(--cfColor) 45%, transparent);
+    background: color-mix(in srgb, var(--cfColor) 10%, transparent);
+    color: var(--textMuted);
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+    animation: heroFadeInMobile 1s ease-out 0.2s both;
+}
+
+.cf-badge:hover,
+.cf-badge:focus-visible {
+    border-color: var(--cfColor);
+    transform: translateY(-2px);
+}
+
+.cf-icon {
+    display: inline-flex;
+    color: var(--cfColor);
+}
+
+.cf-site {
+    color: var(--textMain);
+    font-weight: 600;
+}
+
+.cf-badge .cf-rank,
+.cf-fact .cf-rank {
+    color: var(--cfColor);
+    font-weight: 700;
+}
+
+.cf-badge .cf-num,
+.cf-fact .cf-num {
+    color: var(--cfColor);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+/* the dots between the parts */
+.cf-badge .cf-rank::before,
+.cf-badge .cf-num::before,
+.cf-badge .cf-peak::before,
+.cf-fact .cf-num::before,
+.cf-fact .cf-peak::before {
+    content: "·";
+    margin-right: 0.55rem;
+    color: var(--textMuted);
+    font-weight: 400;
+}
+
+.cf-peak {
+    font-size: 0.85em;
+}
+
+.cf-fact {
+    text-decoration: none;
+}
+
+.cf-fact:hover .cf-rank {
+    text-decoration: underline;
+}
+
+@media (min-width: 769px) {
+    html.terminal-mode .cf-badge {
+        display: none;
+    }
+}
+
+/* quick facts row: "Expert · 1684" on one line, peak underneath (the column is narrow) */
+.cf-fact .cf-num::before {
+    margin: 0 0.4rem;
+}
+
+.cf-fact .cf-peak {
+    display: block;
+    color: var(--textMuted);
+    font-weight: 500;
+}
+
+.cf-fact .cf-peak::before {
+    content: none;
+}
+
+.cf-badge > span {
+    white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+    .cf-badge {
+        gap: 0.4rem;
+        padding: 0.4rem 0.85rem;
+        font-size: 0.85rem;
+    }
+
+    .cf-badge .cf-rank::before,
+    .cf-badge .cf-num::before,
+    .cf-badge .cf-peak::before {
+        margin-right: 0.4rem;
+    }
+}
