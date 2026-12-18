@@ -34,9 +34,7 @@ export function initHorizontalScroll() {
             track.style.transform = '';
             return;
         }
-        // pin only as long as the strip has to move (no pin at all when every card fits on screen)
-        const maxShift = Math.max(0, track.scrollWidth - window.innerWidth);
-        section.style.height = `${window.innerHeight + maxShift}px`;
+        section.style.height = `${window.innerHeight + track.scrollWidth}px`;
     };
 
     setHeight();

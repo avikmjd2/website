@@ -4148,12 +4148,11 @@ body.dark-mode [data-cf-tier="legendary-grandmaster"] { --cfColor: #ff6b6b; }
 #cards {
     align-items: stretch;
     gap: 0;
-    padding-right: 0;   /* the ::after spacer below ends the strip instead */
 }
 
 .highlightCard {
-    /* 22rem each, and if they all fit they share the spare room so the strip fills the heading line */
-    flex: 1 0 22rem;
+    flex-shrink: 0;
+    width: 22rem;
     display: flex;
     flex-direction: column;
     gap: 0.75rem;
