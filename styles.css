@@ -4645,3 +4645,122 @@ html.project-view-panel .project-card:hover .flip-hint {
         font-size: 0.92rem;
     }
 }
+
+/* ── About: timeline as one column, like a log ── */
+/* line on the left, year in a gutter next to it, text on the right. timeline.js measures the dots, so the road follows */
+.ms-year {
+    display: block;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    margin: 0 0 0.35rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    line-height: 1.6;
+    color: var(--textMutedCard);
+    font-variant-numeric: tabular-nums;
+}
+
+.ms-title {
+    margin: 0 0 0.6rem;
+    font-size: clamp(1.25rem, 2vw, 1.5rem);
+    font-weight: 700;
+}
+
+.ms-text {
+    max-width: 62ch;
+    margin: 0 0 0.9rem;
+}
+
+/* neutral outlined tags, same as the project cards */
+.ms-tag,
+.ms-tag:hover {
+    padding: 2px 9px;
+    border-radius: 6px;
+    background: none;
+    border: 1px solid color-mix(in srgb, var(--cardTextMuted) 30%, transparent);
+    font-size: 0.8rem;
+    transform: none;
+}
+
+/* no box or glow round each entry, the text sits right on the line like a log */
+.ms-card {
+    padding: 0;
+}
+
+.ms.active .ms-card:hover {
+    background: none;
+    box-shadow: none;
+    transform: none;
+}
+
+/* what is next: plain hairline card instead of the gold one */
+.ms-card-now {
+    padding: 1.5rem;
+    border: 1px solid var(--cardBorder);
+    background: var(--cardBg);
+    box-shadow: none;
+}
+
+.ms-card-now .ms-year {
+    color: var(--accent);
+}
+
+@media (min-width: 801px) {
+    .milestones {
+        max-width: 820px;
+    }
+
+    .ms-left,
+    .ms-right {
+        justify-content: flex-start;
+        padding: 0 0 0 10rem;
+        margin-bottom: 3rem;
+    }
+
+    .ms-dot {
+        left: 8.5rem;
+    }
+
+    .ms-left .ms-card,
+    .ms-right .ms-card {
+        position: relative;
+        width: 100%;
+        text-align: left;
+        transform: translateY(16px);
+    }
+
+    .ms.active .ms-card {
+        transform: translateY(0);
+    }
+
+    .ms-left .ms-tags {
+        justify-content: flex-start;
+    }
+
+    /* year sits in the gutter left of the line, level with the title */
+    .ms-year {
+        position: absolute;
+        left: -10rem;
+        width: 7rem;
+        margin: 0;
+        text-align: right;
+    }
+
+    .ms-card-now .ms-year {
+        top: 1.5rem;
+    }
+
+    /* keep the dot level with the year inside the padded card */
+    .ms:has(.ms-card-now) .ms-dot {
+        top: calc(1.5rem + 3px);
+    }
+}
+
+@media (max-width: 800px) {
+    .ms {
+        margin-bottom: 2.75rem;
+    }
+}
