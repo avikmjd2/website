@@ -4037,10 +4037,6 @@ body.dark-mode [data-cf-tier="legendary-grandmaster"] { --cfColor: #ff6b6b; }
     font-size: 1rem;
     font-weight: 500;
     color: var(--textMain);
-    text-decoration: underline;
-    text-decoration-color: transparent;
-    text-underline-offset: 4px;
-    transition: text-decoration-color 0.2s ease;
 }
 
 .cf-badge .cf-rank,
@@ -4060,11 +4056,6 @@ body.dark-mode [data-cf-tier="legendary-grandmaster"] { --cfColor: #ff6b6b; }
     display: inline-block;
     margin-left: 0.35rem;
     transition: transform 0.2s ease;
-}
-
-.cf-badge:hover .cf-title,
-.cf-badge:focus-visible .cf-title {
-    text-decoration-color: var(--cfColor);
 }
 
 .cf-badge:hover .cf-peak::after,
@@ -4087,10 +4078,6 @@ body.dark-mode [data-cf-tier="legendary-grandmaster"] { --cfColor: #ff6b6b; }
 .cf-fact .cf-peak {
     display: block;
     font-weight: 500;
-}
-
-.cf-fact:hover .cf-rank {
-    text-decoration: underline;
 }
 
 @media (min-width: 769px) {
