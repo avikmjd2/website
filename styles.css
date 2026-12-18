@@ -1444,7 +1444,7 @@ html:not(.terminal-mode) .scroll-spacer {
     position: relative;
     display: flex;
     align-items: flex-start;
-    margin-bottom: 10rem;
+    margin-bottom: 6rem;
 }
 
 .ms-left {
@@ -1825,7 +1825,7 @@ html:not(.terminal-mode) .scroll-spacer {
     }
 
     .ms {
-        margin-bottom: 6rem;
+        margin-bottom: 4rem;
     }
 
     .footer-grid {
