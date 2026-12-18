@@ -1014,13 +1014,13 @@ function renderAchievementCards() {
     const titleCard = document.createElement('div');
     titleCard.className = 'card card-title';
     titleCard.innerHTML = `
+    <p class="hl-prompt" aria-hidden="true">~/avik$ ls highlights/</p>
     <div class="title-inner">
-        <span class="card-tag">Portfolio</span>
         <h2 class="card-heading">Highlights</h2>
         <p class="card-desc">Research, ranks and roles so far.</p>
-        <div class="scroll-hint">
-            <span></span><span></span><span></span>
-            <p>scroll</p>
+        <div class="hl-cue" aria-hidden="true">
+            <span class="hl-count">${String(achievements.achievements.length).padStart(2, "0")}</span>
+            <span class="hl-rule"></span>
         </div>
     </div>
 `;
