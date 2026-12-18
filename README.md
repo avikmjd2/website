@@ -129,7 +129,7 @@ All site content lives in these data files:
 | `achievement.json` | Home page achievement cards |
 | `codeforces.json` | Codeforces badge (home hero) and Quick Facts row (about) |
 
-The JS renders these for normal visitors. Crawlers, AI bots and link previews (LinkedIn, WhatsApp, etc.) don't run JS, so they read the `<noscript>` fallbacks instead. Those fallbacks are **generated from the same data files**, so both always show the same info.
+The JS renders these for normal visitors. Crawlers, AI bots and link previews (LinkedIn, WhatsApp, etc.) don't run JS, so they read a plain HTML copy of the content instead. It sits in `<div class="static-copy">` (not `<noscript>`, which many crawlers skip), is hidden with CSS once JS is on, and is cleared by the render functions. That copy, the schema.org JSON-LD, `sitemap.xml` and `llms.txt` are all **generated from the same data files**, so everything always shows the same info.
 
 ### Workflow
 
@@ -150,7 +150,9 @@ The JS renders these for normal visitors. Crawlers, AI bots and link previews (L
     <!-- sync:milestones -->   ...  <!-- /sync:milestones -->    (about.html)
     <!-- sync:achievements --> ...  <!-- /sync:achievements -->  (index.html)
     <!-- sync:codeforces -->   ...  <!-- /sync:codeforces -->    (index.html, about.html)
+    <!-- sync:jsonld -->       ...  <!-- /sync:jsonld -->        (index.html, about.html, projects.html)
     ```
+*   Writes `sitemap.xml` (submit it in Google Search Console) and `llms.txt` (a markdown summary of the site for AI tools; its quick facts are read from about.html).
 *   Fetches your current rating from the Codeforces API and updates `codeforces.json` if it changed. Offline, it just uses the saved file. Visitors also get the live rating in the browser (cached for 6 hours), so the saved numbers are only the starting point and the no-JS version.
 *   **Don't edit inside the markers by hand**, the next run will overwrite it. Don't delete the markers either.
 *   Prints `✓ file: updated` for changed pages and `already up to date` for the rest. Safe to run any number of times.

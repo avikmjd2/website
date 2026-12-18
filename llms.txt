@@ -1,0 +1,68 @@
+# Avik Majumder
+
+> B.Tech CS + MS by Research in Computational Linguistics at IIIT Hyderabad. Builds systems and deep learning tools from scratch, and researches how the brain encodes language at the Cognitive Science Lab.
+
+This file is generated from the same data as the site (tools/syncNoscript.mjs).
+
+## Pages
+
+- [Home](https://avikmjd2.github.io/website/): intro and highlights
+- [About](https://avikmjd2.github.io/website/about.html): background, timeline and quick facts
+- [Projects](https://avikmjd2.github.io/website/projects.html): everything I have built, with source links
+- [Contact](https://avikmjd2.github.io/website/contact.html): get in touch
+
+## Quick facts
+
+- Based in: Hyderabad and Mumbai
+- Program: B.Tech CS + MS by Research in CL
+- Research: Cognitive Science Lab, IIIT-H
+- Leads: Tech Team, SACC
+- Clubs: The Gaming Club, Quantum Club
+- Focus: Fundamental Systems, AI and Computational Linguistics
+- Speaks: Bengali, Hindi, English
+- Open to: Research and internships
+- Codeforces: Expert, rating 1684 (peak 1684), handle amd007
+
+## Highlights
+
+- **Undergraduate Researcher, Cognitive Science Lab** (Since 2026): Working with Prof. Raju S. Bapi on how the brain encodes and decodes language, and building a brain imaging language dataset for Indian English and multilingual Indian speakers.
+- **Visiting Research Student, HBCSE-TIFR** (Summer 2026): Built an interactive electromagnetic induction simulation in Python and PyVista with Prof. Anwesh Mazumdar, to help students see Faraday's Law.
+- **Head of Tech Team, SACC** (Since 2025): Leading the team that builds and runs the Yearbook Portal and the council's official website.
+- **AIR 2 IACS, AIR 40 NEST** (2025): Also cleared JEE Advanced and the IISER Aptitude Test, then picked IIIT Hyderabad's CS + Computational Linguistics dual degree.
+
+## Projects
+
+- **[cogforge](https://github.com/avikmjd2/cogforge)** (Python, NumPy, CuPy, Autograd, Transformers): A deep learning library I built from scratch on NumPy. It has its own autograd engine with a hand derived backward pass for every op, LayerNorm and BatchNorm, multi-head attention with RoPE, and Adam, enough to build GPT style and encoder-decoder transformers. One switch moves everything onto the GPU through CuPy, and it's on PyPI as cogforge-engine.
+- **[Similarity Measures Research](https://github.com/avikmjd2/cl2)** (Python, NumPy, SciPy, NLP, Statistics): Research on whether cosine is really the right way to compare word embeddings. I tested 12 similarity measures on 9 English and 2 Hindi embedding models against human ratings, with bootstrap intervals and Holm corrected tests. Rank based Spearman beat cosine in 4 of 6 English model families, and a rotation test showed why: the gain sits on a few dominant dimensions.
+- **[Tiny Slurm](https://github.com/avikmjd2/tiny-slurm)** (C, Linux, Networking, Distributed Systems): A mini compute cluster in C, built by a team of three: clients submit jobs, a scheduler places and preempts them, and workers run them across machines. I built the worker side: a sandboxed runner with resource limits, a privilege drop and fork bomb detection, job checkpoints, an executable cache keyed by my own SHA-256, and the scheduler's preemption planner.
+- **[xv6 Kernel Extensions](https://github.com/avikmjd2/xv6)** (C, RISC-V, Operating Systems): Four features I added to MIT's xv6 teaching kernel for my OS course: an MLFQ scheduler (13 ticks average turnaround vs 14 for round robin and 25 for FIFO on a mixed workload), copy-on-write fork, timer alarms and symbolic links.
+- **[Hybrid Semantic Search](https://github.com/avikmjd2/Semantic-Search-Bar)** (C++, OpenVINO, NLP): A desktop search bar in C++ that mixes typo tolerant keyword search over an arena based trie with transformer embeddings run through OpenVINO, so files match by meaning as well as by name.
+- **[Planetary Orbit Neural Net](https://github.com/avikmjd2/spacesimNN)** (C++, Raylib, Neural Networks): A gravity simulation in C++ and Raylib that records orbits, then trains a small neural network I wrote by hand to predict where the planet moves next, drawn against the real physics.
+- **[Networking from Scratch](https://github.com/avikmjd2/mp2-osn)** (C, Networking, UDP): Two projects in C on raw sockets: an HTTP/1.1 client, and a LAN multiplayer Mastermind game running on my own reliable transport over UDP, with ACKs and retransmission.
+- **[c-shell](https://github.com/avikmjd2/c-shell)** (C, Linux, ptrace): A Unix shell in C with a hand written lexer and parser, pipelines, redirection, background and stopped jobs with Ctrl+Z, and a strace style syscall profiler built on ptrace.
+- **[Online Compiler](https://github.com/avikmjd2/online-compiler-v1)** (Next.js, FastAPI, GraphQL, Redis): A browser IDE for C and C++. Code goes over GraphQL to a FastAPI service, waits in a Redis queue, and runs on a worker pool as an unprivileged user with time and memory limits, inside a VM.
+- **Matched-Guise Survey** (Next.js, TypeScript, Postgres): A web app for a sociolinguistics study on how listeners judge Hindi vs Hindi-English code-mixed speech. It plays balanced sets of voice clips, collects ratings and runs the statistics.
+- **[Twixt Strategy Engine](https://github.com/avikmjd2/TwIXT)** (C): The Twixt board game in pure C for the terminal: a 24x24 colour board with keyboard controls, bridge crossing checks, a path search to detect the winner, and save and resume.
+- **[RegExpert](https://github.com/avikmjd2/regex)** (Python, Automata Theory): A regex engine for my Automata course: it parses the pattern, builds a Thompson NFA, turns it into a DFA by subset construction and matches in one pass with no backtracking.
+- **[C Unplugged Music Player](https://github.com/avikmjd2/C-Unplugged)** (C): A terminal music player in C with playback controls, a song library, playlists kept in a circular linked list and saved to disk, a coloured prompt and a command log.
+- **[Morphological Analyser (FST & Neural Hybrid)](https://github.com/avikmjd2/fst)** (Python, Pynini, PyTorch, FastAPI): A morphological analyser for English, Hindi and Bengali. Finite state transducers handle known words and a character level Transformer covers the rest, lifting English accuracy from 25% to 74%.
+- **[Bespoke Vanilla SPA Portfolio](https://github.com/avikmjd2/website)** (Vanilla JS, CSS3, HTML5): This site: a single page app in vanilla JS, CSS and HTML with no frameworks, my own History API router, and a script that keeps a no-JS copy in sync for crawlers.
+
+## Timeline
+
+- **2020, Eureka Junior**: 8th grade. Pitched a way to extract hydrogen from plastic waste and came 4th. The rank didn't matter. Explaining my own idea to a room did. I hadn't felt that rush before.
+- **2021, First Code**: Java in 9th grade, just for boards. But writing something and watching a machine actually do it. Spent way more time on it than I was supposed to.
+- **2023-25, School**: 98.2% in 10th. 96.5% in 12th, with 100 in Physics and 99 in Maths. Cleared JEE Advanced and the IISER Aptitude Test, AIR 40 in NEST and AIR 2 in IACS, then picked IIIT Hyderabad for CS anyway.
+- **2025, Under the hood**: First sem at IIIT-H. A music player in C, a sandboxed online compiler, and a neural network I pointed at orbital mechanics just to see what happened.
+- **2025, Competitive Programming**: Started Codeforces. It's less about building and more about figuring out the problem before you write anything. Now an Expert.
+- **2026, HBCSE-TIFR**: A summer in Mumbai as a visiting research student. Built an electromagnetic induction simulation in Python and PyVista so students can watch Faraday's Law happen.
+- **2026, Cognitive Science Lab**: Where Bengali led me: Prof. Raju S. Bapi's lab, studying how the brain encodes and decodes language and building a brain imaging dataset for Indian speakers.
+- **2026, Going deeper**: Second year. cogforge, a deep learning framework from scratch that is now on PyPI, plus a Unix shell, scheduler code inside xv6 and a mini compute cluster with two friends. The details are on the Projects page.
+- **2026, Quantum**: With the Quantum Club's research team, from simulation to Shor's and Grover's. The math is slow going, but the idea that the universe already computes is too good to drop.
+- **Now, What's Next**: Looking for research and internship opportunities, somewhere between systems and language. More building, more breaking things, probably. If that sounds like your lab or team, I'd love to talk.
+
+## Elsewhere
+
+- GitHub: https://github.com/avikmjd2
+- LinkedIn: https://in.linkedin.com/in/avik-majumder-b2a235383
+- Codeforces: https://codeforces.com/profile/amd007

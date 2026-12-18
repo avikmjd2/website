@@ -316,12 +316,96 @@ const syncSection = ({ file, name, build }) =>
 }
 
 
+//whole files: sitemap.xml (for search console) and llms.txt (plain markdown summary for AI tools)
+const PAGES = ['', 'about.html', 'projects.html', 'contact.html'];
+
+const buildSitemap = () =>
+[
+    `<?xml version="1.0" encoding="UTF-8"?>`,
+    `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">`,
+    ...PAGES.map(page => `${TAB}<url><loc>${SITE}${page}</loc></url>`),
+    `</urlset>`
+].join('\n') + '\n';
+
+// quick facts are read off about.html itself, so this never disagrees with the page
+const readQuickFacts = () =>
+{
+    const about = fs.readFileSync(new URL('../about.html', import.meta.url), 'utf8');
+    const rows = [...about.matchAll(/<span class="fact-key">([^<]+)<\/span><span class="fact-val">([^<]+)<\/span>/g)];
+    return rows.map(row => `- ${row[1].trim()}: ${row[2].replace(/\s+/g, ' ').trim()}`);
+}
+
+const buildLLMs = () =>
+{
+    const lines = [];
+    lines.push('# Avik Majumder', '');
+    lines.push('> B.Tech CS + MS by Research in Computational Linguistics at IIIT Hyderabad. Builds systems and deep learning tools from scratch, and researches how the brain encodes language at the Cognitive Science Lab.', '');
+    lines.push('This file is generated from the same data as the site (tools/syncNoscript.mjs).', '');
+
+    lines.push('## Pages', '');
+    lines.push(`- [Home](${SITE}): intro and highlights`);
+    lines.push(`- [About](${SITE}about.html): background, timeline and quick facts`);
+    lines.push(`- [Projects](${SITE}projects.html): everything I have built, with source links`);
+    lines.push(`- [Contact](${SITE}contact.html): get in touch`, '');
+
+    lines.push('## Quick facts', '');
+    lines.push(...readQuickFacts());
+    lines.push(`- Codeforces: ${titleCase(codeforces.rank)}, rating ${codeforces.rating} (peak ${codeforces.maxRating}), handle ${codeforces.handle}`, '');
+
+    lines.push('## Highlights', '');
+    achievements.achievements.forEach(a => lines.push(`- **${a.title}** (${a.year}): ${a.desc}`));
+    lines.push('');
+
+    lines.push('## Projects', '');
+    projectData.projects.forEach(p =>
+    {
+        const title = p.link ? `[${p.title}](${p.link})` : p.title;
+        const stack = (p.tech_stack || []).length ? ` (${p.tech_stack.join(', ')})` : '';
+        lines.push(`- **${title}**${stack}: ${p.description}`);
+    });
+    lines.push('');
+
+    lines.push('## Timeline', '');
+    milestoneData.milestones.forEach(m => lines.push(`- **${m.year}, ${m.title}**: ${m.description}`));
+    lines.push('');
+
+    lines.push('## Elsewhere', '');
+    lines.push('- GitHub: https://github.com/avikmjd2');
+    lines.push('- LinkedIn: https://in.linkedin.com/in/avik-majumder-b2a235383');
+    lines.push(`- Codeforces: https://codeforces.com/profile/${codeforces.handle}`);
+
+    return lines.join('\n') + '\n';
+}
+
+const FILES = [
+    { file: 'sitemap.xml', build: buildSitemap },
+    { file: 'llms.txt', build: buildLLMs },
+];
+
+const syncFile = ({ file, build }) =>
+{
+    const path = new URL(`../${file}`, import.meta.url);
+    const old = fs.existsSync(path) ? fs.readFileSync(path, 'utf8').replace(/\r\n/g, '\n') : null;
+    const fresh = build();
+
+    if (old === fresh)
+    {
+        console.log(`  ${file}: already up to date`);
+        return;
+    }
+    fs.writeFileSync(path, fresh, 'utf8');
+    console.log(`✓ ${file}: written`);
+}
+
+
 let allGood = true;
 SECTIONS.forEach(section =>
 {
     if (!syncSection(section))
         allGood = false;
 });
+
+FILES.forEach(syncFile);
 
 if (!allGood)
     process.exitCode = 1;
