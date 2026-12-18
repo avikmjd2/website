@@ -49,23 +49,23 @@
         },
         {
             "year": "2026",
-            "title": "Cognitive Science Lab",
-            "description": "Where Bengali led me: Prof. Raju S. Bapi's lab, studying how the brain encodes and decodes language and building a brain imaging dataset for Indian speakers.",
-            "tags": [
-                "Research",
-                "Neuroscience",
-                "NLP"
-            ],
-            "side": "right"
-        },
-        {
-            "year": "2026",
             "title": "HBCSE-TIFR",
             "description": "A summer in Mumbai as a visiting research student. Built an electromagnetic induction simulation in Python and PyVista so students can watch Faraday's Law happen.",
             "tags": [
                 "Physics",
                 "Python",
                 "PyVista"
+            ],
+            "side": "right"
+        },
+        {
+            "year": "2026",
+            "title": "Cognitive Science Lab",
+            "description": "Where Bengali led me: Prof. Raju S. Bapi's lab, studying how the brain encodes and decodes language and building a brain imaging dataset for Indian speakers.",
+            "tags": [
+                "Research",
+                "Neuroscience",
+                "NLP"
             ],
             "side": "left"
         },
@@ -93,7 +93,7 @@
         {
             "year": "Now",
             "title": "What's Next",
-            "description": "Not sure yet. More building, more breaking things, probably. Somewhere between systems and language there's something interesting. Still looking.",
+            "description": "Looking for research and internship opportunities, somewhere between systems and language. More building, more breaking things, probably. If that sounds like your lab or team, I'd love to talk.",
             "tags": [],
             "side": "right",
             "current": true
