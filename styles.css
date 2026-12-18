@@ -3936,3 +3936,80 @@ html.project-view-panel .card-front .wrapper .flip-hint {
         padding-top: 1rem;
     }
 }
+
+
+/* ── Hero tagline + buttons ── */
+/* only in the simple hero (default mode, and phones). the cinematic terminal hero on desktop stays just the name */
+
+.home-tagline {
+    max-width: 34rem;
+    font-style: normal;
+    margin: 1rem 0 0;
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: var(--textMuted);
+    animation: heroFadeInMobile 1s ease-out 0.15s both;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.75rem;
+    animation: heroFadeInMobile 1s ease-out 0.25s both;
+}
+
+.hero-btn {
+    padding: 0.7rem 1.4rem;
+    border-radius: 30px;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.hero-btn:hover,
+.hero-btn:focus-visible {
+    transform: translateY(-2px);
+    background: var(--accentLight);
+}
+
+.hero-btn-main {
+    background: var(--accent);
+    color: var(--bgBase);
+}
+
+.hero-btn-main:hover,
+.hero-btn-main:focus-visible {
+    background: var(--accentHover);
+    color: var(--bgBase);
+}
+
+/* the name had a big h1 margin under it, too far from the tagline */
+html:not(.terminal-mode) .hero-text-group .hero-title {
+    margin-bottom: 0;
+}
+
+@media (min-width: 769px) {
+    html.terminal-mode .home-tagline,
+    html.terminal-mode .hero-actions {
+        display: none;
+    }
+}
+
+/* phones: name is centered, so center the rest under it */
+@media (max-width: 900px) {
+    .hero-text-group {
+        align-items: center !important;     /* overrides the inline flex-start */
+        text-align: center;
+    }
+
+    .hero-actions {
+        justify-content: center;
+    }
+
+    .home-tagline {
+        font-size: 1rem;
+    }
+}
