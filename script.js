@@ -629,6 +629,7 @@ const renderprojectCards = () => {
             myProject.render('project-list', index);
 
         })
+        updateProjectCount(projectData.projects.length);
     }
 
     //add event listener
@@ -872,8 +873,16 @@ const filterAndRenderProjects = (selectedTags) => {
         card.render('project-list', index);
     });
 
+    updateProjectCount(filtered.length);
+};
 
+// "12 projects" above the grid, or "4 of 12 projects" while a filter is on
+const updateProjectCount = (shown) => {
+    const countEl = document.getElementById('projects-count');
+    if (!countEl) return;
 
+    const total = projectData.projects.length;
+    countEl.textContent = shown === total ? `${total} projects` : `${shown} of ${total} projects`;
 };
 
 
